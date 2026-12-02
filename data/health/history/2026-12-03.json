@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-03",
+  "checkedAt": "2026-12-02T20:28:33.536Z",
+  "timezone": "Asia/Jakarta",
+  "baseURL": "https://haululazkiyaa.id/",
+  "summary": {
+    "ok": false,
+    "totalUrls": 83,
+    "reachableUrls": 72,
+    "brokenUrls": 11,
+    "localAssets": 113,
+    "missingLocalAssets": 0,
+    "homepageStatus": 200,
+    "homepageResponseTimeMs": 243,
+    "cvStatus": 200,
+    "cvResponseTimeMs": 347
+  },
+  "unhealthy": {
+    "urls": [
+      {
+        "url": "https://www.youtube.com/watch?v=46ZephYmZtg",
+        "ok": false,
+        "status": null,
+        "responseTimeMs": 688,
+        "error": "fetch failed"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=6Pdb6_B4ELo",
+        "ok": false,
+        "status": null,
+        "responseTimeMs": 563,
+        "error": "fetch failed"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=6_mhUBwh-f0",
+        "ok": false,
+        "status": null,
+        "responseTimeMs": 961,
+        "error": "fetch failed"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=6zZlXcpZB_A",
+        "ok": false,
+        "status": null,
+        "responseTimeMs": 924,
+        "error": "fetch failed"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=J9l6opqUvvw",
+        "ok": false,
+        "status": null,
+        "responseTimeMs": 576,
+        "error": "fetch failed"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=NmTN8DNSERw",
+        "ok": false,
+        "status": null,
+        "responseTimeMs": 704,
+        "error": "fetch failed"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=cdPJ3CZSMx4",
+        "ok": false,
+        "status": null,
+        "responseTimeMs": 627,
+        "error": "fetch failed"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=jUffk98lX9I",
+        "ok": false,
+        "status": null,
+        "responseTimeMs": 613,
+        "error": "fetch failed"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=pq7nzISryXk",
+        "ok": false,
+        "status": null,
+        "responseTimeMs": 677,
+        "error": "fetch failed"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=qtFh21ZoU24",
+        "ok": false,
+        "status": null,
+        "responseTimeMs": 628,
+        "error": "fetch failed"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=t6StbYGuQcA",
+        "ok": false,
+        "status": null,
+        "responseTimeMs": 865,
+        "error": "fetch failed"
+      }
+    ],
+    "localAssets": []
+  }
+}
