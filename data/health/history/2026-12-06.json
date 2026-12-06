@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-06",
+  "checkedAt": "2026-12-06T06:13:25.721Z",
+  "timezone": "Asia/Jakarta",
+  "baseURL": "https://haululazkiyaa.id/",
+  "summary": {
+    "ok": true,
+    "totalUrls": 83,
+    "reachableUrls": 83,
+    "brokenUrls": 0,
+    "localAssets": 113,
+    "missingLocalAssets": 0,
+    "homepageStatus": 200,
+    "homepageResponseTimeMs": 542,
+    "cvStatus": 200,
+    "cvResponseTimeMs": 530
+  },
+  "unhealthy": {
+    "urls": [],
+    "localAssets": []
+  }
+}
