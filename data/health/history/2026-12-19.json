@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-19",
+  "checkedAt": "2026-12-19T04:12:19.801Z",
+  "timezone": "Asia/Jakarta",
+  "baseURL": "https://haululazkiyaa.id/",
+  "summary": {
+    "ok": false,
+    "totalUrls": 83,
+    "reachableUrls": 81,
+    "brokenUrls": 2,
+    "localAssets": 113,
+    "missingLocalAssets": 0,
+    "homepageStatus": 200,
+    "homepageResponseTimeMs": 596,
+    "cvStatus": 200,
+    "cvResponseTimeMs": 668
+  },
+  "unhealthy": {
+    "urls": [
+      {
+        "url": "https://telkomuniversity.ac.id/tel-u-ciptakan-inovasi-besafety-untuk-mengurangi-kecelakaan-lalu-lintas/",
+        "ok": false,
+        "status": null,
+        "responseTimeMs": 12001,
+        "error": "This operation was aborted"
+      },
+      {
+        "url": "https://www.credly.com/badges/1058b9e6-e24c-484c-a98e-cae01af94ece/public_url",
+        "ok": false,
+        "status": null,
+        "responseTimeMs": 12000,
+        "error": "This operation was aborted"
+      }
+    ],
+    "localAssets": []
+  }
+}
