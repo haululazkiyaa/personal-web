@@ -30,6 +30,42 @@ skills:
     icon: "fa-brands fa-laravel"
 
 certifications:
+  - name: "AWS Certified Cloud Practitioner"
+    issuer: "Amazon Web Services Training and Certification"
+    year: 2026
+    badge: "/images/certs/aws-aws-certified-cloud-practitioner.png"
+    url: "https://www.credly.com/badges/2edbf336-1928-4393-85c3-e1b8dfad6e57/public_url"
+
+  - name: "AWS Educate Introduction to Generative AI"
+    issuer: "Amazon Web Services Training and Certification"
+    year: 2026
+    badge: "/images/certs/aws-aws-educate-introduction-to-generative-ai.png"
+    url: "https://www.credly.com/badges/28c6ceb5-e218-46ef-91f8-869688056f20/public_url"
+
+  - name: "MongoDB Overview: Core Concepts and Architecture"
+    issuer: "MongoDB"
+    year: 2026
+    badge: "/images/certs/mongodb-mongodb-overview-core-concepts-and-architecture.png"
+    url: "https://www.credly.com/badges/43d0b984-a9d2-4265-836e-5d68a74fdfdb/public_url"
+
+  - name: "AWS Certified AI Practitioner"
+    issuer: "Amazon Web Services Training and Certification"
+    year: 2026
+    badge: "/images/certs/aws-aws-certified-ai-practitioner.png"
+    url: "https://www.credly.com/badges/27c49315-11e0-4419-ad83-496a05fced82/public_url"
+
+  - name: "AWS re/Start Graduate"
+    issuer: "Amazon Web Services Training and Certification"
+    year: 2026
+    badge: "/images/certs/aws-aws-re-start-graduate.png"
+    url: "https://www.credly.com/badges/57e8b326-ce4f-48c2-8aa9-e12a8abdc062/public_url"
+
+  - name: "Google AI Professional Certificate"
+    issuer: "Coursera"
+    year: 2026
+    badge: "/images/certs/coursera-google-ai-professional-certificate.png"
+    url: "https://www.credly.com/badges/53d1cbc5-479a-43dd-b6c4-d5d71e55b914/public_url"
+
   - name: "Google AI for App Building"
     issuer: "Coursera"
     year: 2026
@@ -41,12 +77,6 @@ certifications:
     year: 2026
     badge: "/images/certs/coursera-google-ai-for-data-analysis.png"
     url: "https://www.credly.com/badges/f85f9dfb-bc7a-4014-acf1-56147a761fe9/public_url"
-
-  - name: "Google AI Professional Certificate"
-    issuer: "Coursera"
-    year: 2026
-    badge: "/images/certs/coursera-google-ai-professional-certificate.png"
-    url: "https://www.credly.com/badges/53d1cbc5-479a-43dd-b6c4-d5d71e55b914/public_url"
 
   - name: "Google AI for Brainstorming and Planning"
     issuer: "Coursera"
@@ -180,12 +210,6 @@ certifications:
     badge: "/images/certs/gcp-build-lookml-objects-in-looker.png"
     url: "https://www.credly.com/badges/edfde93e-0131-45f1-8638-e222d288d1ac/public_url"
 
-  - name: "Cloud Speech API: 3 Ways"
-    issuer: "Google Cloud"
-    year: 2025
-    badge: "/images/certs/gcp-cloud-speech-api-3-ways.png"
-    url: "https://www.credly.com/badges/cf7afe64-a58c-4c20-ad15-b4cb1f303a82/public_url"
-
   - name: "Create a Secure Data Lake on Cloud Storage"
     issuer: "Google Cloud"
     year: 2025
@@ -197,6 +221,12 @@ certifications:
     year: 2025
     badge: "/images/certs/gcp-get-started-with-google-workspace-tools.png"
     url: "https://www.credly.com/badges/1765b292-577d-42fa-971f-8b885743d8c2/public_url"
+
+  - name: "Cloud Speech API: 3 Ways"
+    issuer: "Google Cloud"
+    year: 2025
+    badge: "/images/certs/gcp-cloud-speech-api-3-ways.png"
+    url: "https://www.credly.com/badges/cf7afe64-a58c-4c20-ad15-b4cb1f303a82/public_url"
 
   - name: "Use Functions, Formulas, and Charts in Google Sheets"
     issuer: "Google Cloud"
