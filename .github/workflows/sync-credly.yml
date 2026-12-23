@@ -27,7 +27,7 @@ jobs:
 
       - name: Commit Credly updates
         run: |
-          git config user.name "Muhammad Haulul Azkiyaa"
+          git config user.name "Muhammad Haulul Azkiyaaa"
           git config user.email "haululazkiya@gmail.com"
 
           git add data/about.yaml data/credly/latest-sync.json static/images/certs

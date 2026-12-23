@@ -1,11 +1,11 @@
 baseURL = "https://haululazkiyaa.id/"
 languageCode = "en-us"
-title = "Haulul Azkiya — Portfolio"
+title = "Haulul — Portfolio"
 
 [params]
-  author = "Muhammad Haulul Azkiyaa"
+  author = "Muhammad Haulul Azkiyaaa"
   title = "Software Engineer"
-  description = "Personal portfolio of Muhammad Haulul Azkiyaa — Software Engineer based in Bandung, Indonesia."
+  description = "Personal portfolio of Muhammad Haulul Azkiyaaa — Software Engineer based in Bandung, Indonesia."
   cvURL = "/files/cv.pdf"
   portfolioURL = "https://canva.link/sbdbzbmylfdmd4a"
 

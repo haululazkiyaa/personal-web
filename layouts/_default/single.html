@@ -1,9 +1,11 @@
 {{ define "title" }}{{ .Title }} — {{ .Site.Title }}{{ end }}
 {{ define "main" }}
-<section class="single-page">
-  <div class="container">
-    <h1>{{ .Title }}</h1>
-    {{ .Content }}
-  </div>
-</section>
+<main id="main" tabindex="-1" data-canvas-page data-ns="article" data-title="{{ .Title }}" data-seo-title="{{ .Title }} — {{ .Site.Title }}" class="page">
+  <article class="article-wrap">
+    <a href="/" class="article-back"><i class="fa-solid fa-arrow-left"></i> Home</a>
+    <h1 class="article-title" tabindex="-1">{{ .Title }}</h1>
+    <div class="prose">{{ .Content }}</div>
+  </article>
+  {{ partial "footer.html" . }}
+</main>
 {{ end }}

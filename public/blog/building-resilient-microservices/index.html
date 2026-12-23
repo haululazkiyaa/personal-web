@@ -1,233 +1,79 @@
-<!DOCTYPE html>
-<html lang="en">
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Building Resilient Microservices with Go and gRPC — Haulul Azkiya — Portfolio</title>
-  <meta name="description" content="Personal portfolio of Muhammad Haulul Azkiyaa — Software Engineer based in Bandung, Indonesia." />
-  <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="/css/main.css?v=1782751906" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" />
-  <script src="https://kit.fontawesome.com/d1186bca51.js" crossorigin="anonymous"></script>
-</head>
-<body class="section-blog">
-  <main>
-    
-<header class="page-topbar">
-  <div class="container">
-    <a href="/blog/" class="page-back"><i class="fa-solid fa-arrow-left"></i></a>
-    <h1 class="page-topbar-title">Blog</h1>
-    <span class="page-topbar-spacer"></span>
-  </div>
-</header>
-
-<article class="article">
-  <div class="container article-container">
-   <div class="article-inner">
-
-    <div class="article-head">
-      <div class="article-meta">
-        <span class="article-category">Backend</span>
-        <span class="article-date">March 15, 2024</span>
-        <span class="article-dot">·</span>
-        <span class="article-readtime">1 min read</span>
-      </div>
-      <h1 class="article-title">Building Resilient Microservices with Go and gRPC</h1>
-      <p class="article-lead">A practical guide to designing fault-tolerant microservices using Go, gRPC, and circuit breaker patterns — lessons learned from production.</p>
-    </div>
-
-    
-    <div class="article-hero">
-      <img src="/images/blog/microservices.jpg" alt="Building Resilient Microservices with Go and gRPC" />
-    </div>
-    
-
-    <div class="prose">
-      <p>Microservices promise flexibility, but they also introduce failure modes that monoliths never had to deal with&hellip;</p>
-<!-- full content goes here -->
-
-    </div>
-
-    
-
-    <div class="article-footer">
-      <a href="/blog/" class="article-back-link"><i class="fa-solid fa-arrow-left"></i> Back to all posts</a>
-    </div>
-
-   </div>
-  </div>
-</article>
-
-  </main>
-  <footer class="site-footer">
-  <div class="container">
-    <p>&copy; 2026 Muhammad Haulul Azkiyaa. All rights reserved.</p>
-    <div class="social-links">
-      <a href="https://github.com/haululazkiyaa" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://linkedin.com/in/haululazkiyaa" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-  </div>
-</footer>
-
-  <nav class="bottom-nav" id="bottomNav" aria-label="Main navigation">
-  
-  <button type="button" class="nav-item nav-hamburger" id="navHamburger" aria-label="Open menu">
-    <span class="nav-icon"><i class="fa-solid fa-bars"></i></span>
-  </button>
-  <span class="nav-separator nav-hamburger-sep"></span>
-
-  
-  <div class="nav-items" id="navItems">
-    <a href="#hero" class="nav-item nav-item--home" data-section="hero" aria-label="Home">
-      <span class="nav-icon"><i class="fa-solid fa-house"></i></span>
-      <span class="nav-label">Home</span>
-    </a>
-    <span class="nav-separator"></span>
-    <a href="#about" class="nav-item" data-section="about">
-      <span class="nav-icon"><i class="fa-solid fa-user"></i></span>
-      <span class="nav-label">About</span>
-    </a>
-    <a href="#experience" class="nav-item" data-section="experience">
-      <span class="nav-icon"><i class="fa-solid fa-briefcase"></i></span>
-      <span class="nav-label">Experience</span>
-    </a>
-    <a href="#projects" class="nav-item" data-section="projects">
-      <span class="nav-icon"><i class="fa-solid fa-code"></i></span>
-      <span class="nav-label">Projects</span>
-    </a>
-    <a href="#achievements" class="nav-item" data-section="achievements">
-      <span class="nav-icon"><i class="fa-solid fa-trophy"></i></span>
-      <span class="nav-label">Achievements</span>
-    </a>
-    <a href="#blog" class="nav-item" data-section="blog">
-      <span class="nav-icon"><i class="fa-solid fa-newspaper"></i></span>
-      <span class="nav-label">Blog</span>
-    </a>
-  </div>
-
-  
-  <button type="button" class="nav-active-title" id="navActiveTitle">Home</button>
-
-  
-  <span class="nav-separator nav-search-sep"></span>
-  <button type="button" class="nav-item nav-search-btn" id="navSearchBtn" aria-label="Search">
-    <span class="nav-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
-  </button>
-
-  
-  <div class="nav-search-bar" id="navSearchBar">
-    <i class="fa-solid fa-magnifying-glass nav-search-bar-icon"></i>
-    <input type="search" id="navSearchInput" class="nav-search-input" placeholder="Search posts…" autocomplete="off" />
-    <button type="button" class="nav-search-cancel" id="navSearchCancel" aria-label="Cancel">
-      <i class="fa-solid fa-xmark"></i>
-    </button>
-  </div>
-</nav>
-
-
-<div id="navSearchResults" class="nav-search-results" style="display:none"></div>
-
-  <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
-<script>
-(function () {
-  var nav          = document.getElementById('bottomNav');
-  var searchBtn    = document.getElementById('navSearchBtn');
-  var searchBar    = document.getElementById('navSearchBar');
-  var searchInput  = document.getElementById('navSearchInput');
-  var cancelBtn    = document.getElementById('navSearchCancel');
-  var resultsPanel = document.getElementById('navSearchResults');
-  var fuse         = null;
-  var isOpen       = false;
-
-  if (!searchBtn) return;
-
-  function openSearch() {
-    isOpen = true;
-    nav.classList.add('searching');
-    resultsPanel.style.display = 'none';
-    searchInput.value = '';
-    setTimeout(function () { searchInput.focus(); }, 120);
-    if (!fuse) loadIndex();
-  }
-
-  function closeSearch() {
-    if (!isOpen) return;
-    isOpen = false;
-    nav.classList.remove('searching');
-    resultsPanel.style.display = 'none';
-    searchInput.value = '';
-    searchInput.blur();
-  }
-
-  function loadIndex() {
-    fetch('/index.json')
-      .then(function (r) { return r.json(); })
-      .then(function (data) {
-        fuse = new Fuse(data, {
-          keys: ['title', 'summary', 'category', 'tags'],
-          threshold: 0.35,
-          minMatchCharLength: 2
-        });
-      });
-  }
-
-  function renderResults(items) {
-    if (!items.length) {
-      resultsPanel.innerHTML = '<p class="search-empty">No results found</p>';
-      resultsPanel.style.display = 'block';
-      return;
-    }
-    resultsPanel.innerHTML = '';
-    items.forEach(function (r) {
-      var p = r.item;
-      var el = document.createElement('a');
-      el.className = 'search-result-item';
-      el.href = p.url;
-      el.innerHTML =
-        '<div class="sri-thumb">' +
-          (p.thumbnail
-            ? '<img src="' + p.thumbnail + '" alt="" />'
-            : '<div class="sri-thumb-default"><span>Tulisan Haulul</span></div>') +
-        '</div>' +
-        '<div class="sri-body">' +
-          '<p class="sri-title">' + p.title + '</p>' +
-          '<p class="sri-meta">' + (p.date || '') + (p.category ? ' · ' + p.category : '') + '</p>' +
-          '<p class="sri-summary">' + (p.summary || '').substring(0, 100) + '…</p>' +
-        '</div>';
-      resultsPanel.appendChild(el);
-    });
-    resultsPanel.style.display = 'block';
-  }
-
-  searchBtn.addEventListener('click', function (e) {
-    e.stopPropagation();
-    openSearch();
-  });
-  cancelBtn.addEventListener('click', function (e) {
-    e.stopPropagation();
-    closeSearch();
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeSearch();
-  });
-
-  searchInput.addEventListener('input', function () {
-    var q = searchInput.value.trim();
-    if (!q || !fuse) { resultsPanel.style.display = 'none'; return; }
-    renderResults(fuse.search(q).slice(0, 6));
-  });
-
-  
-  document.addEventListener('click', function (e) {
-    if (searchBar.style.display === 'none') return;
-    if (!searchBar.contains(e.target) && !resultsPanel.contains(e.target)) {
-      closeSearch();
-    }
-  });
-})();
-</script>
-
-  <script src="/js/main.js?v=1782751906"></script>
-  
-</body>
-</html>
+<!doctype html><html lang=en><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Building Resilient Microservices with Go and gRPC — Haulul — Portfolio</title><meta name=description content="Personal portfolio of Muhammad Haulul Azkiyaaa — Software Engineer based in Bandung, Indonesia."><meta name=theme-color content="#ffffff" media="(prefers-color-scheme: light)"><meta name=theme-color content="#0e0e11" media="(prefers-color-scheme: dark)"><meta name=color-scheme content="light dark"><script>try{var isHome,savedTheme=localStorage.getItem("haulul.theme.v1"),theme=savedTheme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=theme,document.querySelectorAll('meta[name="theme-color"]').forEach(function(e){e.content=theme==="dark"?"#0e0e11":"#ffffff"})}catch{}document.documentElement.classList.add("js");try{isHome=location.pathname==="/"||location.pathname==="/index.html",isHome&&!sessionStorage.getItem("haulul.boot.v1")&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&document.documentElement.classList.add("is-booting")}catch{}</script><style>html.is-booting{background:#e7e7ec}html.is-booting[data-theme=dark]{background:#1b1b20}html.is-booting body>:not(#canvas-transition){visibility:hidden;animation:0s 4.5s forwards haulul-boot-fallback}@keyframes haulul-boot-fallback{to{visibility:visible}}</style><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"><link rel=stylesheet href=https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css><link rel=stylesheet href="/css/main.css?v=1798028873"><script src=https://kit.fontawesome.com/d1186bca51.js crossorigin=anonymous></script><script src=https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js defer></script><script src=https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/Flip.min.js defer></script><script src=https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js defer></script></head><body><a class=skip-link href=#main data-no-canvas>Skip to content</a><div class="canvas-hud ui-panel" id=canvasHud><a href=/ class=canvas-hud__home aria-label=Home data-tip=Home><i class="fa-solid fa-house" aria-hidden=true></i>
+</a><span class=canvas-hud__sep aria-hidden=true>/</span>
+<button type=button class=canvas-hud__file id=canvasMapBtn aria-expanded=false aria-controls=canvasMap title="Switch canvas frames">
+<span class=canvas-hud__page id=hudPageName>Home</span>
+<i class="fa-solid fa-chevron-down canvas-hud__chev" aria-hidden=true></i>
+</button>
+<button type=button class=canvas-hud__shortcut id=hudShortcutBtn aria-label="Command palette (Cmd+K)" data-tip="Shortcuts · ⌘K">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 3a3 3 0 00-3 3v12a3 3 0 003 3 3 3 0 003-3 3 3 0 00-3-3H6a3 3 0 00-3 3 3 3 0 003 3 3 3 0 003-3V6A3 3 0 006 3 3 3 0 003 6a3 3 0 003 3h12a3 3 0 003-3 3 3 0 00-3-3z"/></svg></button></div><div class="canvas-map ui-panel" id=canvasMap hidden><div class=canvas-map__head><span>Canvas Frames</span>
+<span id=hudZoomBtn>100%</span></div><div class=canvas-map__list><a href=/ class=canvas-map__item data-nav=home><span># Home</span><span class=canvas-map__coord>0, 0</span></a>
+<a href=/about/ class=canvas-map__item data-nav=about><span># About</span><span class=canvas-map__coord>1, 0</span></a>
+<a href=/projects/ class=canvas-map__item data-nav=projects><span># Portfolio</span><span class=canvas-map__coord>2, 0</span></a>
+<a href=/blog/ class=canvas-map__item data-nav=blog><span># Blog</span><span class=canvas-map__coord>3, 0</span></a></div><div class=canvas-map__divider></div><button type=button class=canvas-map__action data-action=replay-boot>
+<span>Replay intro canvas</span>
+<i class="fa-solid fa-rotate-left"></i>
+</button>
+<button type=button class=canvas-map__action data-action=toggle-dev>
+<span>Toggle Dev Mode</span>
+<span class=canvas-map__coord>I</span></button></div><div class=top-right-hud><div class="presence-pill ui-panel" id=presencePill title="Active collaborators on this canvas"><div class=presence-pill__avatars id=presenceAvatars><span class="presence-av presence-av--owner" style=--c:var(--accent) title="Haulul · Lead Engineer"><img src=/images/avatar.png alt=Haulul></span></div><span class=presence-pill__live><i class=presence-pill__dot aria-hidden=true></i>
+<span class=presence-pill__count id=presenceCount>4 live</span></span></div><button class="theme-btn ui-panel" id=themeBtn type=button aria-pressed=false aria-label="Switch theme (D)" title="Switch Figma theme variables (D)">
+<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 010 18z" fill="currentColor"/></svg>
+<span class=theme-btn__label id=themeLabel>Light</span>
+<span class=theme-btn__kbd>D</span></button></div><main id=main tabindex=-1 data-canvas-page data-ns=article data-title="Building Resilient Microservices with Go and gRPC" data-seo-title="Building Resilient Microservices with Go and gRPC — Haulul — Portfolio" class="page page--article"><article class=article-wrap data-dev-name="<ArticleFrame />"><a href=/blog/ class=article-back><i class="fa-solid fa-arrow-left"></i> Back to Blog</a><div class=blog-meta><span class=blog-cat>Backend</span>
+<span>March 15, 2024</span>
+<span>·</span>
+<span>1 min read</span></div><h1 class=article-title tabindex=-1>Building Resilient Microservices with Go and gRPC</h1><p class=article-lead>A practical guide to designing fault-tolerant microservices using Go, gRPC, and circuit breaker patterns — lessons learned from production.</p><div class=article-hero><img src=/images/blog/microservices.jpg alt="Building Resilient Microservices with Go and gRPC"></div><div class=prose><p>Microservices promise flexibility, but they also introduce failure modes that monoliths never had to deal with&mldr;</p></div></article><footer class=big-footer data-dev-name="<FooterFrame />"><div class=big-footer__frame data-dev-name="Frame 2026 · Auto-Layout"><span class=big-footer__label><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 .8 9.2 5 5 9.2.8 5z" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+Frame 2026</span><p class=big-footer__name aria-hidden=true>Haulul</p></div><ul class=footer-socials aria-label="Social links"><li><a class=glossy-icon href=https://github.com/haululazkiyaa target=_blank rel=noopener data-no-canvas aria-label=GitHub title=GitHub><i class="fa-brands fa-github"></i></a></li><li><a class=glossy-icon href=https://linkedin.com/in/haululazkiyaa target=_blank rel=noopener data-no-canvas aria-label=LinkedIn title=LinkedIn><i class="fa-brands fa-linkedin-in"></i></a></li><li><a class=glossy-icon href=/files/cv.pdf target=_blank rel=noopener data-no-canvas aria-label="Download CV" title="Download CV"><i class="fa-solid fa-file-arrow-down"></i></a></li><li><a class=glossy-icon href=https://canva.link/sbdbzbmylfdmd4a target=_blank rel=noopener data-no-canvas aria-label="Portfolio Deck" title="Portfolio Deck"><i class="fa-solid fa-layer-group"></i></a></li></ul><div class=big-footer__legal><span>&copy; 2026 Muhammad Haulul Azkiyaaa · Built with Hugo &
+AI Agents</span>
+<button type=button class=chaos-btn data-chaos>
+<i class="fa-solid fa-bolt"></i> Let the agents work unsupervised</button></div></footer></main><div class=dock-stack id=dockStack><div class=ai-reply id=aiReplyCard hidden role=region aria-live=polite aria-label="AI Agent response"><div class=ai-reply__head><div class=ai-reply__who><span class=ai-reply__av id=aiReplyAv></span>
+<span><b>Synth</b> <small>· Haulul's AI Agent</small></span></div><button type=button class="cmd-close-btn ai-reply__close" id=aiReplyClose aria-label="Close response">
+<i class="fa-solid fa-xmark"></i></button></div><div class=ai-reply__body id=aiReplyBody></div><div class=ai-reply__actions id=aiReplyActions></div></div><div class="dock dock-unified ui-panel is-compact" id=dock><div class=dock-prompt-collapse id=homePromptDock><div class=dock-prompt-inner><div class=home-prompt__recs id=aiPromptRecs aria-label="Suggested questions"><button type=button class="rec-pill rec-pill--purple" data-prompt="What are Haulul's standout AI & mobile projects?">
+<i class="fa-solid fa-star"></i> Top AI Projects
+</button>
+<button type=button class="rec-pill rec-pill--amber" data-prompt="What awards and hackathons has Haulul won?">
+<i class="fa-solid fa-trophy"></i> Awards & Wins
+</button>
+<button type=button class="rec-pill rec-pill--blue" data-prompt="What tech stack, languages, and cloud tools does Haulul use?">
+<i class="fa-solid fa-code"></i> Tech Stack
+</button>
+<button type=button class="rec-pill rec-pill--green" data-prompt="Tell me about Haulul's experience, GPA, and how to hire him.">
+<i class="fa-solid fa-briefcase"></i> Experience & Hire</button></div><form class=home-prompt__form id=aiPromptForm><textarea id=aiPromptInput class=home-prompt__input rows=2 placeholder="Ask anything about Haulul…" aria-label="Ask Haulul's AI Agent"></textarea><div class=home-prompt__btns><button type=button class=wish-btn id=aiWishBtn aria-label="Magic wish — let an agent type a question" data-tip="Wish ✨ Let AI ask">
+<i class="fa-solid fa-wand-magic-sparkles" aria-hidden=true></i>
+</button>
+<button type=submit class=send-btn id=aiSendBtn aria-label="Send prompt" data-tip="Ask Agent">
+<i class="fa-solid fa-arrow-up" aria-hidden=true></i></button></div></form><div class=dock-prompt-divider aria-hidden=true></div></div></div><div class=dock-nav-row><nav class="site-nav pill-nav" id=siteNav aria-label="Main navigation"><span class=pill-nav__ink id=pillInk aria-hidden=true></span>
+<a href=/ data-nav=home>Home</a>
+<a href=/about/ data-nav=about>About</a>
+<a href=/projects/ data-nav=projects>Portfolio</a>
+<a href=/blog/ data-nav=blog>Blog</a></nav><span class=dock__sep aria-hidden=true></span><div class=dock-tools role=toolbar aria-label="Canvas tools"><button type=button class=tool-btn id=toolSelect aria-pressed=true aria-label="Select tool (V)" data-tip="Select · V">
+<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 2.2 13 7 8.5 8.3 6.6 13z"/></svg>
+</button>
+<button type=button class=tool-btn id=toolComment aria-pressed=false aria-label="Comment tool (C)" data-tip="Comment · C">
+<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5V8A5.5 5.5.0 118 13.5z"/></svg>
+<span class=tool-btn__badge id=commentBadge></span>
+</button>
+<button type=button class="tool-btn tool-btn--dev" id=toolDev aria-pressed=false aria-label="Dev Mode Inspector (I)" data-tip="Dev Mode · I">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+</button>
+<button type=button class=tool-btn id=toolCmd aria-label="Agent Command Palette (Cmd+K)" data-tip="Search · ⌘K">
+<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button></div></div></div></div><div class=cmd-backdrop id=cmdModal hidden role=dialog aria-modal=true aria-label="Command palette"><div class=cmd-modal><div class=cmd-input-row><i class="fa-solid fa-magnifying-glass" aria-hidden=true></i>
+<input type=search id=cmdInput placeholder="Projects, Articles, Agent Flows…" autocomplete=off>
+<button type=button class=cmd-close-btn id=cmdCloseBtn aria-label=Close>
+<i class="fa-solid fa-xmark"></i></button></div><div class=cmd-tray><div class=cmd-tray__head><span id=cmdTrayTitle>Explore & Quick Flows</span>
+<button type=button class=cmd-tray__clear id=cmdClearBtn>Reset filter</button></div><div class=cmd-list id=cmdList></div></div><div class=cmd-pills id=cmdPills role=group aria-label="Filter categories"><button type=button class="candy-pill candy-pill--orange" data-cmd-cat=all>
+<span class=candy-pill__dot id=cmdCountAll>4</span>
+<span>All Flows</span>
+</button>
+<button type=button class="candy-pill candy-pill--amber is-inactive" data-cmd-cat=frames>
+<span class=candy-pill__dot><i class="fa-solid fa-layer-group"></i></span>
+<span>Frames</span>
+</button>
+<button type=button class="candy-pill candy-pill--purple is-inactive" data-cmd-cat=agents>
+<span class=candy-pill__dot><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+<span>AI Agents</span>
+</button>
+<button type=button class="candy-pill candy-pill--green is-inactive" data-cmd-cat=work>
+<span class=candy-pill__dot><i class="fa-solid fa-cube"></i></span>
+<span>Projects & Blog</span></button></div></div></div><div id=comment-layer aria-label="Figma comments"></div><div id=dev-inspector aria-hidden=true><div class=dev-box id=devBox><span class=dev-box__tag id=devTag></span>
+<span class=dev-box__dim id=devDim></span></div></div><div id=canvas-transition aria-hidden=true></div><div class=toast id=toast role=status aria-live=polite></div><div id=live class=sr-only aria-live=polite></div><script type=application/json id=haululKnowledge>{"name":"\"Muhammad Haulul Azkiyaaa\"","cvURL":"\"/files/cv.pdf\"","summary":"\"Software Engineer with experience building web and mobile applications across AI, healthtech, and edtech domains. I care about shipping clean and impactful software. Deeply interested in Cloud, AI, and Web3 to exploring how to build an enterprise grade products.\\n\"","certCount":56,"skills":["\"JavaScript / TypeScript\"","\"React\"","\"Angular\"","\"Flutter\"","\"Node.js\"","\"PostgreSQL\"","\"Docker\"","\"Google Cloud\"","\"Azure\"","\"Git\"","\"Figma\"","\"Laravel\""],"projects":[{"title":"\"MoveQuest\"","year":2025,"desc":"\"Gamified app designed to reduce digital sedentary behavior and encourage physical activity through quest-based challenges and rewards.\"","award":"\"2nd Place – UX Design Competition Sitefest 4.0\"","tags":"[\"UI/UX\",\"Figma\",\"Mobile\",\"Gamification\"]"},{"title":"\"Nutrizee\"","year":2025,"desc":"\"AI-powered cross-platform app using Flutter and Azure OpenAI to scan food and track family nutrition in Indonesia. Integrated computer vision, user dashboard, and Azure API infrastructure.\"","award":"\"2nd Place – Microsoft elevAIte Hackathon 2025\"","tags":"[\"Flutter\",\"Azure OpenAI\",\"Computer Vision\",\"Mobile\",\"Azure\"]"},{"title":"\"Arunica Academy\"","year":2024,"desc":"\"School-targeted Learning Management System (LMS) designed to streamline digital learning for students and teachers in Indonesian schools.\"","award":"\"Funding Recipient – PKM-KC 2024\"","tags":"[\"Flutter\",\"LMS\",\"Mobile\",\"Education\"]"},{"title":"\"BeSafety\"","year":2024,"desc":"\"Innovative brainwave-based public transportation safety monitoring system that detects driver drowsiness using EEG signals and triggers real-time alerts.\"","award":"\"Runner-Up IEEE YESIST12 Innovation Challenge 2024 (Tunisia)\"","tags":"[\"Flutter\",\"IoT\",\"EEG\",\"Mobile\",\"Safety\"]"},{"title":"\"Counter Carbon\"","year":2024,"desc":"\"Concept application for carbon tracking that helps users monitor and reduce their personal carbon footprint through daily activity logging.\"","award":"\"\"","tags":"[\"Mobile\",\"Flutter\",\"UI/UX\",\"Environment\"]"},{"title":"\"e-Wise\"","year":2024,"desc":"\"Digital waste management app that encourages proper waste sorting and recycling habits through gamification and community engagement features.\"","award":"\"Finalist – IEEE YESIST12 MF Track 2024\"","tags":"[\"Flutter\",\"Mobile\",\"Environment\",\"Gamification\"]"},{"title":"\"GiveFoods\"","year":2024,"desc":"\"UI design concept for a food donation platform connecting surplus food donors with recipients in need, reducing food waste in urban areas.\"","award":"\"\"","tags":"[\"Figma\",\"UI/UX\",\"Social Impact\"]"},{"title":"\"Neumedic\"","year":2024,"desc":"\"Mobile app supporting mental health monitoring for medical frontliners, featuring AI chatbot and stress tracking. Built with Google Cloud and Gemini integration.\"","award":"\"Top 95 – Google Cloud AI for Impact 2024\"","tags":"[\"Flutter\",\"Google Cloud\",\"Gemini AI\",\"Mobile\",\"Mental Health\"]"},{"title":"\"RiseFarmer\"","year":2024,"desc":"\"Mobile app empowering local farmers with digital tools for crop management, market access, and agricultural knowledge sharing.\"","award":"\"3rd Place – MotionHack 2024\"","tags":"[\"Flutter\",\"Mobile\",\"AgriTech\"]"},{"title":"\"Taksonify\"","year":2024,"desc":"\"Gamified biology learning mobile app with object recognition to identify flora and fauna using Flutter and computer vision. Implements a quest system to boost engagement in taxonomy education.\"","award":"\"Bronze Medal – National Digital Innovation Competition (LIDM 2024)\"","tags":"[\"Flutter\",\"Computer Vision\",\"Gamification\",\"Mobile\"]"},{"title":"\"Teman Wisata\"","year":2024,"desc":"\"Smart tourism travel planning app that helps users discover local destinations, plan itineraries, and explore Indonesian tourism with AI-powered recommendations.\"","award":"\"\"","tags":"[\"Flutter\",\"Mobile\",\"Tourism\",\"AI\"]"},{"title":"\"TerraX\"","year":2024,"desc":"\"Web3-based property platform enabling decentralized property ownership, investment, and transactions using blockchain technology.\"","award":"\"3rd Place – Codefest 2024 Hackathon\"","tags":"[\"Web3\",\"Blockchain\",\"React\",\"Solidity\"]"},{"title":"\"Academee\"","year":2023,"desc":"\"Design-based education project tackling challenges in modern learning environments through human-centered UX research and interactive design solutions.\"","award":"\"\"","tags":"[\"Figma\",\"UI/UX\",\"Education\",\"Design Thinking\"]"},{"title":"\"Serenity AI\"","year":2023,"desc":"\"Smart mental health companion mobile chatbot providing emotional support, mood tracking, and AI-driven mental wellness guidance for users.\"","award":"\"Finalist – IEEE YESIST12 Innovation Challenge 2023\"","tags":"[\"Flutter\",\"AI\",\"Mobile\",\"Mental Health\"]"},{"title":"\"SIMPKL\"","year":2023,"desc":"\"Internship management system for vocational schools. Built with React frontend, Node.js/Express.js/Prisma/PostgreSQL backend, with full CI/CD pipeline, QA testing (Katalon, SonarQube, Cypress), and system architecture design.\"","award":"\"3rd Place – Business Idea Competition 2024\"","tags":"[\"React\",\"Node.js\",\"Express.js\",\"PostgreSQL\",\"Prisma\",\"Docker\",\"CI/CD\"]"},{"title":"\"Portal Akademik Mahasiswa (Pama)\"","year":2022,"desc":"\"Web-based academic portal inspired by modern university systems, providing students with integrated access to grades, schedules, and administrative services.\"","award":"\"2nd Place – Software Engineering Competition Scholarship 2022\"","tags":"[\"Web\",\"PHP\",\"MySQL\",\"Bootstrap\"]"},{"title":"\"Template Divi UMKM\"","year":2022,"desc":"\"Premium web storefront template for small and medium businesses (UMKM), providing an easy-to-use e-commerce solution built with WordPress and Elementor.\"","award":"\"3rd Place – UMKM Web Design Competition 2022\"","tags":"[\"WordPress\",\"Elementor\",\"WooCommerce\",\"UI/UX\"]"}],"achievements":[{"placement":"\"2nd Winner\"","competition":"\"Hackathon elevAIte Indonesia 2025\"","date":"\"Jun 2025\"","field":"\"AI / Health Tech\""},{"placement":"\"2nd Winner\"","competition":"\"UX Design Sitefest 4.0\"","date":"\"May 2025\"","field":"\"UX / UI Design\""},{"placement":"\"3rd Winner\"","competition":"\"Business Idea Competition 2024\"","date":"\"Dec 2024\"","field":"\"EdTech / Entrepreneurship\""},{"placement":"\"Top 95\"","competition":"\"Google Cloud AI for Impact 2024\"","date":"\"Dec 2024\"","field":"\"AI / Healthcare\""},{"placement":"\"3rd Winner\"","competition":"\"UX Design Hology 7.0\"","date":"\"Nov 2024\"","field":"\"UX Design\""},{"placement":"\"Grand Finalist\"","competition":"\"IEEE YESIST12 Maker Fair Track 2024\"","date":"\"Sep 2024\"","field":"\"Sustainability / Environmental Tech\""},{"placement":"\"Runner Up\"","competition":"\"IEEE YESIST12 Innovation Challenge Track 2024\"","date":"\"Sep 2024\"","field":"\"Innovation Challenge\""},{"placement":"\"Funding Recipient\"","competition":"\"Student Creativity Program – Innovative Work (PKM-KI) 2024\"","date":"\"Aug 2024\"","field":"\"Educational Technology\""},{"placement":"\"3rd Winner\"","competition":"\"Student Digital Innovation Competition (LIDM) 2024\"","date":"\"Jun 2024\"","field":"\"Education Digital Learning\""},{"placement":"\"1st Winner\"","competition":"\"IEEE YESIST12 Innovation Challenge Preliminary Round 2024\"","date":"\"May 2024\"","field":"\"Hardware / Health Tech\""},{"placement":"\"3rd Winner\"","competition":"\"MotionHack 3.0\"","date":"\"Mar 2024\"","field":"\"Mobile / AgriTech\""},{"placement":"\"2nd Winner\"","competition":"\"Codefest Hackathon 2023\"","date":"\"Jan 2024\"","field":"\"Web3 / Blockchain\""},{"placement":"\"Finalist\"","competition":"\"IEEE YESIST12 Innovation Challenge Preliminary Round 2023\"","date":"\"Jul 2023\"","field":"\"AI / Mental Health\""},{"placement":"\"Top 2000\"","competition":"\"IndonesiaNext Season 7\"","date":"\"Apr 2023\"","field":"\"Professional Development\""},{"placement":"\"2nd Winner\"","competition":"\"Software Engineer Competition Scholarship (SECS) 2022\"","date":"\"Sep 2022\"","field":"\"Software Engineering\""},{"placement":"\"3rd Winner\"","competition":"\"UMKM Website Design Competition 2022\"","date":"\"Aug 2022\"","field":"\"Web Design / E-Commerce\""}],"experience":[{"role":"\"Frontend Developer\"","company":"\"Direktorat Pusat Teknologi Informasi (PuTI), Telkom University\"","period":"\"Oct 2022 – Present\""},{"role":"\"Frontend Web Developer\"","company":"\"Human-Centric Engineering Research Center (HUMIC)\"","period":"\"Mar 2025 – May 2025\""},{"role":"\"WordPress Developer\"","company":"\"MCHub Indonesia\"","period":"\"Sep 2023 – Aug 2024\""},{"role":"\"Community Manager\"","company":"\"MCHub Indonesia\"","period":"\"Mar 2021 – Nov 2023\""}],"blogs":[{"title":"\"Building Resilient Microservices with Go and gRPC\"","url":"\"/blog/building-resilient-microservices/\"","category":"\"Backend\""},{"title":"\"PostgreSQL Query Optimization: From 10s to 50ms\"","url":"\"/blog/postgres-query-optimization/\"","category":"\"Database\""},{"title":"\"Terraform State Management in a Team Environment\"","url":"\"/blog/terraform-state-management/\"","category":"\"DevOps\""},{"title":"\"Kafka Consumer Patterns You Should Know\"","url":"\"/blog/kafka-consumer-patterns/\"","category":"\"Backend\""}]}</script><script src="/js/agents.js?v=1798028873" defer></script><script src="/js/canvas-engine.js?v=1798028873" defer></script><script src="/js/app.js?v=1798028873" defer></script></body></html>

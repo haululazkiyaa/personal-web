@@ -3,1833 +3,935 @@
 <head>
 	<meta name="generator" content="Hugo 0.159.1"><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Haulul Azkiya — Portfolio</title>
-  <meta name="description" content="Personal portfolio of Muhammad Haulul Azkiyaa — Software Engineer based in Bandung, Indonesia." />
-  <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="/css/main.css?v=1782753997" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Haulul — Portfolio</title>
+  <meta name="description" content="Personal portfolio of Muhammad Haulul Azkiyaaa — Software Engineer based in Bandung, Indonesia." />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e0e11" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('haulul.theme.v1');
+      var theme = savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+      document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+        m.content = theme === 'dark' ? '#0e0e11' : '#ffffff';
+      });
+    } catch (e) {}
+    document.documentElement.classList.add('js');
+    try {
+      var isHome = location.pathname === '/' || location.pathname === '/index.html';
+      if (isHome && !sessionStorage.getItem('haulul.boot.v1') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('is-booting');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    html.is-booting { background: #e7e7ec; }
+    html.is-booting[data-theme="dark"] { background: #1b1b20; }
+    html.is-booting body > :not(#canvas-transition) {
+      visibility: hidden;
+      animation: 0s 4.5s forwards haulul-boot-fallback;
+    }
+    @keyframes haulul-boot-fallback { to { visibility: visible; } }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
+  <link rel="stylesheet" href="/css/main.css?v=1798028939" />
   <script src="https://kit.fontawesome.com/d1186bca51.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/Flip.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js" defer></script>
 </head>
-<body class="section-home">
-  <main>
+<body>
+  <a class="skip-link" href="#main" data-no-canvas>Skip to content</a>
+
+  
+<div class="canvas-hud ui-panel" id="canvasHud">
+  <a href="/" class="canvas-hud__home" aria-label="Home" data-tip="Home">
+    <i class="fa-solid fa-house" aria-hidden="true"></i>
+  </a>
+  <span class="canvas-hud__sep" aria-hidden="true">/</span>
+  <button type="button" class="canvas-hud__file" id="canvasMapBtn" aria-expanded="false" aria-controls="canvasMap" title="Switch canvas frames">
+    <span class="canvas-hud__page" id="hudPageName">Home</span>
+    <i class="fa-solid fa-chevron-down canvas-hud__chev" aria-hidden="true"></i>
+  </button>
+  <button type="button" class="canvas-hud__shortcut" id="hudShortcutBtn" aria-label="Command palette (Cmd+K)" data-tip="Shortcuts · ⌘K">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
+    </svg>
+  </button>
+</div>
+
+
+<div class="canvas-map ui-panel" id="canvasMap" hidden>
+  <div class="canvas-map__head">
+    <span>Canvas Frames</span>
+    <span id="hudZoomBtn">100%</span>
+  </div>
+  <div class="canvas-map__list">
+    <a href="/" class="canvas-map__item" data-nav="home"><span># Home</span><span class="canvas-map__coord">0, 0</span></a>
+    <a href="/about/" class="canvas-map__item" data-nav="about"><span># About</span><span class="canvas-map__coord">1, 0</span></a>
+    <a href="/projects/" class="canvas-map__item" data-nav="projects"><span># Portfolio</span><span class="canvas-map__coord">2, 0</span></a>
+    <a href="/blog/" class="canvas-map__item" data-nav="blog"><span># Blog</span><span class="canvas-map__coord">3, 0</span></a>
+  </div>
+  <div class="canvas-map__divider"></div>
+  <button type="button" class="canvas-map__action" data-action="replay-boot">
+    <span>Replay intro canvas</span>
+    <i class="fa-solid fa-rotate-left"></i>
+  </button>
+  <button type="button" class="canvas-map__action" data-action="toggle-dev">
+    <span>Toggle Dev Mode</span>
+    <span class="canvas-map__coord">I</span>
+  </button>
+</div>
+
+
+<div class="top-right-hud">
+  <div class="presence-pill ui-panel" id="presencePill" title="Active collaborators on this canvas">
+    <div class="presence-pill__avatars" id="presenceAvatars">
+      <span class="presence-av presence-av--owner" style="--c: var(--accent)" title="Haulul · Lead Engineer">
+        <img src="/images/avatar.png" alt="Haulul" />
+      </span>
+    </div>
+    <span class="presence-pill__live">
+      <i class="presence-pill__dot" aria-hidden="true"></i>
+      <span class="presence-pill__count" id="presenceCount">4 live</span>
+    </span>
+  </div>
+  <button class="theme-btn ui-panel" id="themeBtn" type="button" aria-pressed="false" aria-label="Switch theme (D)" title="Switch Figma theme variables (D)">
+    <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+      <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+    </svg>
+    <span class="theme-btn__label" id="themeLabel">Light</span>
+    <span class="theme-btn__kbd">D</span>
+  </button>
+</div>
+
+
+      
+
+<main
+  id="main"
+  tabindex="-1"
+  data-canvas-page
+  data-ns="home"
+  data-title="Home"
+  data-seo-title="Haulul — Portfolio"
+  class="page page--home"
+>
+  
+  <section
+    class="hero"
+    id="hero"
+    data-dev-name="<HeroCanvas />"
+    aria-label="Introduction"
+  >
     
-  <section id="hero" class="hero-section">
-  <div class="container">
-    <div class="hero-content">
-      <div class="hero-text">
-        <p class="hero-greeting" data-reveal style="--reveal-delay: 0s">
-          Hi, I'm
-        </p>
-        <h1 class="hero-name" data-reveal style="--reveal-delay: 0.08s">
-          Haulul
-        </h1>
-        <p class="hero-tagline" data-reveal style="--reveal-delay: 0.16s">
-          Software Engineer @ Telkom University | Google AI Professional
-          Certificate | Building Web & Mobile Apps with Angular, Flutter & Cloud
-        </p>
-        <div class="hero-actions" data-reveal style="--reveal-delay: 0.24s">
-          <a
-            class="btn btn-primary"
-            href="/files/cv.pdf"
-            target="_blank"
-            >Download CV</a
+    <div class="hero__objects" data-edit="objects">
+      
+      <div
+        class="float-node"
+        data-depth="0.85"
+        data-tip="TypeScript"
+        style="--x: 11%; --y: 13%; --sz: 88px; --rot: -13deg; --bob-delay: 0s"
+      >
+        <span class="candy-3d candy-3d--ts" aria-label="TypeScript">
+          <svg viewBox="0 0 110 86" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="cg-ts-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#8fd1ff" stop-opacity="0.96" />
+                <stop offset="52%" stop-color="#3182f6" stop-opacity="0.92" />
+                <stop offset="100%" stop-color="#1955c8" stop-opacity="0.95" />
+              </linearGradient>
+              <linearGradient id="cg-ts-gloss" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.82" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <text
+              x="55"
+              y="69"
+              text-anchor="middle"
+              font-family="Geist,system-ui,sans-serif"
+              font-weight="900"
+              font-size="60"
+              letter-spacing="-3"
+              fill="#123d96"
+              opacity="0.85"
+            >
+              TS
+            </text>
+            <text
+              x="55"
+              y="63"
+              text-anchor="middle"
+              font-family="Geist,system-ui,sans-serif"
+              font-weight="900"
+              font-size="60"
+              letter-spacing="-3"
+              fill="url(#cg-ts-fill)"
+              stroke="rgba(255,255,255,0.68)"
+              stroke-width="2.4"
+              paint-order="stroke"
+            >
+              TS
+            </text>
+            <text
+              x="55"
+              y="61"
+              text-anchor="middle"
+              font-family="Geist,system-ui,sans-serif"
+              font-weight="900"
+              font-size="60"
+              letter-spacing="-3"
+              fill="url(#cg-ts-gloss)"
+              opacity="0.55"
+            >
+              TS
+            </text>
+          </svg>
+        </span>
+      </div>
+
+      
+      <div
+        class="float-node"
+        data-depth="0.55"
+        data-tip="JavaScript"
+        style="--x: 3%; --y: 38%; --sz: 102px; --rot: 11deg; --bob-delay: -1.4s"
+      >
+        <span class="candy-3d candy-3d--js" aria-label="JavaScript">
+          <svg viewBox="0 0 110 86" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="cg-js-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff89c" stop-opacity="0.98" />
+                <stop offset="50%" stop-color="#ffd538" stop-opacity="0.94" />
+                <stop offset="100%" stop-color="#f2a900" stop-opacity="0.95" />
+              </linearGradient>
+              <linearGradient id="cg-js-gloss" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <text
+              x="55"
+              y="69"
+              text-anchor="middle"
+              font-family="Geist,system-ui,sans-serif"
+              font-weight="900"
+              font-size="62"
+              letter-spacing="-2.5"
+              fill="#c78300"
+              opacity="0.88"
+            >
+              JS
+            </text>
+            <text
+              x="55"
+              y="63"
+              text-anchor="middle"
+              font-family="Geist,system-ui,sans-serif"
+              font-weight="900"
+              font-size="62"
+              letter-spacing="-2.5"
+              fill="url(#cg-js-fill)"
+              stroke="rgba(255,255,255,0.78)"
+              stroke-width="2.5"
+              paint-order="stroke"
+            >
+              JS
+            </text>
+            <text
+              x="55"
+              y="60"
+              text-anchor="middle"
+              font-family="Geist,system-ui,sans-serif"
+              font-weight="900"
+              font-size="62"
+              letter-spacing="-2.5"
+              fill="url(#cg-js-gloss)"
+              opacity="0.62"
+            >
+              JS
+            </text>
+          </svg>
+        </span>
+      </div>
+
+      
+      <div
+        class="float-node"
+        data-depth="0.72"
+        data-tip="Angular"
+        style="--x: 15%; --y: 63%; --sz: 84px; --rot: -9deg; --bob-delay: -2.6s"
+      >
+        <span class="candy-3d candy-3d--angular" aria-label="Angular">
+          <svg viewBox="0 0 88 94" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="cg-ng-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ff9ab3" stop-opacity="0.95" />
+                <stop offset="48%" stop-color="#f22959" stop-opacity="0.92" />
+                <stop offset="100%" stop-color="#b80030" stop-opacity="0.96" />
+              </linearGradient>
+              <linearGradient id="cg-ng-shine" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7" />
+                <stop offset="55%" stop-color="#ffffff" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M44 12 10 24l5.4 44.5L44 86l28.6-17.5L78 24 44 12Z"
+              fill="#8c0024"
+              opacity="0.85"
+            />
+            <path
+              d="M44 6 10 18l5.4 44.5L44 80l28.6-17.5L78 18 44 6Z"
+              fill="url(#cg-ng-fill)"
+              stroke="rgba(255,255,255,0.68)"
+              stroke-width="2.6"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M44 6 10 18l5.4 44.5L44 80V6Z"
+              fill="url(#cg-ng-shine)"
+              opacity="0.45"
+            />
+            <path
+              d="M44 20 26.5 59h7.8l3.5-8.8h12.4l3.5 8.8h7.8L44 20Zm0 13.4 4.2 10.6h-8.4L44 33.4Z"
+              fill="#ffffff"
+              fill-opacity="0.95"
+            />
+          </svg>
+        </span>
+      </div>
+
+      
+      <div
+        class="float-node"
+        data-depth="0.92"
+        data-tip="Golang"
+        style="--x: 6%; --y: 80%; --sz: 64px; --rot: 15deg; --bob-delay: -3.5s"
+      >
+        <span class="candy-3d candy-3d--go" aria-label="Golang">
+          <svg viewBox="0 0 116 74" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="cg-go-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#a8f5ff" stop-opacity="0.98" />
+                <stop offset="52%" stop-color="#19c6e8" stop-opacity="0.92" />
+                <stop offset="100%" stop-color="#0089b0" stop-opacity="0.95" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M8 26h15M4 37h17M10 48h13"
+              stroke="#6ce5ff"
+              stroke-width="4.5"
+              stroke-linecap="round"
+            />
+            <text
+              x="72"
+              y="59"
+              text-anchor="middle"
+              font-family="Geist,system-ui,sans-serif"
+              font-weight="900"
+              font-style="italic"
+              font-size="52"
+              letter-spacing="-2"
+              fill="#006887"
+              opacity="0.85"
+            >
+              Go
+            </text>
+            <text
+              x="72"
+              y="54"
+              text-anchor="middle"
+              font-family="Geist,system-ui,sans-serif"
+              font-weight="900"
+              font-style="italic"
+              font-size="52"
+              letter-spacing="-2"
+              fill="url(#cg-go-fill)"
+              stroke="rgba(255,255,255,0.72)"
+              stroke-width="2.2"
+              paint-order="stroke"
+            >
+              Go
+            </text>
+          </svg>
+        </span>
+      </div>
+
+      
+      <div
+        class="float-node"
+        data-depth="0.62"
+        data-tip="Next.js"
+        style="--x: 79%; --y: 12%; --sz: 70px; --rot: 13deg; --bob-delay: -0.7s"
+      >
+        <span class="candy-3d candy-3d--next" aria-label="Next.js">
+          <svg viewBox="0 0 88 88" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="cg-nx-fill" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#76768c" stop-opacity="0.95" />
+                <stop offset="45%" stop-color="#272733" stop-opacity="0.92" />
+                <stop offset="100%" stop-color="#0d0d12" stop-opacity="0.96" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M22 72V22l44 54M66 22v28"
+              stroke="#08080c"
+              stroke-width="14"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              opacity="0.85"
+            />
+            <path
+              d="M22 66V16l44 54M66 16v28"
+              stroke="url(#cg-nx-fill)"
+              stroke-width="14"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M22 66V16l44 54M66 16v28"
+              stroke="rgba(255,255,255,0.48)"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+      </div>
+
+      
+      <div
+        class="float-node"
+        data-depth="0.82"
+        data-tip="React"
+        style="
+          --x: 86%;
+          --y: 35%;
+          --sz: 104px;
+          --rot: -10deg;
+          --bob-delay: -1.9s;
+        "
+      >
+        <span class="candy-3d candy-3d--react" aria-label="React">
+          <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="cg-re-ring" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#b8f4ff" />
+                <stop offset="55%" stop-color="#22cbf2" />
+                <stop offset="100%" stop-color="#0685b8" />
+              </linearGradient>
+              <radialGradient id="cg-re-core" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="45%" stop-color="#61e3ff" />
+                <stop offset="100%" stop-color="#0891c7" />
+              </radialGradient>
+            </defs>
+            <g transform="translate(0,4)" opacity="0.55">
+              <ellipse
+                cx="50"
+                cy="50"
+                rx="40"
+                ry="16"
+                stroke="#046a94"
+                stroke-width="6.5"
+              />
+              <ellipse
+                cx="50"
+                cy="50"
+                rx="40"
+                ry="16"
+                stroke="#046a94"
+                stroke-width="6.5"
+                transform="rotate(60 50 50)"
+              />
+              <ellipse
+                cx="50"
+                cy="50"
+                rx="40"
+                ry="16"
+                stroke="#046a94"
+                stroke-width="6.5"
+                transform="rotate(120 50 50)"
+              />
+            </g>
+            <g>
+              <ellipse
+                cx="50"
+                cy="50"
+                rx="40"
+                ry="16"
+                stroke="url(#cg-re-ring)"
+                stroke-width="6.5"
+              />
+              <ellipse
+                cx="50"
+                cy="50"
+                rx="40"
+                ry="16"
+                stroke="url(#cg-re-ring)"
+                stroke-width="6.5"
+                transform="rotate(60 50 50)"
+              />
+              <ellipse
+                cx="50"
+                cy="50"
+                rx="40"
+                ry="16"
+                stroke="url(#cg-re-ring)"
+                stroke-width="6.5"
+                transform="rotate(120 50 50)"
+              />
+            </g>
+            <circle
+              cx="50"
+              cy="50"
+              r="10.5"
+              fill="url(#cg-re-core)"
+              stroke="rgba(255,255,255,0.75)"
+              stroke-width="2"
+            />
+          </svg>
+        </span>
+      </div>
+
+      
+      <div
+        class="float-node"
+        data-depth="0.58"
+        data-tip="Flutter"
+        style="--x: 75%; --y: 62%; --sz: 82px; --rot: 9deg; --bob-delay: -2.9s"
+      >
+        <span class="candy-3d candy-3d--flutter" aria-label="Flutter">
+          <svg viewBox="0 0 88 96" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="cg-fl-top" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#a6e4ff" stop-opacity="0.96" />
+                <stop offset="100%" stop-color="#2fa8ff" stop-opacity="0.92" />
+              </linearGradient>
+              <linearGradient id="cg-fl-bot" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#389dff" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#0553b1" stop-opacity="0.96" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M51 12 14 49l11.5 11.5L74 12H51Z"
+              fill="#064f9c"
+              opacity="0.5"
+            />
+            <path
+              d="M51 6 14 43l11.5 11.5L74 6H51Z"
+              fill="url(#cg-fl-top)"
+              stroke="rgba(255,255,255,0.72)"
+              stroke-width="2.4"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M51 44 31 64l11.5 11.5L74 44H51Z"
+              fill="url(#cg-fl-top)"
+              stroke="rgba(255,255,255,0.68)"
+              stroke-width="2.2"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M31 64 54 87h22L53 64 42 53 31 64Z"
+              fill="url(#cg-fl-bot)"
+              stroke="rgba(255,255,255,0.55)"
+              stroke-width="2.2"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+      </div>
+
+      
+      <div
+        class="float-node"
+        data-depth="0.9"
+        data-tip="AWS"
+        style="
+          --x: 84%;
+          --y: 79%;
+          --sz: 74px;
+          --rot: -14deg;
+          --bob-delay: -3.9s;
+        "
+      >
+        <span class="candy-3d candy-3d--aws" aria-label="AWS">
+          <svg viewBox="0 0 112 80" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="cg-aws-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffd28a" stop-opacity="0.98" />
+                <stop offset="50%" stop-color="#ff9924" stop-opacity="0.94" />
+                <stop offset="100%" stop-color="#e36200" stop-opacity="0.96" />
+              </linearGradient>
+            </defs>
+            <text
+              x="56"
+              y="45"
+              text-anchor="middle"
+              font-family="Geist,system-ui,sans-serif"
+              font-weight="900"
+              font-size="38"
+              letter-spacing="-1.5"
+              fill="#9c4200"
+              opacity="0.82"
+            >
+              aws
+            </text>
+            <text
+              x="56"
+              y="41"
+              text-anchor="middle"
+              font-family="Geist,system-ui,sans-serif"
+              font-weight="900"
+              font-size="38"
+              letter-spacing="-1.5"
+              fill="url(#cg-aws-fill)"
+              stroke="rgba(255,255,255,0.75)"
+              stroke-width="2"
+              paint-order="stroke"
+            >
+              aws
+            </text>
+            <path
+              d="M18 57c22 14 54 14 76 0"
+              stroke="#9c4200"
+              stroke-width="7.5"
+              stroke-linecap="round"
+              opacity="0.65"
+            />
+            <path
+              d="M18 54c22 14 54 14 76 0"
+              stroke="url(#cg-aws-fill)"
+              stroke-width="7.5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M84 50l13 3.4-4.5 12"
+              stroke="url(#cg-aws-fill)"
+              stroke-width="6.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+      </div>
+    </div>
+
+    
+    <div class="hero-card" data-dev-name="<MobileHeroFrame />">
+      <div class="hero-banner" data-dev-name="<GrainyGradientBanner />">
+        <div class="hero-banner__gradient" aria-hidden="true"></div>
+        <div class="hero-banner__grain" aria-hidden="true"></div>
+        <div class="hero-avatar-anchor" data-dev-name="<ProfileAvatar />">
+          <img
+            class="hero__avatar"
+            src="/images/avatar.png"
+            alt="Muhammad Haulul Azkiyaa"
+            width="86"
+            height="86"
+          />
+          <span class="hero__status-dot" title="Online in Indonesia"></span>
+        </div>
+      </div>
+
+      <div class="hero__inner">
+        <h1 class="hero__typing-wrap" tabindex="-1">
+          <span
+            class="sel sel--component hero__typing-box"
+            data-edit="title"
+            data-dev-name="◇ Text / Greeting"
           >
+            <span class="sel__tag">◇ Haulul</span>
+            <span id="heroTypingText">Hi, I'm Haulul</span>
+            <span class="hero__caret" aria-hidden="true"></span>
+            <i class="sel__c sel__c--tl" aria-hidden="true"></i>
+            <i class="sel__c sel__c--tr" aria-hidden="true"></i>
+            <i class="sel__c sel__c--bl" aria-hidden="true"></i>
+            <i class="sel__c sel__c--br" aria-hidden="true"></i>
+          </span>
+        </h1>
+
+        <p class="hero__role-line" data-dev-name="<RoleTicker />">
+          <span class="hero__role-row">
+            <span>Currently</span>
+            <span class="role-pill" id="heroRolePill" data-role-color="blue">
+              <span class="role-pill__text" id="heroRoleText">Fullstack</span>
+            </span>
+            <span>Software Engineer</span>
+          </span>
+          <span class="hero__loc">
+            based in Indonesia
+            <svg
+              class="flag-id"
+              width="20"
+              height="14"
+              viewBox="0 0 18 13"
+              aria-label="Indonesia flag"
+            >
+              <rect width="18" height="6.5" rx="2" fill="#e71d2f" />
+              <rect y="6.5" width="18" height="6.5" rx="2" fill="#ffffff" />
+              <rect
+                x="0.4"
+                y="0.4"
+                width="17.2"
+                height="12.2"
+                rx="2"
+                fill="none"
+                stroke="rgba(0,0,0,0.14)"
+                stroke-width="0.8"
+              />
+            </svg>
+          </span>
+        </p>
+
+        <p class="hero__lede">
+          Building production grade web &amp; mobile apps using TypeScript,
+          Angular, Flutter, Go, AWS and AI. Graduated form Software Engineering
+          <span class="hero__edu-badge" tabindex="0"
+            >Telkom University<span class="hero__edu-cap" aria-hidden="true"
+              >🎓</span
+            ></span
+          >
+          .
+        </p>
+
+        <div
+          class="hero__cta"
+          data-edit="cta-row"
+          data-dev-name="Auto-Layout / CTA"
+        >
           <a
-            class="btn btn-secondary"
-            href="https://canva.link/sbdbzbmylfdmd4a"
+            class="glossy glossy--blue"
+            href="mailto:hi@haululazkiyaa.id"
+            data-no-canvas
+          >
+            Get in touch
+          </a>
+          <a
+            class="glossy-icon"
+            href="https://linkedin.com/in/haululazkiyaa"
             target="_blank"
             rel="noopener"
-            >View Portfolio</a
+            data-no-canvas
+            aria-label="LinkedIn"
+            title="LinkedIn"
           >
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a
+            class="glossy-icon"
+            href="https://github.com/haululazkiyaa"
+            target="_blank"
+            rel="noopener"
+            data-no-canvas
+            aria-label="GitHub"
+            title="GitHub"
+          >
+            <i class="fa-brands fa-github"></i>
+          </a>
         </div>
-      </div>
-      <div class="hero-photo" data-reveal style="--reveal-delay: 0.12s">
-        <img src="/images/profile.gif" alt="Haulul Azkiya" />
+
+        <p class="hero__hint">
+          <span><kbd>C</kbd> Comment</span>
+          <span>·</span>
+          <span><kbd>D</kbd> Theme</span>
+          <span>·</span>
+          <span><kbd>I</kbd> Dev Mode</span>
+          <span>·</span>
+          <span><kbd>⌘K</kbd> Search</span>
+        </p>
       </div>
     </div>
+  </section>
+</main>
+
+
+  <div class="dock-stack" id="dockStack">
+  
+  <div class="ai-reply" id="aiReplyCard" hidden role="region" aria-live="polite" aria-label="AI Agent response">
+    <div class="ai-reply__head">
+      <div class="ai-reply__who">
+        <span class="ai-reply__av" id="aiReplyAv"></span>
+        <span><b>Synth</b> <small>· Haulul's AI Agent</small></span>
+      </div>
+      <button type="button" class="cmd-close-btn ai-reply__close" id="aiReplyClose" aria-label="Close response">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="ai-reply__body" id="aiReplyBody"></div>
+    <div class="ai-reply__actions" id="aiReplyActions"></div>
   </div>
-</section>
 
   
-<section id="about" class="about-section">
-  <div class="container">
-    <div class="about-photo">
-      <img src="/images/mypict.jpg" alt="Photo" />
-    </div>
-    <h2 class="section-title">About Me</h2>
-
-    <div class="about-summary">
-      <p>Software Engineer with experience building web and mobile applications across AI, healthtech, and edtech domains. I care about shipping clean and impactful software. Deeply interested in Cloud, AI, and Web3 to exploring how to build an enterprise grade products.
-</p>
-    </div>
-
-    <div class="about-skills">
-      <h3>Tools &amp; Technologies</h3>
-      <ul class="skills-list">
-        
-        <li class="skill-badge"><i class="fa-brands fa-js"></i> JavaScript / TypeScript</li>
-        
-        <li class="skill-badge"><i class="fa-brands fa-react"></i> React</li>
-        
-        <li class="skill-badge"><i class="fa-brands fa-angular"></i> Angular</li>
-        
-        <li class="skill-badge"><i class="fa-solid fa-mobile-screen"></i> Flutter</li>
-        
-        <li class="skill-badge"><i class="fa-brands fa-node-js"></i> Node.js</li>
-        
-        <li class="skill-badge"><i class="fa-solid fa-database"></i> PostgreSQL</li>
-        
-        <li class="skill-badge"><i class="fa-brands fa-docker"></i> Docker</li>
-        
-        <li class="skill-badge"><i class="fa-brands fa-google"></i> Google Cloud</li>
-        
-        <li class="skill-badge"><i class="fa-brands fa-microsoft"></i> Azure</li>
-        
-        <li class="skill-badge"><i class="fa-brands fa-git-alt"></i> Git</li>
-        
-        <li class="skill-badge"><i class="fa-brands fa-figma"></i> Figma</li>
-        
-        <li class="skill-badge"><i class="fa-brands fa-laravel"></i> Laravel</li>
-        
-      </ul>
-    </div>
-
-    <div class="about-certs">
-      <h3>Certifications</h3>
-      <div class="cert-carousel" id="certCarousel">
-        <div class="cert-track">
-            
-          <a class="cert-badge-link" href="https://www.credly.com/badges/87822d5f-73c0-4299-bfef-46488a8a6a6a/public_url" target="_blank" rel="noopener" title="Google AI for App Building">
-            <img class="cert-badge" src="/images/certs/coursera-google-ai-for-app-building.png" alt="Google AI for App Building" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/f85f9dfb-bc7a-4014-acf1-56147a761fe9/public_url" target="_blank" rel="noopener" title="Google AI for Data Analysis">
-            <img class="cert-badge" src="/images/certs/coursera-google-ai-for-data-analysis.png" alt="Google AI for Data Analysis" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/53d1cbc5-479a-43dd-b6c4-d5d71e55b914/public_url" target="_blank" rel="noopener" title="Google AI Professional Certificate">
-            <img class="cert-badge" src="/images/certs/coursera-google-ai-professional-certificate.png" alt="Google AI Professional Certificate" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/d8d69f73-0006-4fce-b33d-e38e624aad34/public_url" target="_blank" rel="noopener" title="Google AI for Brainstorming and Planning">
-            <img class="cert-badge" src="/images/certs/coursera-google-ai-for-brainstorming-and-planning.png" alt="Google AI for Brainstorming and Planning" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/7fa23b51-0de8-4aa4-acb3-a1fbb30131ed/public_url" target="_blank" rel="noopener" title="Google AI for Content Creation">
-            <img class="cert-badge" src="/images/certs/coursera-google-ai-for-content-creation.png" alt="Google AI for Content Creation" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/df46a43e-5b77-479a-b28d-479eb9e92e7a/public_url" target="_blank" rel="noopener" title="Google AI for Research and Insights">
-            <img class="cert-badge" src="/images/certs/coursera-google-ai-for-research-and-insights.png" alt="Google AI for Research and Insights" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/b17a6530-7200-4ede-a6d0-847b14b8f5cb/public_url" target="_blank" rel="noopener" title="Google AI for Writing and Communicating">
-            <img class="cert-badge" src="/images/certs/coursera-google-ai-for-writing-and-communicating.png" alt="Google AI for Writing and Communicating" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/74ab9005-bbdc-42b7-820f-1430e4637dfe/public_url" target="_blank" rel="noopener" title="Google AI Fundamentals">
-            <img class="cert-badge" src="/images/certs/coursera-google-ai-fundamentals.png" alt="Google AI Fundamentals" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/e028a0a5-2e9d-4199-9e54-af220e184ab7/public_url" target="_blank" rel="noopener" title="AWS Educate Introduction to Cloud 101">
-            <img class="cert-badge" src="/images/certs/aws-aws-educate-introduction-to-cloud-101.png" alt="AWS Educate Introduction to Cloud 101" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/8c8491af-a526-4351-8d53-67084dc24244/public_url" target="_blank" rel="noopener" title="Use Machine Learning APIs on Google Cloud">
-            <img class="cert-badge" src="/images/certs/gcp-use-machine-learning-apis-on-google.png" alt="Use Machine Learning APIs on Google Cloud" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/8d5226c0-0eb1-4ec7-96fd-6bdee217adcf/public_url" target="_blank" rel="noopener" title="Configure Service Accounts and IAM Roles for Google Cloud">
-            <img class="cert-badge" src="/images/certs/gcp-configure-service-accounts-and-iam-roles.png" alt="Configure Service Accounts and IAM Roles for Google Cloud" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/95c88ad7-22a9-4b7a-aec7-0085b0cbfeb5/public_url" target="_blank" rel="noopener" title="Create and Manage AlloyDB Instances">
-            <img class="cert-badge" src="/images/certs/gcp-create-and-manage-alloydb-instances.png" alt="Create and Manage AlloyDB Instances" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/0f2efdd8-515f-439c-ac34-63dc2d8858a1/public_url" target="_blank" rel="noopener" title="Create and Manage Bigtable Instances">
-            <img class="cert-badge" src="/images/certs/gcp-create-and-manage-bigtable-instances.png" alt="Create and Manage Bigtable Instances" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/1058b9e6-e24c-484c-a98e-cae01af94ece/public_url" target="_blank" rel="noopener" title="Create and Manage Cloud Spanner Instances">
-            <img class="cert-badge" src="/images/certs/gcp-create-and-manage-cloud-spanner-instances.png" alt="Create and Manage Cloud Spanner Instances" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/57cd4510-6eb5-4756-8005-b4168ed567aa/public_url" target="_blank" rel="noopener" title="Manage Data Models in Looker">
-            <img class="cert-badge" src="/images/certs/gcp-manage-data-models-in-looker.png" alt="Manage Data Models in Looker" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/aa8c037a-2d29-42d7-8114-6a0f667a2f3b/public_url" target="_blank" rel="noopener" title="Analyze BigQuery Data in Connected Sheets">
-            <img class="cert-badge" src="/images/certs/gcp-analyze-bigquery-data-in-connected-sheets.png" alt="Analyze BigQuery Data in Connected Sheets" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/9f20e179-aba8-44c4-9c26-2144acd9161f/public_url" target="_blank" rel="noopener" title="App Building with AppSheet">
-            <img class="cert-badge" src="/images/certs/gcp-app-building-with-appsheet.png" alt="App Building with AppSheet" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/7d3b22f4-411d-4015-85d4-e164e5efb752/public_url" target="_blank" rel="noopener" title="Build Real World AI Applications with Gemini and Imagen">
-            <img class="cert-badge" src="/images/certs/gcp-build-real-world-ai-applications-with.png" alt="Build Real World AI Applications with Gemini and Imagen" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/3976a366-bee6-48e5-83d5-fa798754a5d1/public_url" target="_blank" rel="noopener" title="Develop with Apps Script and AppSheet">
-            <img class="cert-badge" src="/images/certs/gcp-develop-with-apps-script-and-appsheet.png" alt="Develop with Apps Script and AppSheet" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/85afe0cc-ac6f-4d5b-bf72-c9295baa6432/public_url" target="_blank" rel="noopener" title="Enrich Metadata and Discovery of BigLake Data">
-            <img class="cert-badge" src="/images/certs/gcp-enrich-metadata-and-discovery-of-biglake.png" alt="Enrich Metadata and Discovery of BigLake Data" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/53dfe0f3-5e6e-4201-aa73-e48a01445cbb/public_url" target="_blank" rel="noopener" title="Secure BigLake Data">
-            <img class="cert-badge" src="/images/certs/gcp-secure-biglake-data.png" alt="Secure BigLake Data" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/9619f1a9-d0f2-4ef9-bf2b-a54e550b68e5/public_url" target="_blank" rel="noopener" title="Streaming Analytics into BigQuery">
-            <img class="cert-badge" src="/images/certs/gcp-streaming-analytics-into-bigquery.png" alt="Streaming Analytics into BigQuery" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/331825ba-6a9e-418f-8c3e-44eb60716457/public_url" target="_blank" rel="noopener" title="Create a Streaming Data Lake on Cloud Storage">
-            <img class="cert-badge" src="/images/certs/gcp-create-a-streaming-data-lake-on.png" alt="Create a Streaming Data Lake on Cloud Storage" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/dd38e21c-66e2-4e0f-8190-c23d2b2988af/public_url" target="_blank" rel="noopener" title="Analyze Speech and Language with Google APIs">
-            <img class="cert-badge" src="/images/certs/gcp-analyze-speech-and-language-with-google.png" alt="Analyze Speech and Language with Google APIs" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/edfde93e-0131-45f1-8638-e222d288d1ac/public_url" target="_blank" rel="noopener" title="Build LookML Objects in Looker">
-            <img class="cert-badge" src="/images/certs/gcp-build-lookml-objects-in-looker.png" alt="Build LookML Objects in Looker" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/cf7afe64-a58c-4c20-ad15-b4cb1f303a82/public_url" target="_blank" rel="noopener" title="Cloud Speech API: 3 Ways">
-            <img class="cert-badge" src="/images/certs/gcp-cloud-speech-api-3-ways.png" alt="Cloud Speech API: 3 Ways" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/1e78078e-dd89-4005-9ca5-e83f245c4997/public_url" target="_blank" rel="noopener" title="Create a Secure Data Lake on Cloud Storage">
-            <img class="cert-badge" src="/images/certs/gcp-create-a-secure-data-lake-on.png" alt="Create a Secure Data Lake on Cloud Storage" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/1765b292-577d-42fa-971f-8b885743d8c2/public_url" target="_blank" rel="noopener" title="Get Started with Google Workspace Tools">
-            <img class="cert-badge" src="/images/certs/gcp-get-started-with-google-workspace-tools.png" alt="Get Started with Google Workspace Tools" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/9eb8ed61-3c3c-4cb8-810f-75b60c53d00c/public_url" target="_blank" rel="noopener" title="Use Functions, Formulas, and Charts in Google Sheets">
-            <img class="cert-badge" src="/images/certs/gcp-use-functions-formulas-and-charts-in.png" alt="Use Functions, Formulas, and Charts in Google Sheets" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/40e4228e-0d80-461c-b157-15e8bf9ea2e5/public_url" target="_blank" rel="noopener" title="Using the Google Cloud Speech API">
-            <img class="cert-badge" src="/images/certs/gcp-using-the-google-cloud-speech-api.png" alt="Using the Google Cloud Speech API" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/fac70bd0-87da-49d0-9894-d8fa6aaffc8e/public_url" target="_blank" rel="noopener" title="Develop Serverless Apps with Firebase">
-            <img class="cert-badge" src="/images/certs/gcp-develop-serverless-apps-with-firebase.png" alt="Develop Serverless Apps with Firebase" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/cafd911e-8bd8-429f-8821-758ce160ff79/public_url" target="_blank" rel="noopener" title="Get Started with Dataplex">
-            <img class="cert-badge" src="/images/certs/gcp-get-started-with-dataplex.png" alt="Get Started with Dataplex" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/cfa37f49-6fef-4fa8-89c5-8bd112e7af63/public_url" target="_blank" rel="noopener" title="Get Started with Looker">
-            <img class="cert-badge" src="/images/certs/gcp-get-started-with-looker.png" alt="Get Started with Looker" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/faed6988-7196-436b-90fd-079d2ab5c545/public_url" target="_blank" rel="noopener" title="Get Started with Pub/Sub">
-            <img class="cert-badge" src="/images/certs/gcp-get-started-with-pub-sub.png" alt="Get Started with Pub/Sub" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/4445996b-2ad8-4fcb-aedc-49c34a1ad76b/public_url" target="_blank" rel="noopener" title="Optimize Costs for Google Kubernetes Engine">
-            <img class="cert-badge" src="/images/certs/gcp-optimize-costs-for-google-kubernetes-engine.png" alt="Optimize Costs for Google Kubernetes Engine" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/ab12a46c-73bc-4731-bfe1-7c77fb2c6468/public_url" target="_blank" rel="noopener" title="Store, Process, and Manage Data on Google Cloud - Command Line">
-            <img class="cert-badge" src="/images/certs/gcp-store-process-and-manage-data-on.png" alt="Store, Process, and Manage Data on Google Cloud - Command Line" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/a0c5dd17-1b22-454b-85c8-12ce304abf53/public_url" target="_blank" rel="noopener" title="Store, Process, and Manage Data on Google Cloud - Console">
-            <img class="cert-badge" src="/images/certs/gcp-store-process-and-manage-data-on-2.png" alt="Store, Process, and Manage Data on Google Cloud - Console" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/aeaddea2-cd48-4aa7-af2d-7b5c4a2a237a/public_url" target="_blank" rel="noopener" title="Build a Secure Google Cloud Network">
-            <img class="cert-badge" src="/images/certs/gcp-build-a-secure-google-cloud-network.png" alt="Build a Secure Google Cloud Network" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/ea875042-967c-40c9-826a-432ee31e197b/public_url" target="_blank" rel="noopener" title="Deploy Kubernetes Applications on Google Cloud">
-            <img class="cert-badge" src="/images/certs/gcp-deploy-kubernetes-applications-on-google-cloud.png" alt="Deploy Kubernetes Applications on Google Cloud" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/48736bee-3603-4043-ab98-b21b73cdfb85/public_url" target="_blank" rel="noopener" title="Develop Your Google Cloud Network">
-            <img class="cert-badge" src="/images/certs/gcp-develop-your-google-cloud-network.png" alt="Develop Your Google Cloud Network" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/f9471279-f976-4243-9e0c-55c472573c59/public_url" target="_blank" rel="noopener" title="Manage Kubernetes in Google Cloud">
-            <img class="cert-badge" src="/images/certs/gcp-manage-kubernetes-in-google-cloud.png" alt="Manage Kubernetes in Google Cloud" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/bb7f17d8-38ef-49ed-86db-f774ade14715/public_url" target="_blank" rel="noopener" title="Build Infrastructure with Terraform on Google Cloud">
-            <img class="cert-badge" src="/images/certs/gcp-build-infrastructure-with-terraform-on-google.png" alt="Build Infrastructure with Terraform on Google Cloud" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/68c67072-5407-4dc1-8a4f-f70b93672d35/public_url" target="_blank" rel="noopener" title="Implement Load Balancing on Compute Engine">
-            <img class="cert-badge" src="/images/certs/gcp-implement-load-balancing-on-compute-engine.png" alt="Implement Load Balancing on Compute Engine" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/02645cbe-94be-4ff8-bdd2-bf6ca91b5f57/public_url" target="_blank" rel="noopener" title="Set Up a Google Cloud Network">
-            <img class="cert-badge" src="/images/certs/gcp-set-up-a-google-cloud-network.png" alt="Set Up a Google Cloud Network" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/93cc4d23-68e1-4c7a-b7cd-b425cd228a9e/public_url" target="_blank" rel="noopener" title="Set Up an App Dev Environment on Google Cloud">
-            <img class="cert-badge" src="/images/certs/gcp-set-up-an-app-dev-environment.png" alt="Set Up an App Dev Environment on Google Cloud" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/a111a0f7-10d0-4714-b82f-2513df3cda91/public_url" target="_blank" rel="noopener" title="Cloud Functions: 3 Ways">
-            <img class="cert-badge" src="/images/certs/gcp-cloud-functions-3-ways.png" alt="Cloud Functions: 3 Ways" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/1a5a58e9-fedd-4dcd-877c-567cda902c9a/public_url" target="_blank" rel="noopener" title="Get Started with API Gateway">
-            <img class="cert-badge" src="/images/certs/gcp-get-started-with-api-gateway.png" alt="Get Started with API Gateway" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/8029fbc6-b2c4-47cb-879f-00da70239773/public_url" target="_blank" rel="noopener" title="Get Started with Cloud Storage">
-            <img class="cert-badge" src="/images/certs/gcp-get-started-with-cloud-storage.png" alt="Get Started with Cloud Storage" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/478112b4-f73f-4efe-b053-6398f5ee7907/public_url" target="_blank" rel="noopener" title="Monitor and Log with Google Cloud Operations Suite">
-            <img class="cert-badge" src="/images/certs/gcp-monitor-and-log-with-google-cloud.png" alt="Monitor and Log with Google Cloud Operations Suite" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/83223f70-adc8-4cb7-a196-23b4c2b2f257/public_url" target="_blank" rel="noopener" title="Monitor and Manage Google Cloud Resources">
-            <img class="cert-badge" src="/images/certs/gcp-monitor-and-manage-google-cloud-resources.png" alt="Monitor and Manage Google Cloud Resources" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/e76e9952-0376-4ae8-b2e9-eae989943d93/public_url" target="_blank" rel="noopener" title="Monitoring in Google Cloud">
-            <img class="cert-badge" src="/images/certs/gcp-monitoring-in-google-cloud.png" alt="Monitoring in Google Cloud" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/7e00df2e-7ad2-4369-801d-97442dfc991f/public_url" target="_blank" rel="noopener" title="Use APIs to Work with Cloud Storage">
-            <img class="cert-badge" src="/images/certs/gcp-use-apis-to-work-with-cloud.png" alt="Use APIs to Work with Cloud Storage" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/ba176503-bd24-4650-b1b8-b5a3ae9b0969/public_url" target="_blank" rel="noopener" title="App Engine: 3 Ways">
-            <img class="cert-badge" src="/images/certs/gcp-app-engine-3-ways.png" alt="App Engine: 3 Ways" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/7d01d1bd-abce-4192-97f8-19b918728481/public_url" target="_blank" rel="noopener" title="The Basics of Google Cloud Compute">
-            <img class="cert-badge" src="/images/certs/gcp-the-basics-of-google-cloud-compute.png" alt="The Basics of Google Cloud Compute" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/17e74141-7815-4ecc-bf8f-2edad89147eb/public_url" target="_blank" rel="noopener" title="Unity Junior Programmer">
-            <img class="cert-badge" src="/images/certs/unity-unity-junior-programmer.png" alt="Unity Junior Programmer" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/01b6c216-dbd8-41ad-af6a-c3ab4dbcdb92/public_url" target="_blank" rel="noopener" title="Unity Essentials">
-            <img class="cert-badge" src="/images/certs/unity-unity-essentials.png" alt="Unity Essentials" loading="lazy" />
-          </a>
-          
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/87822d5f-73c0-4299-bfef-46488a8a6a6a/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/coursera-google-ai-for-app-building.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/f85f9dfb-bc7a-4014-acf1-56147a761fe9/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/coursera-google-ai-for-data-analysis.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/53d1cbc5-479a-43dd-b6c4-d5d71e55b914/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/coursera-google-ai-professional-certificate.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/d8d69f73-0006-4fce-b33d-e38e624aad34/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/coursera-google-ai-for-brainstorming-and-planning.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/7fa23b51-0de8-4aa4-acb3-a1fbb30131ed/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/coursera-google-ai-for-content-creation.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/df46a43e-5b77-479a-b28d-479eb9e92e7a/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/coursera-google-ai-for-research-and-insights.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/b17a6530-7200-4ede-a6d0-847b14b8f5cb/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/coursera-google-ai-for-writing-and-communicating.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/74ab9005-bbdc-42b7-820f-1430e4637dfe/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/coursera-google-ai-fundamentals.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/e028a0a5-2e9d-4199-9e54-af220e184ab7/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/aws-aws-educate-introduction-to-cloud-101.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/8c8491af-a526-4351-8d53-67084dc24244/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-use-machine-learning-apis-on-google.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/8d5226c0-0eb1-4ec7-96fd-6bdee217adcf/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-configure-service-accounts-and-iam-roles.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/95c88ad7-22a9-4b7a-aec7-0085b0cbfeb5/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-create-and-manage-alloydb-instances.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/0f2efdd8-515f-439c-ac34-63dc2d8858a1/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-create-and-manage-bigtable-instances.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/1058b9e6-e24c-484c-a98e-cae01af94ece/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-create-and-manage-cloud-spanner-instances.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/57cd4510-6eb5-4756-8005-b4168ed567aa/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-manage-data-models-in-looker.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/aa8c037a-2d29-42d7-8114-6a0f667a2f3b/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-analyze-bigquery-data-in-connected-sheets.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/9f20e179-aba8-44c4-9c26-2144acd9161f/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-app-building-with-appsheet.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/7d3b22f4-411d-4015-85d4-e164e5efb752/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-build-real-world-ai-applications-with.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/3976a366-bee6-48e5-83d5-fa798754a5d1/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-develop-with-apps-script-and-appsheet.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/85afe0cc-ac6f-4d5b-bf72-c9295baa6432/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-enrich-metadata-and-discovery-of-biglake.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/53dfe0f3-5e6e-4201-aa73-e48a01445cbb/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-secure-biglake-data.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/9619f1a9-d0f2-4ef9-bf2b-a54e550b68e5/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-streaming-analytics-into-bigquery.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/331825ba-6a9e-418f-8c3e-44eb60716457/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-create-a-streaming-data-lake-on.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/dd38e21c-66e2-4e0f-8190-c23d2b2988af/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-analyze-speech-and-language-with-google.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/edfde93e-0131-45f1-8638-e222d288d1ac/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-build-lookml-objects-in-looker.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/cf7afe64-a58c-4c20-ad15-b4cb1f303a82/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-cloud-speech-api-3-ways.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/1e78078e-dd89-4005-9ca5-e83f245c4997/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-create-a-secure-data-lake-on.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/1765b292-577d-42fa-971f-8b885743d8c2/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-get-started-with-google-workspace-tools.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/9eb8ed61-3c3c-4cb8-810f-75b60c53d00c/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-use-functions-formulas-and-charts-in.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/40e4228e-0d80-461c-b157-15e8bf9ea2e5/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-using-the-google-cloud-speech-api.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/fac70bd0-87da-49d0-9894-d8fa6aaffc8e/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-develop-serverless-apps-with-firebase.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/cafd911e-8bd8-429f-8821-758ce160ff79/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-get-started-with-dataplex.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/cfa37f49-6fef-4fa8-89c5-8bd112e7af63/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-get-started-with-looker.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/faed6988-7196-436b-90fd-079d2ab5c545/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-get-started-with-pub-sub.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/4445996b-2ad8-4fcb-aedc-49c34a1ad76b/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-optimize-costs-for-google-kubernetes-engine.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/ab12a46c-73bc-4731-bfe1-7c77fb2c6468/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-store-process-and-manage-data-on.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/a0c5dd17-1b22-454b-85c8-12ce304abf53/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-store-process-and-manage-data-on-2.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/aeaddea2-cd48-4aa7-af2d-7b5c4a2a237a/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-build-a-secure-google-cloud-network.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/ea875042-967c-40c9-826a-432ee31e197b/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-deploy-kubernetes-applications-on-google-cloud.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/48736bee-3603-4043-ab98-b21b73cdfb85/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-develop-your-google-cloud-network.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/f9471279-f976-4243-9e0c-55c472573c59/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-manage-kubernetes-in-google-cloud.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/bb7f17d8-38ef-49ed-86db-f774ade14715/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-build-infrastructure-with-terraform-on-google.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/68c67072-5407-4dc1-8a4f-f70b93672d35/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-implement-load-balancing-on-compute-engine.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/02645cbe-94be-4ff8-bdd2-bf6ca91b5f57/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-set-up-a-google-cloud-network.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/93cc4d23-68e1-4c7a-b7cd-b425cd228a9e/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-set-up-an-app-dev-environment.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/a111a0f7-10d0-4714-b82f-2513df3cda91/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-cloud-functions-3-ways.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/1a5a58e9-fedd-4dcd-877c-567cda902c9a/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-get-started-with-api-gateway.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/8029fbc6-b2c4-47cb-879f-00da70239773/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-get-started-with-cloud-storage.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/478112b4-f73f-4efe-b053-6398f5ee7907/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-monitor-and-log-with-google-cloud.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/83223f70-adc8-4cb7-a196-23b4c2b2f257/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-monitor-and-manage-google-cloud-resources.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/e76e9952-0376-4ae8-b2e9-eae989943d93/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-monitoring-in-google-cloud.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/7e00df2e-7ad2-4369-801d-97442dfc991f/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-use-apis-to-work-with-cloud.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/ba176503-bd24-4650-b1b8-b5a3ae9b0969/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-app-engine-3-ways.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/7d01d1bd-abce-4192-97f8-19b918728481/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/gcp-the-basics-of-google-cloud-compute.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/17e74141-7815-4ecc-bf8f-2edad89147eb/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/unity-unity-junior-programmer.png" alt="" loading="lazy" />
-          </a>
-          
-          <a class="cert-badge-link" href="https://www.credly.com/badges/01b6c216-dbd8-41ad-af6a-c3ab4dbcdb92/public_url" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
-            <img class="cert-badge" src="/images/certs/unity-unity-essentials.png" alt="" loading="lazy" />
-          </a>
-          
+  <div class="dock dock-unified ui-panel is-compact" id="dock">
+    
+    <div class="dock-prompt-collapse" id="homePromptDock">
+      <div class="dock-prompt-inner">
+        <div class="home-prompt__recs" id="aiPromptRecs" aria-label="Suggested questions">
+          <button type="button" class="rec-pill rec-pill--purple" data-prompt="What are Haulul's standout AI & mobile projects?">
+            <i class="fa-solid fa-star"></i> Top AI Projects
+          </button>
+          <button type="button" class="rec-pill rec-pill--amber" data-prompt="What awards and hackathons has Haulul won?">
+            <i class="fa-solid fa-trophy"></i> Awards &amp; Wins
+          </button>
+          <button type="button" class="rec-pill rec-pill--blue" data-prompt="What tech stack, languages, and cloud tools does Haulul use?">
+            <i class="fa-solid fa-code"></i> Tech Stack
+          </button>
+          <button type="button" class="rec-pill rec-pill--green" data-prompt="Tell me about Haulul's experience, GPA, and how to hire him.">
+            <i class="fa-solid fa-briefcase"></i> Experience &amp; Hire
+          </button>
         </div>
+
+        <form class="home-prompt__form" id="aiPromptForm">
+          <textarea
+            id="aiPromptInput"
+            class="home-prompt__input"
+            rows="2"
+            placeholder="Ask anything about Haulul…"
+            aria-label="Ask Haulul's AI Agent"
+          ></textarea>
+          <div class="home-prompt__btns">
+            <button
+              type="button"
+              class="wish-btn"
+              id="aiWishBtn"
+              aria-label="Magic wish — let an agent type a question"
+              data-tip="Wish ✨ Let AI ask"
+            >
+              <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+            </button>
+            <button
+              type="submit"
+              class="send-btn"
+              id="aiSendBtn"
+              aria-label="Send prompt"
+              data-tip="Ask Agent"
+            >
+              <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+            </button>
+          </div>
+        </form>
+        <div class="dock-prompt-divider" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    
+    <div class="dock-nav-row">
+      <nav class="site-nav pill-nav" id="siteNav" aria-label="Main navigation">
+        <span class="pill-nav__ink" id="pillInk" aria-hidden="true"></span>
+        <a href="/" data-nav="home">Home</a>
+        <a href="/about/" data-nav="about">About</a>
+        <a href="/projects/" data-nav="projects">Portfolio</a>
+        <a href="/blog/" data-nav="blog">Blog</a>
+      </nav>
+      <span class="dock__sep" aria-hidden="true"></span>
+      <div class="dock-tools" role="toolbar" aria-label="Canvas tools">
+        <button type="button" class="tool-btn" id="toolSelect" aria-pressed="true" aria-label="Select tool (V)" data-tip="Select · V">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 2.2 13 7l-4.5 1.3-1.9 4.7z" />
+          </svg>
+        </button>
+        <button type="button" class="tool-btn" id="toolComment" aria-pressed="false" aria-label="Comment tool (C)" data-tip="Comment · C">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2.5 13.5V8a5.5 5.5 0 1 1 5.5 5.5z" />
+          </svg>
+          <span class="tool-btn__badge" id="commentBadge"></span>
+        </button>
+        <button type="button" class="tool-btn tool-btn--dev" id="toolDev" aria-pressed="false" aria-label="Dev Mode Inspector (I)" data-tip="Dev Mode · I">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />
+          </svg>
+        </button>
+        <button type="button" class="tool-btn" id="toolCmd" aria-label="Agent Command Palette (Cmd+K)" data-tip="Search · ⌘K">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+        </button>
       </div>
     </div>
   </div>
-</section>
+</div>
+
 
   
-
-<section id="education" class="education-section">
-  <div class="container">
-    <h2 class="section-title">Education</h2>
-    <div class="education-list">
-      
-      <article class="education-card">
-        
-        <div class="edu-logo">
-          <img src="/images/telkom-university.png" alt="" />
+  <div class="cmd-backdrop" id="cmdModal" hidden role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="cmd-modal">
+      <div class="cmd-input-row">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="search" id="cmdInput" placeholder="Projects, Articles, Agent Flows…" autocomplete="off" />
+        <button type="button" class="cmd-close-btn" id="cmdCloseBtn" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="cmd-tray">
+        <div class="cmd-tray__head">
+          <span id="cmdTrayTitle">Explore &amp; Quick Flows</span>
+          <button type="button" class="cmd-tray__clear" id="cmdClearBtn">Reset filter</button>
         </div>
-        
-        <div class="edu-body">
-          <p class="edu-degree">Bachelor of Software Engineering</p>
-          <p class="edu-institution">Telkom University · Bandung, Indonesia</p>
-          <p class="edu-period">Sep 2022 – Aug 2026</p>
-          <p class="edu-gpa">GPA: 3.96 / 4.00</p>
-          
-          <div class="edu-desc-wrap">
-            <p class="edu-desc edu-desc--clamped">Relevant coursework: Software Quality Assurance, Software Architecture &amp; Design, Software Construction, Requirements Engineering, Object-Oriented Programming, Agile Project Management, Database Systems, Human-Computer Interaction, Data Structures.</p>
-            <button type="button" class="edu-see-more" aria-expanded="false">See more</button>
-          </div>
-          
-          
-          <div class="edu-activities">
-            <button type="button" class="edu-activities-toggle" aria-expanded="false">
-              <span class="edu-activities-label">Activities &amp; Societies</span>
-              <i class="fa-solid fa-chevron-down edu-chevron"></i>
-            </button>
-            <div class="edu-activity-collapse">
-              <ul class="edu-activity-details">
-                
-                <li>Awardee of Software Engineering Scholarship (SECS) 2022</li>
-                
-                <li>Design Thinking and User Experience Teaching Assistant</li>
-                
-                <li>Data Structure, Object-Oriented Programming, and Database Practicum Assistant</li>
-                
-                <li>Laboratory Assistant at Digital Talent Centre Laboratory and Chevalier Laboratory</li>
-                
-                <li>Member of Google Developer Students Club BIT, Central Computer Improvement Tel-U, Mobile Innovation Laboratory Tel-U</li>
-                
-                <li>Startup Founder in Faculty Joint Incubation Program (FJIP) by Bandung Techno Park</li>
-                
-              </ul>
-            </div>
-          </div>
-          
-        </div>
-      </article>
-      
+        <div class="cmd-list" id="cmdList"></div>
+      </div>
+      <div class="cmd-pills" id="cmdPills" role="group" aria-label="Filter categories">
+        <button type="button" class="candy-pill candy-pill--orange" data-cmd-cat="all">
+          <span class="candy-pill__dot" id="cmdCountAll">4</span>
+          <span>All Flows</span>
+        </button>
+        <button type="button" class="candy-pill candy-pill--amber is-inactive" data-cmd-cat="frames">
+          <span class="candy-pill__dot"><i class="fa-solid fa-layer-group"></i></span>
+          <span>Frames</span>
+        </button>
+        <button type="button" class="candy-pill candy-pill--purple is-inactive" data-cmd-cat="agents">
+          <span class="candy-pill__dot"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+          <span>AI Agents</span>
+        </button>
+        <button type="button" class="candy-pill candy-pill--green is-inactive" data-cmd-cat="work">
+          <span class="candy-pill__dot"><i class="fa-solid fa-cube"></i></span>
+          <span>Projects &amp; Blog</span>
+        </button>
+      </div>
     </div>
   </div>
-</section>
 
   
-
-
-
-
-
-  
-    
-  
-
-  
-    
-  
-
-  
-    
-  
-
-  
-
-
-
-
-<section id="experience" class="experience-section">
-  <div class="container">
-    <h2 class="section-title">Working Experience</h2>
-    <div class="exp-timeline" id="expTimeline">
-      
-        
-        
-        
-        <div class="exp-group">
-          <div class="exp-left">
-            
-            <img class="exp-logo" src="/images/puti.png" alt="Direktorat Pusat Teknologi Informasi (PuTI), Telkom University" />
-            
-            <p class="exp-company">Direktorat Pusat Teknologi Informasi (PuTI), Telkom University</p>
-            <p class="exp-location">Bandung, Indonesia</p>
-          </div>
-          <div class="exp-positions">
-            
-              
-              
-              <div class="exp-position-row">
-                <div class="exp-dot-wrap">
-                  <div class="exp-dot exp-dot--current"></div>
-                </div>
-                <div class="exp-position">
-                  <h3 class="exp-role">Frontend Developer</h3>
-                  <p class="exp-period">Oct 2022 – Present</p>
-                  
-                  <ul class="exp-bullets">
-                    <li>Developed frontend web applications using Angular and TypeScript for university-wide internal systems.</li><li>Built and maintained myTelU mobile application using Flutter, improving student service accessibility.</li><li>Contributed to One Data initiative, integrating multi-source data from national university collaboration.</li><li>Participated in QA testing, bug documentation, and performance validation within Agile sprint cycles.</li>
-                  </ul>
-                  
-                  
-                  <ul class="exp-tags">
-                    <li>Angular</li><li>TypeScript</li><li>Flutter</li><li>QA Testing</li><li>Agile</li>
-                  </ul>
-                  
-                </div>
-              </div>
-            
-          </div>
-        </div>
-      
-        
-        
-        
-        <div class="exp-group">
-          <div class="exp-left">
-            
-            <img class="exp-logo" src="/images/humic.jpeg" alt="Human-Centric Engineering Research Center (HUMIC)" />
-            
-            <p class="exp-company">Human-Centric Engineering Research Center (HUMIC)</p>
-            <p class="exp-location">Bandung, Indonesia</p>
-          </div>
-          <div class="exp-positions">
-            
-              
-              
-              <div class="exp-position-row">
-                <div class="exp-dot-wrap">
-                  <div class="exp-dot"></div>
-                </div>
-                <div class="exp-position">
-                  <h3 class="exp-role">Frontend Web Developer</h3>
-                  <p class="exp-period">Mar 2025 – May 2025</p>
-                  
-                  <ul class="exp-bullets">
-                    <li>Developed AI-assisted UI modules using React.js for medical image-based skin disease detection.</li><li>Integrated APIs and model endpoints, reducing latency and improving UI responsiveness by 20%.</li><li>Collaborated with AI engineers and backend developers in a multi-disciplinary Agile team.</li>
-                  </ul>
-                  
-                  
-                  <ul class="exp-tags">
-                    <li>React.js</li><li>AI Integration</li><li>REST API</li><li>Google Cloud</li><li>Agile</li>
-                  </ul>
-                  
-                </div>
-              </div>
-            
-          </div>
-        </div>
-      
-        
-        
-        
-        <div class="exp-group">
-          <div class="exp-left">
-            
-            <img class="exp-logo" src="/images/mchub.jpeg" alt="MCHub Indonesia" />
-            
-            <p class="exp-company">MCHub Indonesia</p>
-            <p class="exp-location">Remote</p>
-          </div>
-          <div class="exp-positions">
-            
-              
-              
-              <div class="exp-position-row">
-                <div class="exp-dot-wrap">
-                  <div class="exp-dot"></div>
-                </div>
-                <div class="exp-position">
-                  <h3 class="exp-role">WordPress Developer</h3>
-                  <p class="exp-period">Sep 2023 – Aug 2024</p>
-                  
-                  <ul class="exp-bullets">
-                    <li>Developed event ticketing and information websites using WordPress, Elementor, and WooCommerce.</li><li>Optimized UI and deployment workflows, reducing page load time by 40%.</li><li>Led cross-department web initiatives with Media and Community teams.</li>
-                  </ul>
-                  
-                  
-                  <ul class="exp-tags">
-                    <li>WordPress</li><li>Elementor</li><li>WooCommerce</li><li>UI Optimization</li>
-                  </ul>
-                  
-                </div>
-              </div>
-            
-              
-              
-              <div class="exp-position-row exp-row--hidden">
-                <div class="exp-dot-wrap">
-                  <div class="exp-dot"></div>
-                </div>
-                <div class="exp-position">
-                  <h3 class="exp-role">Community Manager</h3>
-                  <p class="exp-period">Mar 2021 – Nov 2023</p>
-                  
-                  <ul class="exp-bullets">
-                    <li>Regularly communicated with Community, Media, and Managerial departments to enhance social media presence and engagement.</li><li>Led the Community Department, successfully growing the Discord community to over 2,000&#43; members.</li><li>Applied disciplined, collaborative, and creative approaches to all team activities within the Community Department.</li>
-                  </ul>
-                  
-                  
-                  <ul class="exp-tags">
-                    <li>Teamwork</li><li>Team Management</li><li>Community Building</li>
-                  </ul>
-                  
-                </div>
-              </div>
-            
-          </div>
-        </div>
-      
-    </div>
-    
-    <div class="show-more-wrap">
-      <button type="button" class="btn btn-outline" id="expShowAll">See more</button>
-    </div>
-    
-  </div>
-</section>
-
-  
-
-<section id="projects" class="projects-section">
-  <div class="container">
-    <h2 class="section-title">Projects</h2>
-    <div class="projects-grid">
-      
-        <article class="project-card">
-  
-  <a class="project-preview" href="https://www.youtube.com/watch?v=cdPJ3CZSMx4" target="_blank" rel="noopener" aria-label="Watch MoveQuest">
-    <img src="https://img.youtube.com/vi/cdPJ3CZSMx4/hqdefault.jpg" alt="MoveQuest" loading="lazy" />
-    <span class="project-play"><i class="fa-solid fa-play"></i></span>
-  </a>
-  
-  <div class="project-body">
-    <div class="project-header">
-      <h3 class="project-title">MoveQuest</h3>
-      <span class="project-award" data-tooltip="2nd Place – UX Design Competition Sitefest 4.0"><i class="fa-solid fa-trophy"></i></span>
-    </div>
-    <div class="project-desc-wrap">
-      <p class="project-desc project-desc--clamped">Gamified app designed to reduce digital sedentary behavior and encourage physical activity through quest-based challenges and rewards.</p>
-      <button type="button" class="proj-see-more" aria-expanded="false">See more</button>
-    </div>
-    <div class="project-tags-wrap">
-      <ul class="project-tags">
-        <li>UI/UX</li><li>Figma</li><li>Mobile</li><li>Gamification</li>
-      </ul>
-      <button type="button" class="proj-tags-more" style="display:none" aria-expanded="false"></button>
-    </div>
-    <div class="project-links">
-      
-      <a href="https://www.youtube.com/watch?v=cdPJ3CZSMx4" target="_blank" rel="noopener" class="proj-link-visit">Visit</a>
+  <div id="comment-layer" aria-label="Figma comments"></div>
+  <div id="dev-inspector" aria-hidden="true">
+    <div class="dev-box" id="devBox">
+      <span class="dev-box__tag" id="devTag"></span>
+      <span class="dev-box__dim" id="devDim"></span>
     </div>
   </div>
-</article>
-
-      
-        <article class="project-card">
-  
-  <a class="project-preview" href="https://www.youtube.com/watch?v=46ZephYmZtg" target="_blank" rel="noopener" aria-label="Watch Nutrizee">
-    <img src="https://img.youtube.com/vi/46ZephYmZtg/hqdefault.jpg" alt="Nutrizee" loading="lazy" />
-    <span class="project-play"><i class="fa-solid fa-play"></i></span>
-  </a>
-  
-  <div class="project-body">
-    <div class="project-header">
-      <h3 class="project-title">Nutrizee</h3>
-      <span class="project-award" data-tooltip="2nd Place – Microsoft elevAIte Hackathon 2025"><i class="fa-solid fa-trophy"></i></span>
-    </div>
-    <div class="project-desc-wrap">
-      <p class="project-desc project-desc--clamped">AI-powered cross-platform app using Flutter and Azure OpenAI to scan food and track family nutrition in Indonesia. Integrated computer vision, user dashboard, and Azure API infrastructure.</p>
-      <button type="button" class="proj-see-more" aria-expanded="false">See more</button>
-    </div>
-    <div class="project-tags-wrap">
-      <ul class="project-tags">
-        <li>Flutter</li><li>Azure OpenAI</li><li>Computer Vision</li><li>Mobile</li><li>Azure</li>
-      </ul>
-      <button type="button" class="proj-tags-more" style="display:none" aria-expanded="false"></button>
-    </div>
-    <div class="project-links">
-      
-      <a href="https://www.youtube.com/watch?v=46ZephYmZtg" target="_blank" rel="noopener" class="proj-link-visit">Visit</a>
-    </div>
-  </div>
-</article>
-
-      
-        <article class="project-card">
-  
-  <a class="project-preview" href="https://www.youtube.com/watch?v=6_mhUBwh-f0" target="_blank" rel="noopener" aria-label="Watch Arunica Academy">
-    <img src="https://img.youtube.com/vi/6_mhUBwh-f0/hqdefault.jpg" alt="Arunica Academy" loading="lazy" />
-    <span class="project-play"><i class="fa-solid fa-play"></i></span>
-  </a>
-  
-  <div class="project-body">
-    <div class="project-header">
-      <h3 class="project-title">Arunica Academy</h3>
-      <span class="project-award" data-tooltip="Funding Recipient – PKM-KC 2024"><i class="fa-solid fa-trophy"></i></span>
-    </div>
-    <div class="project-desc-wrap">
-      <p class="project-desc project-desc--clamped">School-targeted Learning Management System (LMS) designed to streamline digital learning for students and teachers in Indonesian schools.</p>
-      <button type="button" class="proj-see-more" aria-expanded="false">See more</button>
-    </div>
-    <div class="project-tags-wrap">
-      <ul class="project-tags">
-        <li>Flutter</li><li>LMS</li><li>Mobile</li><li>Education</li>
-      </ul>
-      <button type="button" class="proj-tags-more" style="display:none" aria-expanded="false"></button>
-    </div>
-    <div class="project-links">
-      
-      <a href="https://www.youtube.com/watch?v=6_mhUBwh-f0" target="_blank" rel="noopener" class="proj-link-visit">Visit</a>
-    </div>
-  </div>
-</article>
-
-      
-    </div>
-    
-    <div class="show-more-wrap">
-      <a class="btn btn-outline" href="/projects/">See more</a>
-    </div>
-    
-  </div>
-</section>
+  <div id="canvas-transition" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="live" class="sr-only" aria-live="polite"></div>
 
   
-
-
-
   
-    
   
-
   
-    
-  
-
-  
-    
-  
-
-  
-    
-  
-
-  
-    
-  
-
-  
-    
-  
-
-  
-    
-  
-
-  
-    
-  
-
-  
-    
-  
-
-  
-    
-  
-
-  
-    
-  
-
-  
-    
-  
-
-  
-    
-  
-
-  
-    
-  
-
-  
-    
-  
-
-  
-    
-  
-
-
-
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-
-<section id="achievements" class="achievements-section">
-  <div class="container">
-    <h2 class="section-title">Achievements</h2>
-    <div class="ach-timeline">
-      
-      <article class="ach-item">
-        <div class="ach-date-col">
-          <span class="ach-date">Jun 2025</span>
-        </div>
-        <div class="ach-mid">
-          <div class="ach-dot"></div>
-        </div>
-        <div class="ach-body">
-          <div class="ach-header">
-            <span class="ach-placement">2nd Winner</span>
-            <span class="ach-field">AI / Health Tech</span>
-          </div>
-          <p class="ach-competition">Hackathon elevAIte Indonesia 2025</p>
-          <div class="ach-desc-wrap">
-            <p class="ach-desc ach-desc--clamped">Led multidisciplinary team developing Nutrizee, a smart nutrition assistant for Indonesian families covering prenatal to postnatal periods (first 1000 days). Directed user research, system architecture, and AI-powered nutritional scanning.</p>
-            <button type="button" class="ach-see-more" aria-expanded="false">See more</button>
-          </div>
-          
-          
-          <div class="ach-gallery">
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/35.jpeg" aria-label="View photo">
-              <img src="/images/achievements/35.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/36.jpeg" aria-label="View photo">
-              <img src="/images/achievements/36.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/37.jpeg" aria-label="View photo">
-              <img src="/images/achievements/37.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/38.jpeg" aria-label="View photo">
-              <img src="/images/achievements/38.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-          </div>
-          
-          
-        </div>
-      </article>
-      
-      <article class="ach-item">
-        <div class="ach-date-col">
-          <span class="ach-date">May 2025</span>
-        </div>
-        <div class="ach-mid">
-          <div class="ach-dot"></div>
-        </div>
-        <div class="ach-body">
-          <div class="ach-header">
-            <span class="ach-placement">2nd Winner</span>
-            <span class="ach-field">UX / UI Design</span>
-          </div>
-          <p class="ach-competition">UX Design Sitefest 4.0</p>
-          <div class="ach-desc-wrap">
-            <p class="ach-desc ach-desc--clamped">Spearheaded design strategy for MoveQuest, a child-focused app combating screen addiction through gamified physical activity quests. Demonstrated empathetic design and wireframing expertise.</p>
-            <button type="button" class="ach-see-more" aria-expanded="false">See more</button>
-          </div>
-          
-          
-          <div class="ach-gallery">
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/33.jpeg" aria-label="View photo">
-              <img src="/images/achievements/33.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/34.jpeg" aria-label="View photo">
-              <img src="/images/achievements/34.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-          </div>
-          
-          
-        </div>
-      </article>
-      
-      <article class="ach-item">
-        <div class="ach-date-col">
-          <span class="ach-date">Dec 2024</span>
-        </div>
-        <div class="ach-mid">
-          <div class="ach-dot"></div>
-        </div>
-        <div class="ach-body">
-          <div class="ach-header">
-            <span class="ach-placement">3rd Winner</span>
-            <span class="ach-field">EdTech / Entrepreneurship</span>
-          </div>
-          <p class="ach-competition">Business Idea Competition 2024</p>
-          <div class="ach-desc-wrap">
-            <p class="ach-desc ach-desc--clamped">Team lead developing a digital school service startup offering integrated educational administration and communication solutions. Focused on business modeling and validating user needs.</p>
-            <button type="button" class="ach-see-more" aria-expanded="false">See more</button>
-          </div>
-          
-          
-          <div class="ach-gallery">
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/31.jpeg" aria-label="View photo">
-              <img src="/images/achievements/31.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/32.jpeg" aria-label="View photo">
-              <img src="/images/achievements/32.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-          </div>
-          
-          
-        </div>
-      </article>
-      
-      <article class="ach-item ach-item--hidden">
-        <div class="ach-date-col">
-          <span class="ach-date">Dec 2024</span>
-        </div>
-        <div class="ach-mid">
-          <div class="ach-dot"></div>
-        </div>
-        <div class="ach-body">
-          <div class="ach-header">
-            <span class="ach-placement">Top 95</span>
-            <span class="ach-field">AI / Healthcare</span>
-          </div>
-          <p class="ach-competition">Google Cloud AI for Impact 2024</p>
-          <div class="ach-desc-wrap">
-            <p class="ach-desc ach-desc--clamped">Built Neumedic, an AI-based mobile solution monitoring medical workers&#39; mental health. Managed development leveraging Google Cloud tools and mental health research.</p>
-            <button type="button" class="ach-see-more" aria-expanded="false">See more</button>
-          </div>
-          
-          
-          <div class="ach-gallery">
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/29.jpeg" aria-label="View photo">
-              <img src="/images/achievements/29.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/30.jpeg" aria-label="View photo">
-              <img src="/images/achievements/30.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-          </div>
-          
-          
-        </div>
-      </article>
-      
-      <article class="ach-item ach-item--hidden">
-        <div class="ach-date-col">
-          <span class="ach-date">Nov 2024</span>
-        </div>
-        <div class="ach-mid">
-          <div class="ach-dot"></div>
-        </div>
-        <div class="ach-body">
-          <div class="ach-header">
-            <span class="ach-placement">3rd Winner</span>
-            <span class="ach-field">UX Design</span>
-          </div>
-          <p class="ach-competition">UX Design Hology 7.0</p>
-          <div class="ach-desc-wrap">
-            <p class="ach-desc ach-desc--clamped">Designed UX for Taksonify, a biology learning app integrating computer vision and gamification. Strengthened capabilities in educational UX and design systems.</p>
-            <button type="button" class="ach-see-more" aria-expanded="false">See more</button>
-          </div>
-          
-          
-          <div class="ach-gallery">
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/27.jpeg" aria-label="View photo">
-              <img src="/images/achievements/27.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/28.jpeg" aria-label="View photo">
-              <img src="/images/achievements/28.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-          </div>
-          
-          
-        </div>
-      </article>
-      
-      <article class="ach-item ach-item--hidden">
-        <div class="ach-date-col">
-          <span class="ach-date">Sep 2024</span>
-        </div>
-        <div class="ach-mid">
-          <div class="ach-dot"></div>
-        </div>
-        <div class="ach-body">
-          <div class="ach-header">
-            <span class="ach-placement">Grand Finalist</span>
-            <span class="ach-field">Sustainability / Environmental Tech</span>
-          </div>
-          <p class="ach-competition">IEEE YESIST12 Maker Fair Track 2024</p>
-          <div class="ach-desc-wrap">
-            <p class="ach-desc ach-desc--clamped">Created e-Wise, an e-waste management app promoting sustainable disposal awareness. Led project from ideation through pitch presentation with emphasis on user engagement.</p>
-            <button type="button" class="ach-see-more" aria-expanded="false">See more</button>
-          </div>
-          
-          
-          <div class="ach-gallery">
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/26.jpeg" aria-label="View photo">
-              <img src="/images/achievements/26.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-          </div>
-          
-          
-        </div>
-      </article>
-      
-      <article class="ach-item ach-item--hidden">
-        <div class="ach-date-col">
-          <span class="ach-date">Sep 2024</span>
-        </div>
-        <div class="ach-mid">
-          <div class="ach-dot"></div>
-        </div>
-        <div class="ach-body">
-          <div class="ach-header">
-            <span class="ach-placement">Runner Up</span>
-            <span class="ach-field">Innovation Challenge</span>
-          </div>
-          <p class="ach-competition">IEEE YESIST12 Innovation Challenge Track 2024</p>
-          <div class="ach-desc-wrap">
-            <p class="ach-desc ach-desc--clamped">Presented BeSafety on international platform in Tunisia, showcasing deep tech innovation for public safety. Demonstrated hardware innovation and intercultural collaboration.</p>
-            <button type="button" class="ach-see-more" aria-expanded="false">See more</button>
-          </div>
-          
-          
-          <div class="ach-gallery">
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/23.jpeg" aria-label="View photo">
-              <img src="/images/achievements/23.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/24.jpeg" aria-label="View photo">
-              <img src="/images/achievements/24.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/25.jpeg" aria-label="View photo">
-              <img src="/images/achievements/25.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-          </div>
-          
-          
-        </div>
-      </article>
-      
-      <article class="ach-item ach-item--hidden">
-        <div class="ach-date-col">
-          <span class="ach-date">Aug 2024</span>
-        </div>
-        <div class="ach-mid">
-          <div class="ach-dot"></div>
-        </div>
-        <div class="ach-body">
-          <div class="ach-header">
-            <span class="ach-placement">Funding Recipient</span>
-            <span class="ach-field">Educational Technology</span>
-          </div>
-          <p class="ach-competition">Student Creativity Program – Innovative Work (PKM-KI) 2024</p>
-          <div class="ach-desc-wrap">
-            <p class="ach-desc ach-desc--clamped">Contributed as frontend developer for Arunica, an AI-powered gamified education app. Built UI components and user flows aligned with national digital literacy objectives.</p>
-            <button type="button" class="ach-see-more" aria-expanded="false">See more</button>
-          </div>
-          
-          
-          <div class="ach-gallery">
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/22.jpeg" aria-label="View photo">
-              <img src="/images/achievements/22.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-          </div>
-          
-          
-        </div>
-      </article>
-      
-      <article class="ach-item ach-item--hidden">
-        <div class="ach-date-col">
-          <span class="ach-date">Jun 2024</span>
-        </div>
-        <div class="ach-mid">
-          <div class="ach-dot"></div>
-        </div>
-        <div class="ach-body">
-          <div class="ach-header">
-            <span class="ach-placement">3rd Winner</span>
-            <span class="ach-field">Education Digital Learning</span>
-          </div>
-          <p class="ach-competition">Student Digital Innovation Competition (LIDM) 2024</p>
-          <div class="ach-desc-wrap">
-            <p class="ach-desc ach-desc--clamped">Directed development of Taksonify, an interactive self-paced biology learning app employing gamification and computer vision. Applied pedagogical design and agile methodology.</p>
-            <button type="button" class="ach-see-more" aria-expanded="false">See more</button>
-          </div>
-          
-          
-          <div class="ach-gallery">
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/18.jpeg" aria-label="View photo">
-              <img src="/images/achievements/18.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/19.jpeg" aria-label="View photo">
-              <img src="/images/achievements/19.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/20.jpeg" aria-label="View photo">
-              <img src="/images/achievements/20.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/21.jpeg" aria-label="View photo">
-              <img src="/images/achievements/21.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-          </div>
-          
-          
-        </div>
-      </article>
-      
-      <article class="ach-item ach-item--hidden">
-        <div class="ach-date-col">
-          <span class="ach-date">May 2024</span>
-        </div>
-        <div class="ach-mid">
-          <div class="ach-dot"></div>
-        </div>
-        <div class="ach-body">
-          <div class="ach-header">
-            <span class="ach-placement">1st Winner</span>
-            <span class="ach-field">Hardware / Health Tech</span>
-          </div>
-          <p class="ach-competition">IEEE YESIST12 Innovation Challenge Preliminary Round 2024</p>
-          <div class="ach-desc-wrap">
-            <p class="ach-desc ach-desc--clamped">Developed BeSafety, an EEG-based health monitoring device for drivers. Coordinated hardware-software integration and conducted needs assessment for product validation.</p>
-            <button type="button" class="ach-see-more" aria-expanded="false">See more</button>
-          </div>
-          
-          
-          <div class="ach-gallery">
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/16.jpeg" aria-label="View photo">
-              <img src="/images/achievements/16.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/17.jpeg" aria-label="View photo">
-              <img src="/images/achievements/17.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-          </div>
-          
-          
-        </div>
-      </article>
-      
-      <article class="ach-item ach-item--hidden">
-        <div class="ach-date-col">
-          <span class="ach-date">Mar 2024</span>
-        </div>
-        <div class="ach-mid">
-          <div class="ach-dot"></div>
-        </div>
-        <div class="ach-body">
-          <div class="ach-header">
-            <span class="ach-placement">3rd Winner</span>
-            <span class="ach-field">Mobile / AgriTech</span>
-          </div>
-          <p class="ach-competition">MotionHack 3.0</p>
-          <div class="ach-desc-wrap">
-            <p class="ach-desc ach-desc--clamped">Served as mobile developer for RiseFarmer, a digital platform streamlining rice distribution from farmers to consumers. Developed mobile features emphasizing supply chain transparency.</p>
-            <button type="button" class="ach-see-more" aria-expanded="false">See more</button>
-          </div>
-          
-          
-          <div class="ach-gallery">
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/13.jpeg" aria-label="View photo">
-              <img src="/images/achievements/13.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/14.jpeg" aria-label="View photo">
-              <img src="/images/achievements/14.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/15.jpeg" aria-label="View photo">
-              <img src="/images/achievements/15.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-          </div>
-          
-          
-        </div>
-      </article>
-      
-      <article class="ach-item ach-item--hidden">
-        <div class="ach-date-col">
-          <span class="ach-date">Jan 2024</span>
-        </div>
-        <div class="ach-mid">
-          <div class="ach-dot"></div>
-        </div>
-        <div class="ach-body">
-          <div class="ach-header">
-            <span class="ach-placement">2nd Winner</span>
-            <span class="ach-field">Web3 / Blockchain</span>
-          </div>
-          <p class="ach-competition">Codefest Hackathon 2023</p>
-          <div class="ach-desc-wrap">
-            <p class="ach-desc ach-desc--clamped">Co-developed a blockchain-based land management platform using Internet Computer Protocol (ICP) as web3 frontend developer. Enhanced capabilities in Web3 and scalable UI engineering.</p>
-            <button type="button" class="ach-see-more" aria-expanded="false">See more</button>
-          </div>
-          
-          
-          <div class="ach-gallery">
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/11.jpeg" aria-label="View photo">
-              <img src="/images/achievements/11.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/12.jpeg" aria-label="View photo">
-              <img src="/images/achievements/12.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-          </div>
-          
-          
-        </div>
-      </article>
-      
-      <article class="ach-item ach-item--hidden">
-        <div class="ach-date-col">
-          <span class="ach-date">Jul 2023</span>
-        </div>
-        <div class="ach-mid">
-          <div class="ach-dot"></div>
-        </div>
-        <div class="ach-body">
-          <div class="ach-header">
-            <span class="ach-placement">Finalist</span>
-            <span class="ach-field">AI / Mental Health</span>
-          </div>
-          <p class="ach-competition">IEEE YESIST12 Innovation Challenge Preliminary Round 2023</p>
-          <div class="ach-desc-wrap">
-            <p class="ach-desc ach-desc--clamped">Led creation of Serenity AI, a mental health assistant for youth. Focused on conversational AI and user-centric design supporting daily emotional regulation.</p>
-            <button type="button" class="ach-see-more" aria-expanded="false">See more</button>
-          </div>
-          
-          
-          <div class="ach-gallery">
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/9.jpeg" aria-label="View photo">
-              <img src="/images/achievements/9.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/10.jpeg" aria-label="View photo">
-              <img src="/images/achievements/10.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-          </div>
-          
-          
-        </div>
-      </article>
-      
-      <article class="ach-item ach-item--hidden">
-        <div class="ach-date-col">
-          <span class="ach-date">Apr 2023</span>
-        </div>
-        <div class="ach-mid">
-          <div class="ach-dot"></div>
-        </div>
-        <div class="ach-body">
-          <div class="ach-header">
-            <span class="ach-placement">Top 2000</span>
-            <span class="ach-field">Professional Development</span>
-          </div>
-          <p class="ach-competition">IndonesiaNext Season 7</p>
-          <div class="ach-desc-wrap">
-            <p class="ach-desc ach-desc--clamped">Selected among top national participants after completing national webinar series, certifications, and area qualification panel. Developed professional communication, leadership, and innovation capabilities.</p>
-            <button type="button" class="ach-see-more" aria-expanded="false">See more</button>
-          </div>
-          
-          
-          <div class="ach-gallery">
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/7.jpeg" aria-label="View photo">
-              <img src="/images/achievements/7.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/8.jpeg" aria-label="View photo">
-              <img src="/images/achievements/8.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-          </div>
-          
-          
-        </div>
-      </article>
-      
-      <article class="ach-item ach-item--hidden">
-        <div class="ach-date-col">
-          <span class="ach-date">Sep 2022</span>
-        </div>
-        <div class="ach-mid">
-          <div class="ach-dot"></div>
-        </div>
-        <div class="ach-body">
-          <div class="ach-header">
-            <span class="ach-placement">2nd Winner</span>
-            <span class="ach-field">Software Engineering</span>
-          </div>
-          <p class="ach-competition">Software Engineer Competition Scholarship (SECS) 2022</p>
-          <div class="ach-desc-wrap">
-            <p class="ach-desc ach-desc--clamped">Designed and built a university student academic app. Advanced from individual round to team leader in finals, demonstrating software design and systems thinking expertise.</p>
-            <button type="button" class="ach-see-more" aria-expanded="false">See more</button>
-          </div>
-          
-          
-          <div class="ach-gallery">
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/3.jpeg" aria-label="View photo">
-              <img src="/images/achievements/3.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/4.jpeg" aria-label="View photo">
-              <img src="/images/achievements/4.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/5.jpeg" aria-label="View photo">
-              <img src="/images/achievements/5.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/6.jpeg" aria-label="View photo">
-              <img src="/images/achievements/6.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-          </div>
-          
-          
-        </div>
-      </article>
-      
-      <article class="ach-item ach-item--hidden">
-        <div class="ach-date-col">
-          <span class="ach-date">Aug 2022</span>
-        </div>
-        <div class="ach-mid">
-          <div class="ach-dot"></div>
-        </div>
-        <div class="ach-body">
-          <div class="ach-header">
-            <span class="ach-placement">3rd Winner</span>
-            <span class="ach-field">Web Design / E-Commerce</span>
-          </div>
-          <p class="ach-competition">UMKM Website Design Competition 2022</p>
-          <div class="ach-desc-wrap">
-            <p class="ach-desc ach-desc--clamped">Developed no-code e-commerce site for local MSMEs using WordPress. Emphasized accessibility, SEO best practices, and rapid deployment for real-world end users.</p>
-            <button type="button" class="ach-see-more" aria-expanded="false">See more</button>
-          </div>
-          
-          
-          <div class="ach-gallery">
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/1.jpeg" aria-label="View photo">
-              <img src="/images/achievements/1.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-            <button type="button" class="ach-gallery-item" data-src="/images/achievements/2.jpeg" aria-label="View photo">
-              <img src="/images/achievements/2.jpeg" alt="Achievement photo" loading="lazy" />
-            </button>
-            
-          </div>
-          
-          
-        </div>
-      </article>
-      
-    </div>
-    
-    <div class="show-more-wrap">
-      <button type="button" class="btn btn-outline" id="achShowMore" aria-expanded="false">See more</button>
-    </div>
-    
-  </div>
-</section>
-
-  
-
-<section id="blog" class="blog-section">
-  <div class="container">
-    <h2 class="section-title">Blog</h2>
-    <div class="blog-grid">
-      
-      <article class="blog-card">
-        <a href="http://localhost:1313/blog/building-resilient-microservices/" class="blog-thumbnail-wrap">
-          
-          <img src="/images/blog/microservices.jpg" alt="Building Resilient Microservices with Go and gRPC" loading="lazy" class="blog-thumbnail" />
-          
-        </a>
-        <div class="blog-body">
-          <div class="blog-meta">
-            <span class="blog-date">Mar 15, 2024</span>
-            <span class="blog-category">Backend</span>
-          </div>
-          <h3 class="blog-title"><a href="http://localhost:1313/blog/building-resilient-microservices/">Building Resilient Microservices with Go and gRPC</a></h3>
-          <p class="blog-excerpt">A practical guide to designing fault-tolerant microservices using Go, gRPC, and circuit breaker patterns — lessons learned from production.</p>
-          <a class="blog-read-more" href="http://localhost:1313/blog/building-resilient-microservices/">Read more &rarr;</a>
-        </div>
-      </article>
-      
-      <article class="blog-card">
-        <a href="http://localhost:1313/blog/postgres-query-optimization/" class="blog-thumbnail-wrap">
-          
-          <img src="/images/blog/postgres.jpg" alt="PostgreSQL Query Optimization: From 10s to 50ms" loading="lazy" class="blog-thumbnail" />
-          
-        </a>
-        <div class="blog-body">
-          <div class="blog-meta">
-            <span class="blog-date">Jan 22, 2024</span>
-            <span class="blog-category">Database</span>
-          </div>
-          <h3 class="blog-title"><a href="http://localhost:1313/blog/postgres-query-optimization/">PostgreSQL Query Optimization: From 10s to 50ms</a></h3>
-          <p class="blog-excerpt">How I tracked down and fixed a slow query that was blocking our main checkout flow — covering EXPLAIN ANALYZE, index strategies, and partial indexes.</p>
-          <a class="blog-read-more" href="http://localhost:1313/blog/postgres-query-optimization/">Read more &rarr;</a>
-        </div>
-      </article>
-      
-      <article class="blog-card">
-        <a href="http://localhost:1313/blog/terraform-state-management/" class="blog-thumbnail-wrap">
-          
-          <img src="/images/blog/terraform.jpg" alt="Terraform State Management in a Team Environment" loading="lazy" class="blog-thumbnail" />
-          
-        </a>
-        <div class="blog-body">
-          <div class="blog-meta">
-            <span class="blog-date">Nov 10, 2023</span>
-            <span class="blog-category">DevOps</span>
-          </div>
-          <h3 class="blog-title"><a href="http://localhost:1313/blog/terraform-state-management/">Terraform State Management in a Team Environment</a></h3>
-          <p class="blog-excerpt">Best practices for managing Terraform state in teams: remote backends, state locking, workspace strategies, and how to avoid the state corruption trap.</p>
-          <a class="blog-read-more" href="http://localhost:1313/blog/terraform-state-management/">Read more &rarr;</a>
-        </div>
-      </article>
-      
-    </div>
-    
-    <div class="show-more-wrap">
-      <a class="btn btn-outline" href="/blog/">See more</a>
-    </div>
-    
-  </div>
-</section>
-
-
-  </main>
-  <footer class="site-footer">
-  <div class="container">
-    <p>&copy; 2026 Muhammad Haulul Azkiyaa. All rights reserved.</p>
-    <div class="social-links">
-      <a href="https://github.com/haululazkiyaa" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://linkedin.com/in/haululazkiyaa" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-  </div>
-</footer>
-
-  <nav class="bottom-nav" id="bottomNav" aria-label="Main navigation">
-  
-  <button type="button" class="nav-item nav-hamburger" id="navHamburger" aria-label="Open menu">
-    <span class="nav-icon"><i class="fa-solid fa-bars"></i></span>
-  </button>
-  <span class="nav-separator nav-hamburger-sep"></span>
-
-  
-  <div class="nav-items" id="navItems">
-    <a href="#hero" class="nav-item nav-item--home" data-section="hero" aria-label="Home">
-      <span class="nav-icon"><i class="fa-solid fa-house"></i></span>
-      <span class="nav-label">Home</span>
-    </a>
-    <span class="nav-separator"></span>
-    <a href="#about" class="nav-item" data-section="about">
-      <span class="nav-icon"><i class="fa-solid fa-user"></i></span>
-      <span class="nav-label">About</span>
-    </a>
-    <a href="#experience" class="nav-item" data-section="experience">
-      <span class="nav-icon"><i class="fa-solid fa-briefcase"></i></span>
-      <span class="nav-label">Experience</span>
-    </a>
-    <a href="#projects" class="nav-item" data-section="projects">
-      <span class="nav-icon"><i class="fa-solid fa-code"></i></span>
-      <span class="nav-label">Projects</span>
-    </a>
-    <a href="#achievements" class="nav-item" data-section="achievements">
-      <span class="nav-icon"><i class="fa-solid fa-trophy"></i></span>
-      <span class="nav-label">Achievements</span>
-    </a>
-    <a href="#blog" class="nav-item" data-section="blog">
-      <span class="nav-icon"><i class="fa-solid fa-newspaper"></i></span>
-      <span class="nav-label">Blog</span>
-    </a>
-  </div>
-
-  
-  <button type="button" class="nav-active-title" id="navActiveTitle">Home</button>
-
-  
-  <span class="nav-separator nav-search-sep"></span>
-  <button type="button" class="nav-item nav-search-btn" id="navSearchBtn" aria-label="Search">
-    <span class="nav-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
-  </button>
-
-  
-  <div class="nav-search-bar" id="navSearchBar">
-    <i class="fa-solid fa-magnifying-glass nav-search-bar-icon"></i>
-    <input type="search" id="navSearchInput" class="nav-search-input" placeholder="Search posts…" autocomplete="off" />
-    <button type="button" class="nav-search-cancel" id="navSearchCancel" aria-label="Cancel">
-      <i class="fa-solid fa-xmark"></i>
-    </button>
-  </div>
-</nav>
-
-
-<div id="navSearchResults" class="nav-search-results" style="display:none"></div>
-
-  <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js"></script>
-<script>
-(function () {
-  var nav          = document.getElementById('bottomNav');
-  var searchBtn    = document.getElementById('navSearchBtn');
-  var searchBar    = document.getElementById('navSearchBar');
-  var searchInput  = document.getElementById('navSearchInput');
-  var cancelBtn    = document.getElementById('navSearchCancel');
-  var resultsPanel = document.getElementById('navSearchResults');
-  var fuse         = null;
-  var isOpen       = false;
-
-  if (!searchBtn) return;
-
-  function openSearch() {
-    isOpen = true;
-    nav.classList.add('searching');
-    resultsPanel.style.display = 'none';
-    searchInput.value = '';
-    setTimeout(function () { searchInput.focus(); }, 120);
-    if (!fuse) loadIndex();
+  <script type="application/json" id="haululKnowledge">
+  {
+    "name": "\"Muhammad Haulul Azkiyaaa\"",
+    "cvURL": "\"/files/cv.pdf\"",
+    "summary": "\"Software Engineer with experience building web and mobile applications across AI, healthtech, and edtech domains. I care about shipping clean and impactful software. Deeply interested in Cloud, AI, and Web3 to exploring how to build an enterprise grade products.\\n\"",
+    "certCount":  56 ,
+    "skills": ["\"JavaScript / TypeScript\"","\"React\"","\"Angular\"","\"Flutter\"","\"Node.js\"","\"PostgreSQL\"","\"Docker\"","\"Google Cloud\"","\"Azure\"","\"Git\"","\"Figma\"","\"Laravel\""],
+    "projects": [{"title":"\"MoveQuest\"","year": 2025 ,"desc":"\"Gamified app designed to reduce digital sedentary behavior and encourage physical activity through quest-based challenges and rewards.\"","award":"\"2nd Place – UX Design Competition Sitefest 4.0\"","tags":"[\"UI/UX\",\"Figma\",\"Mobile\",\"Gamification\"]"},{"title":"\"Nutrizee\"","year": 2025 ,"desc":"\"AI-powered cross-platform app using Flutter and Azure OpenAI to scan food and track family nutrition in Indonesia. Integrated computer vision, user dashboard, and Azure API infrastructure.\"","award":"\"2nd Place – Microsoft elevAIte Hackathon 2025\"","tags":"[\"Flutter\",\"Azure OpenAI\",\"Computer Vision\",\"Mobile\",\"Azure\"]"},{"title":"\"Arunica Academy\"","year": 2024 ,"desc":"\"School-targeted Learning Management System (LMS) designed to streamline digital learning for students and teachers in Indonesian schools.\"","award":"\"Funding Recipient – PKM-KC 2024\"","tags":"[\"Flutter\",\"LMS\",\"Mobile\",\"Education\"]"},{"title":"\"BeSafety\"","year": 2024 ,"desc":"\"Innovative brainwave-based public transportation safety monitoring system that detects driver drowsiness using EEG signals and triggers real-time alerts.\"","award":"\"Runner-Up IEEE YESIST12 Innovation Challenge 2024 (Tunisia)\"","tags":"[\"Flutter\",\"IoT\",\"EEG\",\"Mobile\",\"Safety\"]"},{"title":"\"Counter Carbon\"","year": 2024 ,"desc":"\"Concept application for carbon tracking that helps users monitor and reduce their personal carbon footprint through daily activity logging.\"","award":"\"\"","tags":"[\"Mobile\",\"Flutter\",\"UI/UX\",\"Environment\"]"},{"title":"\"e-Wise\"","year": 2024 ,"desc":"\"Digital waste management app that encourages proper waste sorting and recycling habits through gamification and community engagement features.\"","award":"\"Finalist – IEEE YESIST12 MF Track 2024\"","tags":"[\"Flutter\",\"Mobile\",\"Environment\",\"Gamification\"]"},{"title":"\"GiveFoods\"","year": 2024 ,"desc":"\"UI design concept for a food donation platform connecting surplus food donors with recipients in need, reducing food waste in urban areas.\"","award":"\"\"","tags":"[\"Figma\",\"UI/UX\",\"Social Impact\"]"},{"title":"\"Neumedic\"","year": 2024 ,"desc":"\"Mobile app supporting mental health monitoring for medical frontliners, featuring AI chatbot and stress tracking. Built with Google Cloud and Gemini integration.\"","award":"\"Top 95 – Google Cloud AI for Impact 2024\"","tags":"[\"Flutter\",\"Google Cloud\",\"Gemini AI\",\"Mobile\",\"Mental Health\"]"},{"title":"\"RiseFarmer\"","year": 2024 ,"desc":"\"Mobile app empowering local farmers with digital tools for crop management, market access, and agricultural knowledge sharing.\"","award":"\"3rd Place – MotionHack 2024\"","tags":"[\"Flutter\",\"Mobile\",\"AgriTech\"]"},{"title":"\"Taksonify\"","year": 2024 ,"desc":"\"Gamified biology learning mobile app with object recognition to identify flora and fauna using Flutter and computer vision. Implements a quest system to boost engagement in taxonomy education.\"","award":"\"Bronze Medal – National Digital Innovation Competition (LIDM 2024)\"","tags":"[\"Flutter\",\"Computer Vision\",\"Gamification\",\"Mobile\"]"},{"title":"\"Teman Wisata\"","year": 2024 ,"desc":"\"Smart tourism travel planning app that helps users discover local destinations, plan itineraries, and explore Indonesian tourism with AI-powered recommendations.\"","award":"\"\"","tags":"[\"Flutter\",\"Mobile\",\"Tourism\",\"AI\"]"},{"title":"\"TerraX\"","year": 2024 ,"desc":"\"Web3-based property platform enabling decentralized property ownership, investment, and transactions using blockchain technology.\"","award":"\"3rd Place – Codefest 2024 Hackathon\"","tags":"[\"Web3\",\"Blockchain\",\"React\",\"Solidity\"]"},{"title":"\"Academee\"","year": 2023 ,"desc":"\"Design-based education project tackling challenges in modern learning environments through human-centered UX research and interactive design solutions.\"","award":"\"\"","tags":"[\"Figma\",\"UI/UX\",\"Education\",\"Design Thinking\"]"},{"title":"\"Serenity AI\"","year": 2023 ,"desc":"\"Smart mental health companion mobile chatbot providing emotional support, mood tracking, and AI-driven mental wellness guidance for users.\"","award":"\"Finalist – IEEE YESIST12 Innovation Challenge 2023\"","tags":"[\"Flutter\",\"AI\",\"Mobile\",\"Mental Health\"]"},{"title":"\"SIMPKL\"","year": 2023 ,"desc":"\"Internship management system for vocational schools. Built with React frontend, Node.js/Express.js/Prisma/PostgreSQL backend, with full CI/CD pipeline, QA testing (Katalon, SonarQube, Cypress), and system architecture design.\"","award":"\"3rd Place – Business Idea Competition 2024\"","tags":"[\"React\",\"Node.js\",\"Express.js\",\"PostgreSQL\",\"Prisma\",\"Docker\",\"CI/CD\"]"},{"title":"\"Portal Akademik Mahasiswa (Pama)\"","year": 2022 ,"desc":"\"Web-based academic portal inspired by modern university systems, providing students with integrated access to grades, schedules, and administrative services.\"","award":"\"2nd Place – Software Engineering Competition Scholarship 2022\"","tags":"[\"Web\",\"PHP\",\"MySQL\",\"Bootstrap\"]"},{"title":"\"Template Divi UMKM\"","year": 2022 ,"desc":"\"Premium web storefront template for small and medium businesses (UMKM), providing an easy-to-use e-commerce solution built with WordPress and Elementor.\"","award":"\"3rd Place – UMKM Web Design Competition 2022\"","tags":"[\"WordPress\",\"Elementor\",\"WooCommerce\",\"UI/UX\"]"}],
+    "achievements": [{"placement":"\"2nd Winner\"","competition":"\"Hackathon elevAIte Indonesia 2025\"","date":"\"Jun 2025\"","field":"\"AI / Health Tech\""},{"placement":"\"2nd Winner\"","competition":"\"UX Design Sitefest 4.0\"","date":"\"May 2025\"","field":"\"UX / UI Design\""},{"placement":"\"3rd Winner\"","competition":"\"Business Idea Competition 2024\"","date":"\"Dec 2024\"","field":"\"EdTech / Entrepreneurship\""},{"placement":"\"Top 95\"","competition":"\"Google Cloud AI for Impact 2024\"","date":"\"Dec 2024\"","field":"\"AI / Healthcare\""},{"placement":"\"3rd Winner\"","competition":"\"UX Design Hology 7.0\"","date":"\"Nov 2024\"","field":"\"UX Design\""},{"placement":"\"Grand Finalist\"","competition":"\"IEEE YESIST12 Maker Fair Track 2024\"","date":"\"Sep 2024\"","field":"\"Sustainability / Environmental Tech\""},{"placement":"\"Runner Up\"","competition":"\"IEEE YESIST12 Innovation Challenge Track 2024\"","date":"\"Sep 2024\"","field":"\"Innovation Challenge\""},{"placement":"\"Funding Recipient\"","competition":"\"Student Creativity Program – Innovative Work (PKM-KI) 2024\"","date":"\"Aug 2024\"","field":"\"Educational Technology\""},{"placement":"\"3rd Winner\"","competition":"\"Student Digital Innovation Competition (LIDM) 2024\"","date":"\"Jun 2024\"","field":"\"Education Digital Learning\""},{"placement":"\"1st Winner\"","competition":"\"IEEE YESIST12 Innovation Challenge Preliminary Round 2024\"","date":"\"May 2024\"","field":"\"Hardware / Health Tech\""},{"placement":"\"3rd Winner\"","competition":"\"MotionHack 3.0\"","date":"\"Mar 2024\"","field":"\"Mobile / AgriTech\""},{"placement":"\"2nd Winner\"","competition":"\"Codefest Hackathon 2023\"","date":"\"Jan 2024\"","field":"\"Web3 / Blockchain\""},{"placement":"\"Finalist\"","competition":"\"IEEE YESIST12 Innovation Challenge Preliminary Round 2023\"","date":"\"Jul 2023\"","field":"\"AI / Mental Health\""},{"placement":"\"Top 2000\"","competition":"\"IndonesiaNext Season 7\"","date":"\"Apr 2023\"","field":"\"Professional Development\""},{"placement":"\"2nd Winner\"","competition":"\"Software Engineer Competition Scholarship (SECS) 2022\"","date":"\"Sep 2022\"","field":"\"Software Engineering\""},{"placement":"\"3rd Winner\"","competition":"\"UMKM Website Design Competition 2022\"","date":"\"Aug 2022\"","field":"\"Web Design / E-Commerce\""}],
+    "experience": [{"role":"\"Frontend Developer\"","company":"\"Direktorat Pusat Teknologi Informasi (PuTI), Telkom University\"","period":"\"Oct 2022 – Present\""},{"role":"\"Frontend Web Developer\"","company":"\"Human-Centric Engineering Research Center (HUMIC)\"","period":"\"Mar 2025 – May 2025\""},{"role":"\"WordPress Developer\"","company":"\"MCHub Indonesia\"","period":"\"Sep 2023 – Aug 2024\""},{"role":"\"Community Manager\"","company":"\"MCHub Indonesia\"","period":"\"Mar 2021 – Nov 2023\""}],
+    "blogs": [{"title":"\"Building Resilient Microservices with Go and gRPC\"","url":"\"/blog/building-resilient-microservices/\"","category":"\"Backend\""},{"title":"\"PostgreSQL Query Optimization: From 10s to 50ms\"","url":"\"/blog/postgres-query-optimization/\"","category":"\"Database\""},{"title":"\"Terraform State Management in a Team Environment\"","url":"\"/blog/terraform-state-management/\"","category":"\"DevOps\""},{"title":"\"Kafka Consumer Patterns You Should Know\"","url":"\"/blog/kafka-consumer-patterns/\"","category":"\"Backend\""}]
   }
+  </script>
 
-  function closeSearch() {
-    if (!isOpen) return;
-    isOpen = false;
-    nav.classList.remove('searching');
-    resultsPanel.style.display = 'none';
-    searchInput.value = '';
-    searchInput.blur();
-  }
-
-  function loadIndex() {
-    fetch('/index.json')
-      .then(function (r) { return r.json(); })
-      .then(function (data) {
-        fuse = new Fuse(data, {
-          keys: ['title', 'summary', 'category', 'tags'],
-          threshold: 0.35,
-          minMatchCharLength: 2
-        });
-      });
-  }
-
-  function renderResults(items) {
-    if (!items.length) {
-      resultsPanel.innerHTML = '<p class="search-empty">No results found</p>';
-      resultsPanel.style.display = 'block';
-      return;
-    }
-    resultsPanel.innerHTML = '';
-    items.forEach(function (r) {
-      var p = r.item;
-      var el = document.createElement('a');
-      el.className = 'search-result-item';
-      el.href = p.url;
-      el.innerHTML =
-        '<div class="sri-thumb">' +
-          (p.thumbnail
-            ? '<img src="' + p.thumbnail + '" alt="" />'
-            : '<div class="sri-thumb-default"><span>Tulisan Haulul</span></div>') +
-        '</div>' +
-        '<div class="sri-body">' +
-          '<p class="sri-title">' + p.title + '</p>' +
-          '<p class="sri-meta">' + (p.date || '') + (p.category ? ' · ' + p.category : '') + '</p>' +
-          '<p class="sri-summary">' + (p.summary || '').substring(0, 100) + '…</p>' +
-        '</div>';
-      resultsPanel.appendChild(el);
-    });
-    resultsPanel.style.display = 'block';
-  }
-
-  searchBtn.addEventListener('click', function (e) {
-    e.stopPropagation();
-    openSearch();
-  });
-  cancelBtn.addEventListener('click', function (e) {
-    e.stopPropagation();
-    closeSearch();
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') closeSearch();
-  });
-
-  searchInput.addEventListener('input', function () {
-    var q = searchInput.value.trim();
-    if (!q || !fuse) { resultsPanel.style.display = 'none'; return; }
-    renderResults(fuse.search(q).slice(0, 6));
-  });
-
-  
-  document.addEventListener('click', function (e) {
-    if (searchBar.style.display === 'none') return;
-    if (!searchBar.contains(e.target) && !resultsPanel.contains(e.target)) {
-      closeSearch();
-    }
-  });
-})();
-</script>
-
-  <script src="/js/main.js?v=1782753997"></script>
-  
+  <script src="/js/agents.js?v=1798028939" defer></script>
+  <script src="/js/canvas-engine.js?v=1798028939" defer></script>
+  <script src="/js/app.js?v=1798028939" defer></script>
 </body>
 </html>

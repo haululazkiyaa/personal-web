@@ -2,22 +2,127 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{{ block "title" . }}{{ .Site.Title }}{{ end }}</title>
-  <meta name="description" content="{{ .Site.Params.description }}" />
-  <script>document.documentElement.classList.add('js');</script>
+  <meta name="description" content="{{ with .Params.description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e0e11" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('haulul.theme.v1');
+      var theme = savedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+      document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+        m.content = theme === 'dark' ? '#0e0e11' : '#ffffff';
+      });
+    } catch (e) {}
+    document.documentElement.classList.add('js');
+    try {
+      var isHome = location.pathname === '/' || location.pathname === '/index.html';
+      if (isHome && !sessionStorage.getItem('haulul.boot.v1') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('is-booting');
+      }
+    } catch (e) {}
+  </script>
+  <style>
+    html.is-booting { background: #e7e7ec; }
+    html.is-booting[data-theme="dark"] { background: #1b1b20; }
+    html.is-booting body > :not(#canvas-transition) {
+      visibility: hidden;
+      animation: 0s 4.5s forwards haulul-boot-fallback;
+    }
+    @keyframes haulul-boot-fallback { to { visibility: visible; } }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
   <link rel="stylesheet" href="/css/main.css?v={{ now.Unix }}" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" />
   <script src="https://kit.fontawesome.com/d1186bca51.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/Flip.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js" defer></script>
 </head>
-<body class="section-{{ .Section | default "home" }}">
-  <main>
-    {{ block "main" . }}{{ end }}
-  </main>
-  {{ partial "footer.html" . }}
-  {{ partial "navbar.html" . }}
-  {{ partial "search.html" . }}
-  <script src="/js/main.js?v={{ now.Unix }}"></script>
-  {{ block "extra-js" . }}{{ end }}
+<body>
+  <a class="skip-link" href="#main" data-no-canvas>Skip to content</a>
+
+  {{ partial "hud.html" . }}
+
+  {{ block "main" . }}{{ end }}
+
+  {{ partial "dock.html" . }}
+
+  <!-- Command Palette / Agent Search Modal (Tactile Soft-Shell UI) -->
+  <div class="cmd-backdrop" id="cmdModal" hidden role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="cmd-modal">
+      <div class="cmd-input-row">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="search" id="cmdInput" placeholder="Projects, Articles, Agent Flows…" autocomplete="off" />
+        <button type="button" class="cmd-close-btn" id="cmdCloseBtn" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="cmd-tray">
+        <div class="cmd-tray__head">
+          <span id="cmdTrayTitle">Explore &amp; Quick Flows</span>
+          <button type="button" class="cmd-tray__clear" id="cmdClearBtn">Reset filter</button>
+        </div>
+        <div class="cmd-list" id="cmdList"></div>
+      </div>
+      <div class="cmd-pills" id="cmdPills" role="group" aria-label="Filter categories">
+        <button type="button" class="candy-pill candy-pill--orange" data-cmd-cat="all">
+          <span class="candy-pill__dot" id="cmdCountAll">4</span>
+          <span>All Flows</span>
+        </button>
+        <button type="button" class="candy-pill candy-pill--amber is-inactive" data-cmd-cat="frames">
+          <span class="candy-pill__dot"><i class="fa-solid fa-layer-group"></i></span>
+          <span>Frames</span>
+        </button>
+        <button type="button" class="candy-pill candy-pill--purple is-inactive" data-cmd-cat="agents">
+          <span class="candy-pill__dot"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+          <span>AI Agents</span>
+        </button>
+        <button type="button" class="candy-pill candy-pill--green is-inactive" data-cmd-cat="work">
+          <span class="candy-pill__dot"><i class="fa-solid fa-cube"></i></span>
+          <span>Projects &amp; Blog</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlays -->
+  <div id="comment-layer" aria-label="Figma comments"></div>
+  <div id="dev-inspector" aria-hidden="true">
+    <div class="dev-box" id="devBox">
+      <span class="dev-box__tag" id="devTag"></span>
+      <span class="dev-box__dim" id="devDim"></span>
+    </div>
+  </div>
+  <div id="canvas-transition" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="live" class="sr-only" aria-live="polite"></div>
+
+  {{ $allProj := sort (where .Site.RegularPages "Section" "projects") ".Params.year" "desc" }}
+  {{ $allAch := sort (where .Site.RegularPages "Section" "achievements") ".Params.sortDate" "desc" }}
+  {{ $allExp := sort (where .Site.RegularPages "Section" "experience") ".Params.sortDate" "desc" }}
+  {{ $allBlog := sort (where .Site.RegularPages "Section" "blog") ".Date" "desc" }}
+  <script type="application/json" id="haululKnowledge">
+  {
+    "name": {{ .Site.Params.author | jsonify }},
+    "cvURL": {{ .Site.Params.cvURL | jsonify }},
+    "summary": {{ hugo.Data.about.summary | jsonify }},
+    "certCount": {{ len hugo.Data.about.certifications }},
+    "skills": [{{ range $i, $s := hugo.Data.about.skills }}{{ if $i }},{{ end }}{{ $s.name | jsonify }}{{ end }}],
+    "projects": [{{ range $i, $p := $allProj }}{{ if $i }},{{ end }}{"title":{{ $p.Title | jsonify }},"year":{{ $p.Params.year }},"desc":{{ $p.Params.description | jsonify }},"award":{{ $p.Params.award | default "" | jsonify }},"tags":{{ $p.Params.tags | jsonify }}}{{ end }}],
+    "achievements": [{{ range $i, $a := $allAch }}{{ if $i }},{{ end }}{"placement":{{ $a.Params.placement | jsonify }},"competition":{{ $a.Params.competition | jsonify }},"date":{{ $a.Params.displayDate | jsonify }},"field":{{ $a.Params.field | default "" | jsonify }}}{{ end }}],
+    "experience": [{{ range $i, $e := $allExp }}{{ if $i }},{{ end }}{"role":{{ $e.Params.role | jsonify }},"company":{{ $e.Params.company | jsonify }},"period":{{ printf "%s – %s" $e.Params.startDate ($e.Params.endDate | default "Present") | jsonify }}}{{ end }}],
+    "blogs": [{{ range $i, $b := $allBlog }}{{ if $i }},{{ end }}{"title":{{ $b.Title | jsonify }},"url":{{ $b.RelPermalink | jsonify }},"category":{{ $b.Params.category | default "" | jsonify }}}{{ end }}]
+  }
+  </script>
+
+  <script src="/js/agents.js?v={{ now.Unix }}" defer></script>
+  <script src="/js/canvas-engine.js?v={{ now.Unix }}" defer></script>
+  <script src="/js/app.js?v={{ now.Unix }}" defer></script>
 </body>
 </html>

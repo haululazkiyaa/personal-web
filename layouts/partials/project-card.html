@@ -1,30 +1,61 @@
-<article class="project-card">
+<article class="project-card"
+  data-dev-name="<ProjectCard title='{{ .Title }}' />"
+  data-year="{{ .Params.year }}"
+  data-award="{{ if .Params.award }}true{{ else }}false{{ end }}"
+  data-search="{{ lower .Title }} {{ lower .Params.description }} {{ range .Params.tags }}{{ lower . }} {{ end }}">
+
+  <span class="project-card__frame-label">
+    <span>#</span> {{ .Params.year }}
+  </span>
+
   {{ if .Params.youtubeID }}
-  <a class="project-preview" href="{{ .Params.demoURL }}" target="_blank" rel="noopener" aria-label="Watch {{ .Title }}">
+  <a class="project-preview" href="{{ .Params.demoURL }}" target="_blank" rel="noopener" data-no-canvas aria-label="Watch {{ .Title }} demo">
     <img src="https://img.youtube.com/vi/{{ .Params.youtubeID }}/hqdefault.jpg" alt="{{ .Title }}" loading="lazy" />
-    <span class="project-play"><i class="fa-solid fa-play"></i></span>
+    <span class="project-play"><span><i class="fa-solid fa-play"></i></span></span>
   </a>
   {{ else if .Params.thumbnail }}
-  <img class="project-thumbnail" src="{{ .Params.thumbnail }}" alt="{{ .Title }}" loading="lazy" />
+  <div class="project-preview">
+    <img src="{{ .Params.thumbnail }}" alt="{{ .Title }}" loading="lazy" />
+  </div>
+  {{ else }}
+  <div class="project-preview project-preview--placeholder">
+    <i class="fa-solid fa-cubes"></i>
+    <span>{{ .Title }} · {{ .Params.year }}</span>
+  </div>
   {{ end }}
+
   <div class="project-body">
     <div class="project-header">
       <h3 class="project-title">{{ .Title }}</h3>
-      {{ with .Params.award }}<span class="project-award" data-tooltip="{{ . }}"><i class="fa-solid fa-trophy"></i></span>{{ end }}
     </div>
-    <div class="project-desc-wrap">
+
+    {{ with .Params.award }}
+    <span class="project-award" title="{{ . }}">
+      <i class="fa-solid fa-trophy"></i> {{ . }}
+    </span>
+    {{ end }}
+
+    <div>
       <p class="project-desc project-desc--clamped">{{ .Params.description }}</p>
-      <button type="button" class="proj-see-more" aria-expanded="false">See more</button>
+      <button type="button" class="text-toggle-btn proj-see-more" aria-expanded="false">See more</button>
     </div>
+
     <div class="project-tags-wrap">
-      <ul class="project-tags">
-        {{ range .Params.tags }}<li>{{ . }}</li>{{ end }}
-      </ul>
-      <button type="button" class="proj-tags-more" style="display:none" aria-expanded="false"></button>
+      {{ range .Params.tags }}
+      <span class="tag-pill">{{ . }}</span>
+      {{ end }}
+      <button type="button" class="tag-more-btn proj-tags-more" style="display:none" aria-expanded="false"></button>
     </div>
+
+    {{ if or .Params.repoURL .Params.demoURL }}
     <div class="project-links">
-      {{ with .Params.repoURL }}<a href="{{ . }}" target="_blank" rel="noopener" class="proj-link-github"><i class="fa-brands fa-github"></i> GitHub</a>{{ end }}
-      {{ with .Params.demoURL }}<a href="{{ . }}" target="_blank" rel="noopener" class="proj-link-visit">Visit</a>{{ end }}
+      {{ with .Params.repoURL }}
+      <a href="{{ . }}" target="_blank" rel="noopener" data-no-canvas><i class="fa-brands fa-github"></i> GitHub</a>
+      {{ end }}
+      {{ with .Params.demoURL }}
+      <a href="{{ . }}" target="_blank" rel="noopener" data-no-canvas><i class="fa-solid fa-arrow-up-right-from-square"></i> Watch / Visit</a>
+      {{ end }}
     </div>
+    {{ end }}
   </div>
 </article>

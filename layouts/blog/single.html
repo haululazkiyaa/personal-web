@@ -1,27 +1,27 @@
 {{ define "title" }}{{ .Title }} — {{ .Site.Title }}{{ end }}
+
 {{ define "main" }}
-<header class="page-topbar">
-  <div class="container">
-    <a href="/blog/" class="page-back"><i class="fa-solid fa-arrow-left"></i></a>
-    <h1 class="page-topbar-title">Blog</h1>
-    <span class="page-topbar-spacer"></span>
-  </div>
-</header>
+<main id="main" tabindex="-1"
+  data-canvas-page
+  data-ns="article"
+  data-title="{{ .Title }}"
+  data-seo-title="{{ .Title }} — {{ .Site.Title }}"
+  class="page page--article">
 
-<article class="article">
-  <div class="container article-container">
-   <div class="article-inner">
+  <article class="article-wrap" data-dev-name="<ArticleFrame />">
+    <a href="/blog/" class="article-back">
+      <i class="fa-solid fa-arrow-left"></i> Back to Blog
+    </a>
 
-    <div class="article-head">
-      <div class="article-meta">
-        {{ with .Params.category }}<span class="article-category">{{ . }}</span>{{ end }}
-        <span class="article-date">{{ .Date.Format "January 2, 2006" }}</span>
-        <span class="article-dot">·</span>
-        <span class="article-readtime">{{ .ReadingTime }} min read</span>
-      </div>
-      <h1 class="article-title">{{ .Title }}</h1>
-      {{ with .Params.summary }}<p class="article-lead">{{ . }}</p>{{ end }}
+    <div class="blog-meta">
+      {{ with .Params.category }}<span class="blog-cat">{{ . }}</span>{{ end }}
+      <span>{{ .Date.Format "January 2, 2006" }}</span>
+      <span>·</span>
+      <span>{{ .ReadingTime }} min read</span>
     </div>
+
+    <h1 class="article-title" tabindex="-1">{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="article-lead">{{ . }}</p>{{ end }}
 
     {{ if .Params.thumbnail }}
     <div class="article-hero">
@@ -34,16 +34,12 @@
     </div>
 
     {{ with .Params.tags }}
-    <div class="article-tags">
-      {{ range . }}<span class="article-tag">#{{ . }}</span>{{ end }}
+    <div class="project-tags-wrap" style="margin-top: 28px;">
+      {{ range . }}<span class="tag-pill">#{{ . }}</span>{{ end }}
     </div>
     {{ end }}
+  </article>
 
-    <div class="article-footer">
-      <a href="/blog/" class="article-back-link"><i class="fa-solid fa-arrow-left"></i> Back to all posts</a>
-    </div>
-
-   </div>
-  </div>
-</article>
+  {{ partial "footer.html" . }}
+</main>
 {{ end }}

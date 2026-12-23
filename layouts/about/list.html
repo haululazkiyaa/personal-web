@@ -1,0 +1,425 @@
+{{ define "title" }}About — {{ .Site.Title }}{{ end }}
+{{ define "main" }}
+{{ $about := hugo.Data.about }}
+{{ $edu := sort (where .Site.RegularPages "Section" "education") ".Params.endDate" "desc" }}
+{{ $expOrgs := hugo.Data.experience }}
+{{ $stackTools := hugo.Data.stack }}
+
+<main
+  id="main"
+  tabindex="-1"
+  data-canvas-page
+  data-ns="about"
+  data-title="About"
+  data-seo-title="About — {{ .Site.Title }}"
+  class="page page--about"
+>
+  <!-- GENTLY CURVED 2-ROW BRICK PHOTO WALL + CENTERED PROFILE INTRODUCTION -->
+  <section
+    class="about-hero"
+    data-dev-name="<AboutCurvedShowcase />"
+    aria-label="Introduction"
+  >
+    {{ $photos := slice "/images/about-gallery/photo-01.jpg"
+    "/images/about-gallery/photo-02.jpg" "/images/about-gallery/photo-03.jpg"
+    "/images/about-gallery/photo-04.jpg" "/images/about-gallery/photo-05.jpg"
+    "/images/about-gallery/photo-06.jpg" "/images/about-gallery/photo-07.jpg"
+    "/images/about-gallery/photo-08.jpg" "/images/about-gallery/photo-09.jpg"
+    "/images/about-gallery/photo-10.jpg" }}
+    <!-- 2-Row Staggered Brick Gently-Curved 3D Photo Wall -->
+    <div class="curved-orbit" aria-label="Photo showcase">
+      <div class="curved-orbit__stage">
+        <div class="curved-orbit__ring curved-orbit__ring--top">
+          {{ range $idx := seq 0 29 }} {{ $src := index $photos (mod $idx 10) }}
+          <button
+            type="button"
+            class="orbit-card"
+            style="--i: {{ $idx }}; --offset: 0deg;"
+            data-lightbox="{{ $src }}"
+            aria-label="View photo"
+          >
+            <img src="{{ $src }}" alt="Haulul moment" loading="eager" />
+          </button>
+          {{ end }}
+        </div>
+        <div class="curved-orbit__ring curved-orbit__ring--bot">
+          {{ range $idx := seq 0 29 }} {{ $src := index $photos (mod (add $idx
+          5) 10) }}
+          <button
+            type="button"
+            class="orbit-card"
+            style="--i: {{ $idx }}; --offset: 6deg;"
+            data-lightbox="{{ $src }}"
+            aria-label="View photo"
+          >
+            <img src="{{ $src }}" alt="Haulul moment" loading="eager" />
+          </button>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Soft Gradient Blur Veil (Center Mist + Side Edge Fade) -->
+    <div class="about-hero__blur" aria-hidden="true"></div>
+    <div class="about-hero__fade" aria-hidden="true"></div>
+
+    <!-- Centered Profile Content -->
+    <div class="about-profile" data-dev-name="<AboutProfile />">
+      <div class="about-profile__avatar-wrap">
+        <img
+          class="about-profile__avatar"
+          src="/images/avatar.png"
+          alt="Muhammad Haulul Azkiyaa"
+          width="90"
+          height="90"
+        />
+        <span class="hero__status-dot" title="Online in Indonesia"></span>
+      </div>
+
+      <h1 class="about-profile__name-wrap" tabindex="-1">
+        <span
+          class="sel sel--component about-profile__typing"
+          data-dev-name="◇ Text / FullName"
+        >
+          <span class="sel__tag">◇ Haulul</span>
+          <span id="aboutNameTyping">Muhammad Haulul Azkiyaa</span>
+          <span class="hero__caret" aria-hidden="true"></span>
+          <i class="sel__c sel__c--tl" aria-hidden="true"></i>
+          <i class="sel__c sel__c--tr" aria-hidden="true"></i>
+          <i class="sel__c sel__c--bl" aria-hidden="true"></i>
+          <i class="sel__c sel__c--br" aria-hidden="true"></i>
+        </span>
+      </h1>
+
+      <p class="about-profile__text">
+        <strong class="kw-bold">Software Engineer</strong> with hands-on
+        experience across <span class="kw-pill kw-pill--blue">frontend</span>,
+        <span class="kw-pill kw-pill--green">backend</span>,
+        <span class="kw-pill kw-pill--amber">QA</span> and
+        <span class="kw-pill kw-pill--cyan">multi-cloud</span> development.
+        Experienced building and shipping
+        <span class="kw-accent-text">production applications</span>, integrating
+        <span class="kw-pill kw-pill--purple">✦ AI/ML services</span>, and
+        leading <span class="kw-accent-text">system architecture</span> and
+        <span class="kw-accent-text">CI/CD pipeline</span> setup for
+        <span class="kw-accent-text">full stack projects</span>.
+      </p>
+
+      <div class="about-profile__badges" aria-label="Professional Certifications">
+        <a
+          href="#certifications"
+          class="cert-summary-badge cert-summary-badge--aws"
+          data-no-canvas
+        >
+          <span>2x AWS Certified</span>
+          <img
+            src="/images/orgs/aws-ai-practitioner.png"
+            alt="AWS AI Practitioner"
+            class="aws-badge__logo aws-badge__logo--paired"
+          />
+          <img
+            src="/images/orgs/aws-cloud-practitioner.png"
+            alt="AWS Cloud Practitioner"
+            class="aws-badge__logo aws-badge__logo--paired"
+          />
+        </a>
+        <a
+          href="#certifications"
+          class="cert-summary-badge cert-summary-badge--github"
+          data-no-canvas
+        >
+          <span>1x GitHub Certified</span>
+          <img
+            src="/images/orgs/github-foundations.svg"
+            alt="GitHub Foundations"
+            class="cert-summary-badge__logo"
+          />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOBILE-FIRST ABOUT FLOW: EXPERIENCE -> EDUCATION -> TECHNICAL STACK -> BADGES -> PUBLICATIONS -->
+  <nav class="about-side-nav" id="aboutSideNav" aria-label="About sections">
+    <span class="about-side-nav__label">About</span>
+    <a href="#experience" data-about-section="experience" class="is-active">
+      <span>01</span> Experience
+    </a>
+    <a href="#education" data-about-section="education">
+      <span>02</span> Education
+    </a>
+    <a href="#toolkit" data-about-section="toolkit">
+      <span>03</span> Skills &amp; Badges
+    </a>
+    <a href="#publications" data-about-section="publications">
+      <span>04</span> Publications
+    </a>
+  </nav>
+
+  <div class="about-flow">
+    <!-- 1. EXPERIENCE -->
+    <section
+      class="about-sec"
+      id="experience"
+      data-reveal
+      data-dev-name="<ExperienceTimeline />"
+      aria-label="Experience"
+    >
+      <div class="exp-shell" id="expTimeline">
+        <div class="about-sec__head">
+          <h2 class="about-sec__title">Experience</h2>
+        </div>
+
+        <ol class="exp-feed">
+          {{ range $idx, $org := $expOrgs }}
+          <li class="exp-org{{ if ge $idx 6 }} exp-org--hidden{{ end }}">
+            <div class="exp-org__head">
+              <span class="exp-org__mark" aria-hidden="true">
+                <img
+                  class="exp-org__logo"
+                  src="{{ $org.logo }}"
+                  alt=""
+                  loading="lazy"
+                />
+              </span>
+              <h3 class="exp-org__name">{{ $org.company }}</h3>
+            </div>
+
+            <ol class="exp-roles">
+              {{ range $org.roles }}
+              <li class="exp-role{{ if .current }} is-current{{ end }}">
+                <div class="exp-role__top">
+                  <span class="exp-role__dot" aria-hidden="true"></span>
+                  <span class="exp-role__title">{{ .title }}</span>
+                  <span class="exp-role__date">{{ .period }}</span>
+                </div>
+                {{ with .summary }}
+                <p class="exp-role__desc" title="Click to expand">{{ . }}</p>
+                {{ end }}
+              </li>
+              {{ end }}
+            </ol>
+          </li>
+          {{ end }}
+        </ol>
+
+        {{ if gt (len $expOrgs) 6 }}
+        <div class="exp-more-wrap">
+          <button
+            type="button"
+            class="exp-more-btn"
+            id="expMoreBtn"
+            aria-expanded="false"
+            data-extra="{{ sub (len $expOrgs) 6 }}"
+          >
+            <span>Show {{ sub (len $expOrgs) 6 }} more experiences</span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+          </button>
+        </div>
+        {{ end }}
+      </div>
+    </section>
+
+    <!-- 2. EDUCATION -->
+    <section
+      class="about-sec"
+      id="education"
+      data-reveal
+      data-dev-name="<Education />"
+      aria-label="Education"
+    >
+      <div class="about-sec__head">
+        <h2 class="about-sec__title">Education</h2>
+      </div>
+
+      <ol class="exp-feed">
+        {{ range $edu }}
+        <li class="exp-org">
+          <div class="exp-org__head">
+            {{ with .Params.logo }}
+            <span class="exp-org__mark" aria-hidden="true">
+              <img class="exp-org__logo" src="{{ . }}" alt="" loading="lazy" />
+            </span>
+            {{ end }}
+            <div class="edu-org__title-col">
+              <div class="edu-org__top">
+                <h3 class="exp-org__name">{{ .Params.institution }}</h3>
+                <span class="exp-role__date"
+                  >{{ .Params.startDate }} – {{ if .Params.endDate }}{{
+                  .Params.endDate }}{{ else }}Present{{ end }}</span
+                >
+              </div>
+              <div class="edu-org__sub">
+                <span class="edu-degree">{{ .Params.degree }}</span>
+                {{ with .Params.gpa }}<span class="edu-gpa">GPA {{ . }}</span>{{ end }}
+              </div>
+            </div>
+          </div>
+
+          <ul class="edu-highlights">
+            <li>Bachelor of Computer Science in Software Engineering with Summa Cum Laude (full-tuition merit scholarship).</li>
+            <li>15+ National &amp; International Achievements STEM Competition Winner.</li>
+            <li>2 Publications in International Journals &amp; Conferences.</li>
+            <li>Teaching and Practicum Assistant: Design Thinking, UX, Data Structures, OOP, Database Systems.</li>
+            <li>Led 3 organizations: Digital Talent Centre Lab, Chevalier Lab, Character Education Team.</li>
+            <li>Trusted as Speaker and Jury across 5+ university events, contributing perspectives on innovation and leadership.</li>
+          </ul>
+        </li>
+        {{ end }}
+      </ol>
+    </section>
+
+    <!-- 3. TECHNICAL STACK + BADGES -->
+    <section
+      class="about-sec"
+      id="toolkit"
+      data-reveal
+      data-dev-name="<TechnicalStack />"
+      aria-label="Technical Stack"
+    >
+      <div class="stack-shell" id="techStack">
+        <div class="about-sec__head about-sec__head--stack">
+          <h2 class="about-sec__title">Technical Stack</h2>
+          <p class="stack-inspector" id="stackInspector" aria-live="polite">
+            <span
+              class="stack-inspector__dot"
+              id="stackInspDot"
+              aria-hidden="true"
+            ></span>
+            <span class="stack-inspector__name" id="stackInspName"
+              >Interactive Stack</span
+            >
+            <span class="stack-inspector__sep" aria-hidden="true">—</span>
+            <span class="stack-inspector__desc" id="stackInspDesc"
+              >Hover to inspect, click to spotlight connected tools.</span
+            >
+            <button
+              type="button"
+              class="stack-inspector__clear"
+              id="stackInspClear"
+              hidden
+            >
+              Reset
+            </button>
+          </p>
+        </div>
+
+        <div class="stack-board" id="stackBoard">
+          {{ range $stackTools }}
+          <button
+            type="button"
+            class="stack-tile"
+            data-tool="{{ .id }}"
+            data-dot="{{ .dot }}"
+            data-desc="{{ .desc }}"
+            data-links="{{ .links }}"
+            aria-pressed="false"
+          >
+            <span
+              class="stack-tile__icon"
+              style="--tile-a: {{ .a }}; --tile-b: {{ .b }}; --tile-fg: {{ .fg }};"
+              aria-hidden="true"
+            >
+              <i class="{{ .icon }}"></i>
+            </span>
+            <span class="stack-tile__name">{{ .name }}</span>
+            <i class="stack-tile__c stack-tile__c--tl" aria-hidden="true"></i>
+            <i class="stack-tile__c stack-tile__c--tr" aria-hidden="true"></i>
+            <i class="stack-tile__c stack-tile__c--bl" aria-hidden="true"></i>
+            <i class="stack-tile__c stack-tile__c--br" aria-hidden="true"></i>
+          </button>
+          {{ end }}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BADGES (Synced Daily from Credly) -->
+    <section
+      class="about-sec"
+      id="certifications"
+      data-reveal
+      data-dev-name="<CredlyBadges />"
+      aria-label="Badges"
+    >
+      <div class="about-sec__head">
+        <h2 class="about-sec__title">Badges</h2>
+        <span class="about-sec__meta">{{ len $about.certifications }} verified</span>
+      </div>
+
+      <div class="cert-marquee cert-marquee--clean">
+        <div class="cert-track">
+          {{ range $about.certifications }}
+          <a
+            class="cert-item"
+            href="{{ .url }}"
+            target="_blank"
+            rel="noopener"
+            data-no-canvas
+            title="{{ .name }} ({{ .issuer }})"
+          >
+            <img src="{{ .badge }}" alt="{{ .name }}" loading="lazy" />
+          </a>
+          {{ end }}
+          {{ range $about.certifications }}
+          <a
+            class="cert-item"
+            href="{{ .url }}"
+            target="_blank"
+            rel="noopener"
+            data-no-canvas
+            aria-hidden="true"
+            tabindex="-1"
+          >
+            <img src="{{ .badge }}" alt="" loading="lazy" />
+          </a>
+          {{ end }}
+        </div>
+      </div>
+
+      <div class="badges-more-wrap">
+        <button
+          type="button"
+          class="text-toggle-btn"
+          id="certGridToggle"
+          aria-expanded="false"
+        >
+          Browse all {{ len $about.certifications }} verified Credly badges →
+        </button>
+      </div>
+
+      <div class="cert-all-grid" id="certAllGrid" hidden>
+        {{ range $about.certifications }}
+        <a
+          class="cert-mini-card"
+          href="{{ .url }}"
+          target="_blank"
+          rel="noopener"
+          data-no-canvas
+          title="{{ .name }}"
+        >
+          <img src="{{ .badge }}" alt="{{ .name }}" loading="lazy" />
+          <span>{{ .name }}</span>
+        </a>
+        {{ end }}
+      </div>
+    </section>
+
+    <!-- 5. PUBLICATIONS -->
+    <section
+      class="about-sec"
+      id="publications"
+      data-reveal
+      data-dev-name="<Publications />"
+      aria-label="Publications"
+    >
+      <div class="about-sec__head">
+        <h2 class="about-sec__title">Publications</h2>
+        <span class="about-sec__meta">2 verified</span>
+      </div>
+      <p class="about-publications__summary">
+        2 publications in international journals and conferences.
+      </p>
+    </section>
+  </div>
+</main>
+{{ end }}

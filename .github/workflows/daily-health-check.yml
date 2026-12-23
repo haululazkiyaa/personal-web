@@ -27,7 +27,7 @@ jobs:
 
       - name: Commit health report
         run: |
-          git config user.name "Muhammad Haulul Azkiyaa"
+          git config user.name "Muhammad Haulul Azkiyaaa"
           git config user.email "haululazkiya@gmail.com"
 
           git add data/health/latest.json data/health/history

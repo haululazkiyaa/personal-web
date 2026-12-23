@@ -1,0 +1,93 @@
+- company: "Telkom University IT Directorate"
+  logo: "/images/puti.png"
+  roles:
+    - title: "Mobile Application Developer"
+      period: "May 2025 – Present"
+      current: true
+      summary: "Building and maintaining cross-platform mobile applications including myTelU using Flutter and Dart to deliver reliable campus digital services."
+    - title: "Frontend Engineer"
+      period: "Oct 2022 – Present"
+      current: true
+      summary: "Developing enterprise web applications with Angular, Next.js, and TypeScript while contributing to QA testing, One Data integration, and Agile delivery."
+
+- company: "Amazon Web Services (AWS)"
+  logo: "/images/orgs/aws.svg"
+  roles:
+    - title: "AWS re/Start Graduate"
+      period: "Jul 2026 – Sep 2026"
+      summary: "Completed an 8-week intensive cloud training program with 50 hands-on labs across EC2, VPC, S3, RDS, and Lambda, plus AWS Certified Cloud Practitioner (CLF-C02) prep."
+
+- company: "Google"
+  logo: "/images/orgs/google.svg"
+  roles:
+    - title: "Google Cloud Arcade Facilitator 2026"
+      period: "Jul 2026 – Sep 2026"
+      summary: "Facilitated a Google Cloud learning community of 131 participants, driving 95% milestone completion (380/400) through progress monitoring and active mentorship."
+
+- company: "INKOR"
+  logo: "/images/orgs/inkor.png"
+  roles:
+    - title: "Security Manpower Training Program"
+      period: "Jul 2026 – Aug 2026"
+      summary: "Trained in practical cybersecurity fundamentals, operating systems hardening, and defensive security practices under the Indonesia–Korea training initiative."
+
+- company: "Informatics Laboratory Telkom University"
+  logo: "/images/orgs/iflab.png"
+  roles:
+    - title: "Database Practicum Assistant"
+      period: "Feb 2025 – Jul 2025"
+      summary: "Guided undergraduate students through relational database design, SQL querying, and MySQL practical lab sessions."
+    - title: "Object-Oriented Programming Practicum Assistant"
+      period: "Sep 2024 – Jul 2025"
+      summary: "Mentored students in Java OOP principles, application architecture, and server-side lab exercises using Apache Tomcat."
+    - title: "Data Structure Practicum Assistant"
+      period: "Sep 2024 – Jan 2025"
+      summary: "Assisted students in implementing core data structures, algorithms, and C++ problem-solving exercises during weekly practicums."
+
+- company: "HUMIC (Human Centric) Engineering Research Center"
+  logo: "/images/humic.jpeg"
+  roles:
+    - title: "Frontend Web Developer"
+      period: "Feb 2025 – May 2025"
+      summary: "Developed AI-assisted React.js UI modules for a medical skin disease detection app and integrated model API endpoints, improving UI responsiveness by 20%."
+
+- company: "Fakultas Informatika Telkom University"
+  logo: "/images/telkom-university.png"
+  roles:
+    - title: "User Experience Teaching Assistant"
+      period: "Dec 2024"
+      summary: "Supported undergraduate UX coursework through usability reviews, wireframing feedback, and user-centered design mentoring."
+    - title: "Design Thinking Teaching Assistant"
+      period: "Dec 2023 – Dec 2024"
+      summary: "Facilitated student ideation, prototyping, and iterative design thinking workshops across Informatics classes."
+
+- company: "Chevalier Laboratory SAS"
+  logo: "/images/orgs/chevalier.png"
+  roles:
+    - title: "Back End Developer"
+      period: "Sep 2023 – Oct 2024"
+      summary: "Engineered backend APIs, authentication flows, and relational database schemas using Laravel and MySQL for laboratory software projects."
+
+- company: "Digistar Club by Telkom Indonesia"
+  logo: "/images/orgs/digistar.png"
+  roles:
+    - title: "Frontend Developer"
+      period: "Aug 2024 – Sep 2024"
+      summary: "Built a B2B marketplace with React, Vite, and Tailwind CSS alongside a personal finance tracker using custom hooks, Axios services, and REST API integration."
+
+- company: "Google Developer Student Club ITB"
+  logo: "/images/orgs/gdsc.svg"
+  roles:
+    - title: "Web Developer"
+      period: "Nov 2022 – Oct 2023"
+      summary: "Collaborated on community web initiatives using JavaScript and modern HTML/CSS to support student developer events and learning projects."
+
+- company: "Adaptive Network Laboratory"
+  logo: "/images/orgs/adnet.png"
+  roles:
+    - title: "Netdev 2023"
+      period: "Jan 2023 – May 2023"
+      summary: "Practiced cloud-native infrastructure with Kubernetes, Docker, OpenStack, Software Defined Networking (SDN), Python, and Named Data Networking (NDN)."
+    - title: "Netschool 2022"
+      period: "Oct 2022 – Jan 2023"
+      summary: "Learned core networking fundamentals including routing, switching, Linux administration, DNS, SDN, and Cisco Packet Tracer labs."

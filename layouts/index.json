@@ -1,16 +1,27 @@
-{{- $posts := where .Site.RegularPages "Section" "blog" -}}
-{{- $sorted := sort $posts ".Date" "desc" -}}
+{{- $posts := sort (where .Site.RegularPages "Section" "blog") ".Date" "desc" -}}
+{{- $projects := sort (where .Site.RegularPages "Section" "projects") ".Params.year" "desc" -}}
 [
-{{- range $i, $p := $sorted -}}
-{{- if $i }},{{ end -}}
-{
-  "title": {{ $p.Title | jsonify }},
-  "url": {{ $p.Permalink | jsonify }},
-  "date": {{ $p.Date.Format "Jan 2, 2006" | jsonify }},
-  "category": {{ $p.Params.category | jsonify }},
-  "tags": {{ $p.Params.tags | jsonify }},
-  "summary": {{ $p.Summary | jsonify }},
-  "thumbnail": {{ $p.Params.thumbnail | jsonify }}
-}
+{{- $first := true -}}
+{{- range $posts -}}
+  {{- if not $first }},{{ end -}}{{- $first = false -}}
+  {
+    "type": "blog",
+    "title": {{ .Title | jsonify }},
+    "url": {{ .RelPermalink | jsonify }},
+    "meta": {{ printf "%s · %s" (.Date.Format "Jan 2006") (.Params.category | default "Article") | jsonify }},
+    "summary": {{ .Summary | jsonify }},
+    "tags": {{ .Params.tags | jsonify }}
+  }
+{{- end -}}
+{{- range $projects -}}
+  {{- if not $first }},{{ end -}}{{- $first = false -}}
+  {
+    "type": "project",
+    "title": {{ .Title | jsonify }},
+    "url": "/projects/",
+    "meta": {{ printf "%v · Project" .Params.year | jsonify }},
+    "summary": {{ .Params.description | jsonify }},
+    "tags": {{ .Params.tags | jsonify }}
+  }
 {{- end -}}
 ]

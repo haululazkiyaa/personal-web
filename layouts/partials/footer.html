@@ -1,9 +1,81 @@
-<footer class="site-footer">
-  <div class="container">
-    <p>&copy; {{ now.Year }} {{ .Site.Params.author }}. All rights reserved.</p>
-    <div class="social-links">
-      <a href="https://github.com/haululazkiyaa" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://linkedin.com/in/haululazkiyaa" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
+<footer class="big-footer" data-dev-name="<FooterFrame />">
+  <div class="big-footer__frame" data-dev-name="Frame 2026 · Auto-Layout">
+    <span class="big-footer__label">
+      <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+        <path
+          d="M5 .8 9.2 5 5 9.2.8 5Z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.2"
+        />
+      </svg>
+      Frame 2026
+    </span>
+    <p class="big-footer__name" aria-hidden="true">Haulul</p>
+  </div>
+
+  <ul class="footer-socials" aria-label="Social links">
+    <li>
+      <a
+        class="glossy-icon"
+        href="https://github.com/haululazkiyaa"
+        target="_blank"
+        rel="noopener"
+        data-no-canvas
+        aria-label="GitHub"
+        title="GitHub"
+      >
+        <i class="fa-brands fa-github"></i>
+      </a>
+    </li>
+    <li>
+      <a
+        class="glossy-icon"
+        href="https://linkedin.com/in/haululazkiyaa"
+        target="_blank"
+        rel="noopener"
+        data-no-canvas
+        aria-label="LinkedIn"
+        title="LinkedIn"
+      >
+        <i class="fa-brands fa-linkedin-in"></i>
+      </a>
+    </li>
+    <li>
+      <a
+        class="glossy-icon"
+        href="{{ .Site.Params.cvURL }}"
+        target="_blank"
+        rel="noopener"
+        data-no-canvas
+        aria-label="Download CV"
+        title="Download CV"
+      >
+        <i class="fa-solid fa-file-arrow-down"></i>
+      </a>
+    </li>
+    <li>
+      <a
+        class="glossy-icon"
+        href="{{ .Site.Params.portfolioURL }}"
+        target="_blank"
+        rel="noopener"
+        data-no-canvas
+        aria-label="Portfolio Deck"
+        title="Portfolio Deck"
+      >
+        <i class="fa-solid fa-layer-group"></i>
+      </a>
+    </li>
+  </ul>
+
+  <div class="big-footer__legal">
+    <span
+      >&copy; {{ now.Year }} {{ .Site.Params.author }} · Built with Hugo &amp;
+      AI Agents</span
+    >
+    <button type="button" class="chaos-btn" data-chaos>
+      <i class="fa-solid fa-bolt"></i> Let the agents work unsupervised
+    </button>
   </div>
 </footer>

@@ -1,0 +1,234 @@
+- id: javascript
+  name: JavaScript
+  icon: devicon-javascript-plain
+  dot: "#f59e0b"
+  a: "#ffe066"
+  b: "#f59f00"
+  fg: "#2b1d00"
+  desc: "Core web language for interactive UI, browser APIs & full-stack apps"
+  links: "typescript,react,nextjs,angular,nodejs,express,cypress"
+- id: typescript
+  name: TypeScript
+  icon: devicon-typescript-plain
+  dot: "#3b82f6"
+  a: "#64b5ff"
+  b: "#1b74e4"
+  fg: "#ffffff"
+  desc: "End-to-end static typing across Angular, React, Next.js & Node services"
+  links: "javascript,react,nextjs,angular,nodejs,express,cypress,githubactions"
+- id: python
+  name: Python
+  icon: devicon-python-plain
+  dot: "#3b82f6"
+  a: "#69b3ff"
+  b: "#2b6cb0"
+  fg: "#ffffff"
+  desc: "AI/ML integration, data scripting, automation & backend microservices"
+  links: "postgresql,mongodb,docker,aws,gcp,postman"
+- id: golang
+  name: Golang
+  icon: devicon-go-original-wordmark
+  dot: "#06b6d4"
+  a: "#67e8f9"
+  b: "#0891b2"
+  fg: "#042f3a"
+  desc: "High-concurrency backend services, APIs & cloud-native utilities"
+  links: "postgresql,mongodb,docker,aws,gcp,githubactions"
+- id: dart
+  name: Dart
+  icon: devicon-dart-plain
+  dot: "#0ea5e9"
+  a: "#63d2ff"
+  b: "#0175c2"
+  fg: "#ffffff"
+  desc: "Client-optimized language powering cross-platform Flutter mobile apps"
+  links: "flutter,firebase,githubactions,postman"
+- id: sql
+  name: SQL
+  icon: "fa-solid fa-database"
+  dot: "#0284c7"
+  a: "#7dd3fc"
+  b: "#0284c7"
+  fg: "#ffffff"
+  desc: "Relational schema design, query optimization & analytics across RDBMS"
+  links: "mysql,postgresql,nodejs,golang"
+- id: react
+  name: React.js
+  icon: devicon-react-original
+  dot: "#0ea5e9"
+  a: "#7ceeff"
+  b: "#00a8d6"
+  fg: "#032b38"
+  desc: "Component-driven interfaces, state architecture & responsive design systems"
+  links: "javascript,typescript,nextjs,nodejs,firebase,cypress,postman"
+- id: nextjs
+  name: Next.js
+  icon: devicon-nextjs-plain
+  dot: "#18181b"
+  a: "#4a4d5c"
+  b: "#14151c"
+  fg: "#ffffff"
+  desc: "SSR/SSG production React apps, API routes & SEO-optimized web experiences"
+  links: "react,typescript,javascript,nodejs,postgresql,firebase,docker,githubactions"
+- id: angular
+  name: Angular
+  icon: devicon-angularjs-plain
+  dot: "#e11d48"
+  a: "#ff7a90"
+  b: "#d91644"
+  fg: "#ffffff"
+  desc: "Enterprise web applications at Telkom University with TypeScript & RxJS"
+  links: "typescript,javascript,nodejs,postgresql,cypress,postman,jira"
+- id: flutter
+  name: Flutter
+  icon: devicon-flutter-plain
+  dot: "#0284c7"
+  a: "#74d7ff"
+  b: "#02569b"
+  fg: "#ffffff"
+  desc: "Cross-platform Android & iOS apps including myTelU at Telkom University"
+  links: "dart,firebase,githubactions,postman,jira"
+- id: nodejs
+  name: Node.js
+  icon: devicon-nodejs-plain
+  dot: "#16a34a"
+  a: "#86efac"
+  b: "#16a34a"
+  fg: "#052e16"
+  desc: "Scalable JavaScript/TypeScript runtime for REST APIs & realtime backends"
+  links: "javascript,typescript,express,react,nextjs,mongodb,postgresql,docker"
+- id: express
+  name: Express.js
+  icon: devicon-express-original
+  dot: "#3f3f46"
+  a: "#64697d"
+  b: "#232530"
+  fg: "#ffffff"
+  desc: "Lightweight REST API services, middleware pipelines & microservice gateways"
+  links: "nodejs,javascript,typescript,mongodb,postgresql,mysql,postman,docker"
+- id: mysql
+  name: MySQL
+  icon: devicon-mysql-original
+  dot: "#0284c7"
+  a: "#7cc8ff"
+  b: "#00618a"
+  fg: "#ffffff"
+  desc: "Reliable relational storage powering web backends & production platforms"
+  links: "sql,nodejs,express,docker"
+- id: postgresql
+  name: PostgreSQL
+  icon: devicon-postgresql-plain
+  dot: "#2563eb"
+  a: "#7cb4f5"
+  b: "#2b5b84"
+  fg: "#ffffff"
+  desc: "Primary advanced RDBMS for transactional integrity, JSONB & indexing"
+  links: "sql,nodejs,golang,nextjs,docker,aws"
+- id: mongodb
+  name: MongoDB
+  icon: devicon-mongodb-plain
+  dot: "#16a34a"
+  a: "#7ce89e"
+  b: "#138a36"
+  fg: "#042911"
+  desc: "Flexible NoSQL document database for fast-evolving schemas & APIs"
+  links: "nodejs,express,python,golang,docker,aws"
+- id: firebase
+  name: Firebase
+  icon: devicon-firebase-plain
+  dot: "#f59e0b"
+  a: "#ffd466"
+  b: "#ea7b0c"
+  fg: "#331700"
+  desc: "Auth, Firestore, Realtime DB, Cloud Messaging & mobile backend services"
+  links: "flutter,dart,react,nextjs,gcp"
+- id: docker
+  name: Docker
+  icon: devicon-docker-plain
+  dot: "#0284c7"
+  a: "#67c6ff"
+  b: "#0b75d9"
+  fg: "#ffffff"
+  desc: "Reproducible container builds, multi-stage images & local-to-prod parity"
+  links: "aws,azure,gcp,githubactions,nodejs,golang,postgresql"
+- id: aws
+  name: AWS
+  icon: devicon-amazonwebservices-plain-wordmark
+  dot: "#f59e0b"
+  a: "#ffc66d"
+  b: "#e07b00"
+  fg: "#2e1600"
+  desc: "Multi-service cloud infrastructure (EC2, S3, RDS, Lambda & IAM architecture)"
+  links: "docker,githubactions,postgresql,mongodb,python,golang"
+- id: azure
+  name: Azure
+  icon: devicon-azure-plain
+  dot: "#0284c7"
+  a: "#6ec4ff"
+  b: "#0067b8"
+  fg: "#ffffff"
+  desc: "Cloud compute, managed apps, AI/ML workloads & enterprise deployment"
+  links: "docker,githubactions,python"
+- id: gcp
+  name: Google Cloud
+  icon: devicon-googlecloud-plain
+  dot: "#3b82f6"
+  a: "#85baff"
+  b: "#2b6be6"
+  fg: "#ffffff"
+  desc: "Cloud Run, Compute Engine, Firebase & AI/ML cloud services"
+  links: "docker,firebase,python,golang,githubactions"
+- id: cypress
+  name: Cypress
+  icon: devicon-cypressio-plain
+  dot: "#10b981"
+  a: "#6ee7c0"
+  b: "#15805d"
+  fg: "#04291d"
+  desc: "Automated end-to-end browser testing & regression verification in CI"
+  links: "javascript,typescript,react,nextjs,angular,githubactions,jira"
+- id: katalon
+  name: Katalon Studio
+  icon: "fa-solid fa-vial-circle-check"
+  dot: "#16a34a"
+  a: "#a3e6b4"
+  b: "#259659"
+  fg: "#062b16"
+  desc: "Automated web, API & mobile QA test suites with structured test reports"
+  links: "postman,jira,angular,cypress"
+- id: postman
+  name: Postman
+  icon: devicon-postman-plain
+  dot: "#f97316"
+  a: "#ff9f73"
+  b: "#eb5424"
+  fg: "#ffffff"
+  desc: "API contract testing, automated collections & backend endpoint debugging"
+  links: "nodejs,express,golang,katalon,cypress"
+- id: jira
+  name: Jira
+  icon: devicon-jira-plain
+  dot: "#2563eb"
+  a: "#6cb4ff"
+  b: "#0052cc"
+  fg: "#ffffff"
+  desc: "Agile sprint planning, backlog triage, bug workflows & release tracking"
+  links: "slack,githubactions,cypress,katalon,angular,flutter"
+- id: slack
+  name: Slack
+  icon: devicon-slack-plain
+  dot: "#9333ea"
+  a: "#e599f7"
+  b: "#6b21a8"
+  fg: "#ffffff"
+  desc: "Cross-functional engineering sync, CI alerts & incident collaboration"
+  links: "jira,githubactions"
+- id: githubactions
+  name: GitHub Actions
+  icon: devicon-githubactions-plain
+  dot: "#2563eb"
+  a: "#68b5ff"
+  b: "#1d6ce0"
+  fg: "#ffffff"
+  desc: "Automated CI/CD pipelines for lint, build, test & zero-downtime deploys"
+  links: "docker,aws,gcp,azure,cypress,flutter,typescript,slack"

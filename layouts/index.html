@@ -1,9 +1,644 @@
-{{ define "main" }}
-  {{ partial "hero.html" . }}
-  {{ partial "about.html" . }}
-  {{ partial "education.html" . }}
-  {{ partial "experience.html" . }}
-  {{ partial "projects.html" . }}
-  {{ partial "achievements.html" . }}
-  {{ partial "blog.html" . }}
+{{ define "main" }} {{ $projects := sort (where .Site.RegularPages "Section"
+"projects") ".Params.year" "desc" }} {{ $posts := sort (where .Site.RegularPages
+"Section" "blog") ".Date" "desc" }} {{ $achievements := where .Site.RegularPages
+"Section" "achievements" }} {{ $certs := hugo.Data.about.certifications }}
+
+<main
+  id="main"
+  tabindex="-1"
+  data-canvas-page
+  data-ns="home"
+  data-title="Home"
+  data-seo-title="{{ .Site.Title }}"
+  class="page page--home"
+>
+  <!-- HERO FRAME -->
+  <section
+    class="hero"
+    id="hero"
+    data-dev-name="<HeroCanvas />"
+    aria-label="Introduction"
+  >
+    <!-- Asymmetric 3D Candy-Glass Sculpted Tech Stack Elements (Draggable + Parallax) -->
+    <div class="hero__objects" data-edit="objects">
+      <!-- TypeScript: sculpted 3D sapphire candy-glass letters -->
+      <div
+        class="float-node"
+        data-depth="0.85"
+        data-tip="TypeScript"
+        style="--x: 11%; --y: 13%; --sz: 88px; --rot: -13deg; --bob-delay: 0s"
+      >
+        <span class="candy-3d candy-3d--ts" aria-label="TypeScript">
+          <svg viewBox="0 0 110 86" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="cg-ts-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#8fd1ff" stop-opacity="0.96" />
+                <stop offset="52%" stop-color="#3182f6" stop-opacity="0.92" />
+                <stop offset="100%" stop-color="#1955c8" stop-opacity="0.95" />
+              </linearGradient>
+              <linearGradient id="cg-ts-gloss" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.82" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <text
+              x="55"
+              y="69"
+              text-anchor="middle"
+              font-family="Geist,system-ui,sans-serif"
+              font-weight="900"
+              font-size="60"
+              letter-spacing="-3"
+              fill="#123d96"
+              opacity="0.85"
+            >
+              TS
+            </text>
+            <text
+              x="55"
+              y="63"
+              text-anchor="middle"
+              font-family="Geist,system-ui,sans-serif"
+              font-weight="900"
+              font-size="60"
+              letter-spacing="-3"
+              fill="url(#cg-ts-fill)"
+              stroke="rgba(255,255,255,0.68)"
+              stroke-width="2.4"
+              paint-order="stroke"
+            >
+              TS
+            </text>
+            <text
+              x="55"
+              y="61"
+              text-anchor="middle"
+              font-family="Geist,system-ui,sans-serif"
+              font-weight="900"
+              font-size="60"
+              letter-spacing="-3"
+              fill="url(#cg-ts-gloss)"
+              opacity="0.55"
+            >
+              TS
+            </text>
+          </svg>
+        </span>
+      </div>
+
+      <!-- JS: sculpted 3D lemon-amber candy-glass letters (larger) -->
+      <div
+        class="float-node"
+        data-depth="0.55"
+        data-tip="JavaScript"
+        style="--x: 3%; --y: 38%; --sz: 102px; --rot: 11deg; --bob-delay: -1.4s"
+      >
+        <span class="candy-3d candy-3d--js" aria-label="JavaScript">
+          <svg viewBox="0 0 110 86" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="cg-js-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff89c" stop-opacity="0.98" />
+                <stop offset="50%" stop-color="#ffd538" stop-opacity="0.94" />
+                <stop offset="100%" stop-color="#f2a900" stop-opacity="0.95" />
+              </linearGradient>
+              <linearGradient id="cg-js-gloss" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <text
+              x="55"
+              y="69"
+              text-anchor="middle"
+              font-family="Geist,system-ui,sans-serif"
+              font-weight="900"
+              font-size="62"
+              letter-spacing="-2.5"
+              fill="#c78300"
+              opacity="0.88"
+            >
+              JS
+            </text>
+            <text
+              x="55"
+              y="63"
+              text-anchor="middle"
+              font-family="Geist,system-ui,sans-serif"
+              font-weight="900"
+              font-size="62"
+              letter-spacing="-2.5"
+              fill="url(#cg-js-fill)"
+              stroke="rgba(255,255,255,0.78)"
+              stroke-width="2.5"
+              paint-order="stroke"
+            >
+              JS
+            </text>
+            <text
+              x="55"
+              y="60"
+              text-anchor="middle"
+              font-family="Geist,system-ui,sans-serif"
+              font-weight="900"
+              font-size="62"
+              letter-spacing="-2.5"
+              fill="url(#cg-js-gloss)"
+              opacity="0.62"
+            >
+              JS
+            </text>
+          </svg>
+        </span>
+      </div>
+
+      <!-- Angular: sculpted 3D strawberry-ruby glass shield (medium-large) -->
+      <div
+        class="float-node"
+        data-depth="0.72"
+        data-tip="Angular"
+        style="--x: 15%; --y: 63%; --sz: 84px; --rot: -9deg; --bob-delay: -2.6s"
+      >
+        <span class="candy-3d candy-3d--angular" aria-label="Angular">
+          <svg viewBox="0 0 88 94" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="cg-ng-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ff9ab3" stop-opacity="0.95" />
+                <stop offset="48%" stop-color="#f22959" stop-opacity="0.92" />
+                <stop offset="100%" stop-color="#b80030" stop-opacity="0.96" />
+              </linearGradient>
+              <linearGradient id="cg-ng-shine" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7" />
+                <stop offset="55%" stop-color="#ffffff" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M44 12 10 24l5.4 44.5L44 86l28.6-17.5L78 24 44 12Z"
+              fill="#8c0024"
+              opacity="0.85"
+            />
+            <path
+              d="M44 6 10 18l5.4 44.5L44 80l28.6-17.5L78 18 44 6Z"
+              fill="url(#cg-ng-fill)"
+              stroke="rgba(255,255,255,0.68)"
+              stroke-width="2.6"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M44 6 10 18l5.4 44.5L44 80V6Z"
+              fill="url(#cg-ng-shine)"
+              opacity="0.45"
+            />
+            <path
+              d="M44 20 26.5 59h7.8l3.5-8.8h12.4l3.5 8.8h7.8L44 20Zm0 13.4 4.2 10.6h-8.4L44 33.4Z"
+              fill="#ffffff"
+              fill-opacity="0.95"
+            />
+          </svg>
+        </span>
+      </div>
+
+      <!-- Golang: sculpted 3D aqua-mint candy letters (smaller accent) -->
+      <div
+        class="float-node"
+        data-depth="0.92"
+        data-tip="Golang"
+        style="--x: 6%; --y: 80%; --sz: 64px; --rot: 15deg; --bob-delay: -3.5s"
+      >
+        <span class="candy-3d candy-3d--go" aria-label="Golang">
+          <svg viewBox="0 0 116 74" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="cg-go-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#a8f5ff" stop-opacity="0.98" />
+                <stop offset="52%" stop-color="#19c6e8" stop-opacity="0.92" />
+                <stop offset="100%" stop-color="#0089b0" stop-opacity="0.95" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M8 26h15M4 37h17M10 48h13"
+              stroke="#6ce5ff"
+              stroke-width="4.5"
+              stroke-linecap="round"
+            />
+            <text
+              x="72"
+              y="59"
+              text-anchor="middle"
+              font-family="Geist,system-ui,sans-serif"
+              font-weight="900"
+              font-style="italic"
+              font-size="52"
+              letter-spacing="-2"
+              fill="#006887"
+              opacity="0.85"
+            >
+              Go
+            </text>
+            <text
+              x="72"
+              y="54"
+              text-anchor="middle"
+              font-family="Geist,system-ui,sans-serif"
+              font-weight="900"
+              font-style="italic"
+              font-size="52"
+              letter-spacing="-2"
+              fill="url(#cg-go-fill)"
+              stroke="rgba(255,255,255,0.72)"
+              stroke-width="2.2"
+              paint-order="stroke"
+            >
+              Go
+            </text>
+          </svg>
+        </span>
+      </div>
+
+      <!-- Next.js: sculpted 3D frosted obsidian-crystal N prism (medium-small) -->
+      <div
+        class="float-node"
+        data-depth="0.62"
+        data-tip="Next.js"
+        style="--x: 79%; --y: 12%; --sz: 70px; --rot: 13deg; --bob-delay: -0.7s"
+      >
+        <span class="candy-3d candy-3d--next" aria-label="Next.js">
+          <svg viewBox="0 0 88 88" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="cg-nx-fill" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#76768c" stop-opacity="0.95" />
+                <stop offset="45%" stop-color="#272733" stop-opacity="0.92" />
+                <stop offset="100%" stop-color="#0d0d12" stop-opacity="0.96" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M22 72V22l44 54M66 22v28"
+              stroke="#08080c"
+              stroke-width="14"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              opacity="0.85"
+            />
+            <path
+              d="M22 66V16l44 54M66 16v28"
+              stroke="url(#cg-nx-fill)"
+              stroke-width="14"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M22 66V16l44 54M66 16v28"
+              stroke="rgba(255,255,255,0.48)"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+      </div>
+
+      <!-- React: sculpted 3D cyan-glass atom rings (large statement piece) -->
+      <div
+        class="float-node"
+        data-depth="0.82"
+        data-tip="React"
+        style="
+          --x: 86%;
+          --y: 35%;
+          --sz: 104px;
+          --rot: -10deg;
+          --bob-delay: -1.9s;
+        "
+      >
+        <span class="candy-3d candy-3d--react" aria-label="React">
+          <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="cg-re-ring" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#b8f4ff" />
+                <stop offset="55%" stop-color="#22cbf2" />
+                <stop offset="100%" stop-color="#0685b8" />
+              </linearGradient>
+              <radialGradient id="cg-re-core" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="45%" stop-color="#61e3ff" />
+                <stop offset="100%" stop-color="#0891c7" />
+              </radialGradient>
+            </defs>
+            <g transform="translate(0,4)" opacity="0.55">
+              <ellipse
+                cx="50"
+                cy="50"
+                rx="40"
+                ry="16"
+                stroke="#046a94"
+                stroke-width="6.5"
+              />
+              <ellipse
+                cx="50"
+                cy="50"
+                rx="40"
+                ry="16"
+                stroke="#046a94"
+                stroke-width="6.5"
+                transform="rotate(60 50 50)"
+              />
+              <ellipse
+                cx="50"
+                cy="50"
+                rx="40"
+                ry="16"
+                stroke="#046a94"
+                stroke-width="6.5"
+                transform="rotate(120 50 50)"
+              />
+            </g>
+            <g>
+              <ellipse
+                cx="50"
+                cy="50"
+                rx="40"
+                ry="16"
+                stroke="url(#cg-re-ring)"
+                stroke-width="6.5"
+              />
+              <ellipse
+                cx="50"
+                cy="50"
+                rx="40"
+                ry="16"
+                stroke="url(#cg-re-ring)"
+                stroke-width="6.5"
+                transform="rotate(60 50 50)"
+              />
+              <ellipse
+                cx="50"
+                cy="50"
+                rx="40"
+                ry="16"
+                stroke="url(#cg-re-ring)"
+                stroke-width="6.5"
+                transform="rotate(120 50 50)"
+              />
+            </g>
+            <circle
+              cx="50"
+              cy="50"
+              r="10.5"
+              fill="url(#cg-re-core)"
+              stroke="rgba(255,255,255,0.75)"
+              stroke-width="2"
+            />
+          </svg>
+        </span>
+      </div>
+
+      <!-- Flutter: sculpted 3D sky-crystal double ribbons (medium) -->
+      <div
+        class="float-node"
+        data-depth="0.58"
+        data-tip="Flutter"
+        style="--x: 75%; --y: 62%; --sz: 82px; --rot: 9deg; --bob-delay: -2.9s"
+      >
+        <span class="candy-3d candy-3d--flutter" aria-label="Flutter">
+          <svg viewBox="0 0 88 96" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="cg-fl-top" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#a6e4ff" stop-opacity="0.96" />
+                <stop offset="100%" stop-color="#2fa8ff" stop-opacity="0.92" />
+              </linearGradient>
+              <linearGradient id="cg-fl-bot" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#389dff" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#0553b1" stop-opacity="0.96" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M51 12 14 49l11.5 11.5L74 12H51Z"
+              fill="#064f9c"
+              opacity="0.5"
+            />
+            <path
+              d="M51 6 14 43l11.5 11.5L74 6H51Z"
+              fill="url(#cg-fl-top)"
+              stroke="rgba(255,255,255,0.72)"
+              stroke-width="2.4"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M51 44 31 64l11.5 11.5L74 44H51Z"
+              fill="url(#cg-fl-top)"
+              stroke="rgba(255,255,255,0.68)"
+              stroke-width="2.2"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M31 64 54 87h22L53 64 42 53 31 64Z"
+              fill="url(#cg-fl-bot)"
+              stroke="rgba(255,255,255,0.55)"
+              stroke-width="2.2"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+      </div>
+
+      <!-- AWS: sculpted 3D tangerine candy letters + smile arrow (compact) -->
+      <div
+        class="float-node"
+        data-depth="0.9"
+        data-tip="AWS"
+        style="
+          --x: 84%;
+          --y: 79%;
+          --sz: 74px;
+          --rot: -14deg;
+          --bob-delay: -3.9s;
+        "
+      >
+        <span class="candy-3d candy-3d--aws" aria-label="AWS">
+          <svg viewBox="0 0 112 80" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="cg-aws-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffd28a" stop-opacity="0.98" />
+                <stop offset="50%" stop-color="#ff9924" stop-opacity="0.94" />
+                <stop offset="100%" stop-color="#e36200" stop-opacity="0.96" />
+              </linearGradient>
+            </defs>
+            <text
+              x="56"
+              y="45"
+              text-anchor="middle"
+              font-family="Geist,system-ui,sans-serif"
+              font-weight="900"
+              font-size="38"
+              letter-spacing="-1.5"
+              fill="#9c4200"
+              opacity="0.82"
+            >
+              aws
+            </text>
+            <text
+              x="56"
+              y="41"
+              text-anchor="middle"
+              font-family="Geist,system-ui,sans-serif"
+              font-weight="900"
+              font-size="38"
+              letter-spacing="-1.5"
+              fill="url(#cg-aws-fill)"
+              stroke="rgba(255,255,255,0.75)"
+              stroke-width="2"
+              paint-order="stroke"
+            >
+              aws
+            </text>
+            <path
+              d="M18 57c22 14 54 14 76 0"
+              stroke="#9c4200"
+              stroke-width="7.5"
+              stroke-linecap="round"
+              opacity="0.65"
+            />
+            <path
+              d="M18 54c22 14 54 14 76 0"
+              stroke="url(#cg-aws-fill)"
+              stroke-width="7.5"
+              stroke-linecap="round"
+            />
+            <path
+              d="M84 50l13 3.4-4.5 12"
+              stroke="url(#cg-aws-fill)"
+              stroke-width="6.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+      </div>
+    </div>
+
+    <!-- MOBILE-FIRST HERO CONTAINER (Flush-Top Grainy Banner + Right Avatar + Figma Typing + Rotating Role) -->
+    <div class="hero-card" data-dev-name="<MobileHeroFrame />">
+      <div class="hero-banner" data-dev-name="<GrainyGradientBanner />">
+        <div class="hero-banner__gradient" aria-hidden="true"></div>
+        <div class="hero-banner__grain" aria-hidden="true"></div>
+        <div class="hero-avatar-anchor" data-dev-name="<ProfileAvatar />">
+          <img
+            class="hero__avatar"
+            src="/images/avatar.png"
+            alt="Muhammad Haulul Azkiyaa"
+            width="86"
+            height="86"
+          />
+          <span class="hero__status-dot" title="Online in Indonesia"></span>
+        </div>
+      </div>
+
+      <div class="hero__inner">
+        <h1 class="hero__typing-wrap" tabindex="-1">
+          <span
+            class="sel sel--component hero__typing-box"
+            data-edit="title"
+            data-dev-name="◇ Text / Greeting"
+          >
+            <span class="sel__tag">◇ Haulul</span>
+            <span id="heroTypingText">Hi, I'm Haulul</span>
+            <span class="hero__caret" aria-hidden="true"></span>
+            <i class="sel__c sel__c--tl" aria-hidden="true"></i>
+            <i class="sel__c sel__c--tr" aria-hidden="true"></i>
+            <i class="sel__c sel__c--bl" aria-hidden="true"></i>
+            <i class="sel__c sel__c--br" aria-hidden="true"></i>
+          </span>
+        </h1>
+
+        <p class="hero__role-line" data-dev-name="<RoleTicker />">
+          <span class="hero__role-row">
+            <span>Currently</span>
+            <span class="role-pill" id="heroRolePill" data-role-color="blue">
+              <span class="role-pill__text" id="heroRoleText">Fullstack</span>
+            </span>
+            <span>Software Engineer</span>
+          </span>
+          <span class="hero__loc">
+            based in Indonesia
+            <svg
+              class="flag-id"
+              width="20"
+              height="14"
+              viewBox="0 0 18 13"
+              aria-label="Indonesia flag"
+            >
+              <rect width="18" height="6.5" rx="2" fill="#e71d2f" />
+              <rect y="6.5" width="18" height="6.5" rx="2" fill="#ffffff" />
+              <rect
+                x="0.4"
+                y="0.4"
+                width="17.2"
+                height="12.2"
+                rx="2"
+                fill="none"
+                stroke="rgba(0,0,0,0.14)"
+                stroke-width="0.8"
+              />
+            </svg>
+          </span>
+        </p>
+
+        <p class="hero__lede">
+          Building production grade web &amp; mobile apps using TypeScript,
+          Angular, Flutter, Go, AWS and AI. Graduated form Software Engineering
+          <span class="hero__edu-badge" tabindex="0"
+            >Telkom University<span class="hero__edu-cap" aria-hidden="true"
+              >🎓</span
+            ></span
+          >
+          .
+        </p>
+
+        <div
+          class="hero__cta"
+          data-edit="cta-row"
+          data-dev-name="Auto-Layout / CTA"
+        >
+          <a
+            class="glossy glossy--blue"
+            href="mailto:hi@haululazkiyaa.id"
+            data-no-canvas
+          >
+            Get in touch
+          </a>
+          <a
+            class="glossy-icon"
+            href="https://linkedin.com/in/haululazkiyaa"
+            target="_blank"
+            rel="noopener"
+            data-no-canvas
+            aria-label="LinkedIn"
+            title="LinkedIn"
+          >
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a
+            class="glossy-icon"
+            href="https://github.com/haululazkiyaa"
+            target="_blank"
+            rel="noopener"
+            data-no-canvas
+            aria-label="GitHub"
+            title="GitHub"
+          >
+            <i class="fa-brands fa-github"></i>
+          </a>
+        </div>
+
+        <p class="hero__hint">
+          <span><kbd>C</kbd> Comment</span>
+          <span>·</span>
+          <span><kbd>D</kbd> Theme</span>
+          <span>·</span>
+          <span><kbd>I</kbd> Dev Mode</span>
+          <span>·</span>
+          <span><kbd>⌘K</kbd> Search</span>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
 {{ end }}

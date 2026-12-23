@@ -1,3 +1,3 @@
 ---
-title: "Haulul Azkiya — Portfolio"
+title: "Haulul — Portfolio"
 ---
