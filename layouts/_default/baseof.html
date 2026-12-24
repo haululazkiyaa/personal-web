@@ -259,7 +259,6 @@
   <script type="application/json" id="haululKnowledge">
   {
     "name": {{ .Site.Params.author | jsonify }},
-    "cvURL": {{ .Site.Params.cvURL | jsonify }},
     "summary": {{ hugo.Data.about.summary | jsonify }},
     "certCount": {{ len hugo.Data.about.certifications }},
     "skills": [{{ range $i, $s := hugo.Data.about.skills }}{{ if $i }},{{ end }}{{ $s.name | jsonify }}{{ end }}],

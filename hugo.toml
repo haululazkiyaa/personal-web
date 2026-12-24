@@ -13,7 +13,6 @@ enableRobotsTXT = false
   defaultBlogThumb = "/images/blog/default-thumb.webp"
   email = "hi@haululazkiyaa.id"
   location = "Bandung, Indonesia"
-  cvURL = "/files/cv.pdf"
   portfolioURL = "https://canva.link/sbdbzbmylfdmd4a"
   github = "https://github.com/haululazkiyaa"
   linkedin = "https://www.linkedin.com/in/haululazkiyaa"

@@ -550,8 +550,7 @@
       { cat: 'agents', sq: 'squircle--purple', icon: 'fa-solid fa-comment-dots',       title: 'Pin Figma Comment',    sub: 'Drop a sticky comment pin anywhere on the canvas.',                      kbd: 'C',     run: function () { setCommentMode(true); } },
       { cat: 'agents', sq: 'squircle--orange', icon: 'fa-solid fa-bolt',               title: 'Unsupervised Agents',  sub: 'Let Pixel, Forge, Chroma & Probe roam and nudge the layout.',            kbd: 'Chaos', run: function () { startChaosMode(); } },
       { cat: 'agents', sq: 'squircle--amber',  icon: 'fa-solid fa-rotate-left',        title: 'Replay Intro Canvas',  sub: 'Rewatch Pixel, Forge & Synth assemble the Home canvas.',                 kbd: 'Boot',  run: function () { try { sessionStorage.removeItem('haulul.boot.v1'); } catch (e) {} location.href = '/'; } },
-      { cat: 'agents', sq: 'squircle--green',  icon: 'fa-solid fa-envelope',           title: 'Hire / Email Haulul',  sub: 'Open to work — send an email directly to Haulul.',                       kbd: 'Mail',  run: function () { location.href = 'mailto:hi@haululazkiyaa.id?subject=Let%27s%20Work%20Together'; } },
-      { cat: 'agents', sq: 'squircle--blue',   icon: 'fa-solid fa-file-arrow-down',    title: 'Download Resume / CV', sub: 'Open latest PDF resume in a new tab.',                                   kbd: 'PDF',   run: function () { window.open('/files/cv.pdf', '_blank', 'noopener'); } }
+      { cat: 'agents', sq: 'squircle--green',  icon: 'fa-solid fa-envelope',           title: 'Hire / Email Haulul',  sub: 'Open to work — send an email directly to Haulul.',                       kbd: 'Mail',  run: function () { location.href = 'mailto:hi@haululazkiyaa.id?subject=Let%27s%20Work%20Together'; } }
     ];
 
     function buildFuseIfReady() {
@@ -2859,7 +2858,7 @@
 
     function buildAnswer(query) {
       var q = query.toLowerCase();
-      var data = kb || { projects: [], achievements: [], experience: [], skills: [], blogs: [], certCount: 56, cvURL: '/files/cv.pdf' };
+      var data = kb || { projects: [], achievements: [], experience: [], skills: [], blogs: [], certCount: 61 };
 
       // 1. Direct match on a specific project title
       var matchedProj = data.projects.find(function (p) {
@@ -2896,7 +2895,7 @@
           text: 'Haulul holds ' + data.certCount + '+ verified Credly badges (including 2x AWS Certified, 1x GitHub Certified, Google AI Professional Certificate, plus Google Cloud, Kubernetes, Terraform & Vertex AI skill badges).',
           actions: [
             { label: 'Browse ' + data.certCount + '+ Badges', href: '/about/#certifications', icon: 'fa-solid fa-certificate' },
-            { label: 'Download CV', href: data.cvURL, external: true, icon: 'fa-solid fa-file-arrow-down' }
+            { label: 'View on Credly', href: 'https://www.credly.com/users/haululazkiyaa', external: true, icon: 'fa-solid fa-arrow-up-right-from-square' }
           ]
         };
       }
@@ -2932,7 +2931,7 @@
           text: 'Haulul is a Software Engineer based in Indonesia (B.Sc. Software Engineering @ Telkom University, GPA 3.96/4.00) who bridges product craft and resilient engineering:\n\n' + expLines + '\n\nOpen for SWE, Fullstack, Mobile & AI Engineering roles!',
           actions: [
             { label: 'Full Experience & Education', href: '/about/#experience', icon: 'fa-solid fa-briefcase' },
-            { label: 'Download CV', href: data.cvURL, external: true, icon: 'fa-solid fa-file-arrow-down' },
+            { label: 'Email Haulul', href: 'mailto:hi@haululazkiyaa.id?subject=Let%27s%20Work%20Together', external: true, icon: 'fa-solid fa-envelope' },
             { label: 'LinkedIn', href: 'https://linkedin.com/in/haululazkiyaa', external: true, icon: 'fa-brands fa-linkedin-in' }
           ]
         };
@@ -2957,7 +2956,7 @@
         actions: [
           { label: 'Explore Projects', href: '/projects/', icon: 'fa-solid fa-layer-group' },
           { label: 'About Haulul', href: '/about/', icon: 'fa-solid fa-user' },
-          { label: 'Download CV', href: data.cvURL, external: true, icon: 'fa-solid fa-file-arrow-down' }
+          { label: 'Email Haulul', href: 'mailto:hi@haululazkiyaa.id?subject=Let%27s%20Work%20Together', external: true, icon: 'fa-solid fa-envelope' }
         ]
       };
     }
