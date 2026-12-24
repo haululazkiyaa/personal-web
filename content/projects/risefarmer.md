@@ -1,10 +1,18 @@
 ---
 title: "RiseFarmer"
+subtitle: "AgriTech Marketplace App"
 year: 2024
-description: "Mobile app empowering local farmers with digital tools for crop management, market access, and agricultural knowledge sharing."
-tags: ["Flutter", "Mobile", "AgriTech"]
+period: "Mar 2024"
+roles: ["Mobile Dev"]
+featured: false
+sortOrder: 7
+description: "As Mobile Dev, I built core features in a sprint. We created a direct-to-buyer rice marketplace. It cuts middlemen for farmers and won 3rd Place at MotionHack."
+tags: ["Flutter", "Dart", "Firebase", "Figma"]
 repoURL: ""
 demoURL: ""
+visitURL: ""
 youtubeID: ""
-award: "3rd Place – MotionHack 2024"
+thumbnail: "/images/achievements/13.jpeg"
+award: "3rd Place \u2013 MotionHack 3.0"
+awardShort: "3rd Place \u00b7 MotionHack 3.0"
 ---

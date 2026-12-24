@@ -20,6 +20,8 @@
   var pageCache = new Map();
   var scrollMemory = new Map();
   var isTransitioning = false;
+  var currentPath = location.pathname;
+  var pendingPopUrl = null;
   var onAfterEnterCb = null;
   var onNavSwitchCb = null;
 
@@ -415,21 +417,26 @@
     }
 
     var currentMain = document.querySelector('[data-canvas-page]');
-    var samePath = parsed.pathname === location.pathname;
+    var samePath = parsed.pathname === currentPath;
     if (samePath) {
       if (parsed.hash) {
+        try { history.replaceState({ path: currentPath }, '', parsed.href); } catch (e) {}
         var target = document.getElementById(parsed.hash.slice(1));
         if (target) target.scrollIntoView({ behavior: 'smooth' });
-      } else {
+        window.dispatchEvent(new CustomEvent('haulul:hashjump', { detail: { hash: parsed.hash } }));
+      } else if (!opts.isPop) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
       return;
     }
 
-    if (isTransitioning) return;
+    if (isTransitioning) {
+      if (opts.isPop) pendingPopUrl = parsed.href;
+      return;
+    }
     isTransitioning = true;
 
-    scrollMemory.set(location.pathname, window.scrollY);
+    scrollMemory.set(currentPath, window.scrollY);
 
     var html;
     try {
@@ -459,11 +466,17 @@
     if (!global.gsap || prefersReducedMotion()) {
       currentMain.replaceWith(nextMain);
       document.title = seoTitle;
+      currentPath = parsed.pathname;
       if (!opts.isPop) history.pushState({ path: parsed.pathname }, '', parsed.href);
       window.scrollTo(0, toScroll);
       if (onNavSwitchCb) onNavSwitchCb(toNs, toTitle, true);
       if (onAfterEnterCb) onAfterEnterCb(nextMain, parsed.hash);
       isTransitioning = false;
+      if (pendingPopUrl) {
+        var queued = pendingPopUrl;
+        pendingPopUrl = null;
+        navigateTo(queued, { isPop: true });
+      }
       return;
     }
 
@@ -492,17 +505,51 @@
     var tl = gsap.timeline({ paused: true });
 
     if (stage.isCrossPlane) {
-      // Cross-plane transition: slide out Figma Pages sidebar & click page!
+      // Cross-plane transition: slide out Figma Pages & Layers sidebar for blog article
+      var escapeHtml = function (str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      };
+
+      var articleContainer = toNs === 'article' ? nextMain : currentMain;
+      var articleTitle = (articleContainer && articleContainer.dataset && articleContainer.dataset.title) || toTitle;
+
+      var headingNodes = articleContainer
+        ? Array.from(articleContainer.querySelectorAll('.prose h2, .prose h3')).slice(0, 8)
+        : [];
+      var layersSectionHtml = headingNodes.length
+        ? '<div class="cv-pages__head"><span>Layers</span></div>' +
+          '<div class="cv-pages__layers">' +
+          headingNodes.map(function (h) {
+            var isSub = h.tagName === 'H3';
+            var txt = (h.textContent || '').trim();
+            return '<div class="cv-pages__layer' + (isSub ? ' cv-pages__layer--sub' : '') + '">' +
+              '<span class="cv-pages__hash">#</span>' +
+              '<span class="cv-pages__txt">' + escapeHtml(txt) + '</span>' +
+            '</div>';
+          }).join('') +
+          '</div>'
+        : '';
+
+      var blogPages = [
+        { id: 'portfolio', title: 'All Blog' },
+        { id: 'articles',  title: articleTitle }
+      ];
+
       var sidebar = document.createElement('div');
       sidebar.className = 'cv-pages ui-panel';
       sidebar.innerHTML =
-        '<div class="cv-pages__file"><b>haulul.dev ▾</b><small>Personal Studio</small></div>' +
+        '<div class="cv-pages__file"><b>Haulul Blog ▾</b><small>Personal Articles</small></div>' +
         '<div class="cv-pages__head"><span>Pages</span><span>+</span></div>' +
-        PLANES.map(function (p) {
-          return '<div class="cv-pages__page' + (p.id === stage.fromPlane ? ' is-on' : '') + '" data-plane="' + p.id + '">' + p.title + '</div>';
+        blogPages.map(function (p) {
+          return '<div class="cv-pages__page' + (p.id === stage.fromPlane ? ' is-on' : '') + '" data-plane="' + p.id + '" title="' + escapeHtml(p.title) + '">' +
+            '<span class="cv-pages__txt">' + escapeHtml(p.title) + '</span>' +
+          '</div>';
         }).join('') +
-        '<div class="cv-pages__head"><span>Layers</span></div>' +
-        '<div class="cv-pages__layer"><span>#</span> ' + toTitle + '</div>';
+        layersSectionHtml;
       root.appendChild(sidebar);
 
       var pageAgent = global.HaululAgents.createCursor('Pixel');
@@ -619,6 +666,7 @@
     currentMain.remove();
 
     document.title = seoTitle;
+    currentPath = parsed.pathname;
     if (!opts.isPop) history.pushState({ path: parsed.pathname }, '', parsed.href);
 
     stage.destroy();
@@ -632,11 +680,18 @@
     if (h1) h1.focus({ preventScroll: true });
 
     isTransitioning = false;
+    if (pendingPopUrl) {
+      var nextQueued = pendingPopUrl;
+      pendingPopUrl = null;
+      navigateTo(nextQueued, { isPop: true });
+    }
   }
 
   function init(callbacks) {
     onAfterEnterCb = callbacks.onAfterEnter;
     onNavSwitchCb = callbacks.onNavSwitch;
+    currentPath = location.pathname;
+    try { history.replaceState({ path: currentPath }, '', location.href); } catch (e) {}
 
     // Prefetch main frames gently on hover
     document.addEventListener('pointerover', function (e) {

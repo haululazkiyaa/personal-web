@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-12-24T12:04:35.783Z",
+  "totalArticles": 5,
+  "sources": {
+    "aws": {
+      "alias": "haululazkiyaa",
+      "ok": true,
+      "count": 3,
+      "error": null
+    },
+    "medium": {
+      "username": "haululazkiyaa",
+      "ok": true,
+      "count": 2,
+      "error": null
+    }
+  },
+  "downloadedImages": 5
+}

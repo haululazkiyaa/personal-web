@@ -1,81 +1,29 @@
-<footer class="big-footer" data-dev-name="<FooterFrame />">
-  <div class="big-footer__frame" data-dev-name="Frame 2026 · Auto-Layout">
-    <span class="big-footer__label">
-      <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
-        <path
-          d="M5 .8 9.2 5 5 9.2.8 5Z"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.2"
-        />
-      </svg>
-      Frame 2026
-    </span>
-    <p class="big-footer__name" aria-hidden="true">Haulul</p>
+<footer class="big-footer" data-dev-name="<FooterCanvas />">
+  <!-- Sarj-Style Dusk Dunes + Lossless Ordered Dither Backdrop -->
+  <div class="big-footer__bg" aria-hidden="true">
+    <img
+      class="big-footer__img"
+      src="/images/footer-landscape.webp"
+      alt=""
+      width="1440"
+      height="810"
+      loading="lazy"
+      decoding="async"
+    />
+    <img
+      class="big-footer__dither"
+      src="/images/footer-landscape-dither.webp"
+      alt=""
+      width="1440"
+      height="810"
+      loading="lazy"
+      decoding="async"
+    />
   </div>
+  <div class="big-footer__veil" aria-hidden="true"></div>
 
-  <ul class="footer-socials" aria-label="Social links">
-    <li>
-      <a
-        class="glossy-icon"
-        href="https://github.com/haululazkiyaa"
-        target="_blank"
-        rel="noopener"
-        data-no-canvas
-        aria-label="GitHub"
-        title="GitHub"
-      >
-        <i class="fa-brands fa-github"></i>
-      </a>
-    </li>
-    <li>
-      <a
-        class="glossy-icon"
-        href="https://linkedin.com/in/haululazkiyaa"
-        target="_blank"
-        rel="noopener"
-        data-no-canvas
-        aria-label="LinkedIn"
-        title="LinkedIn"
-      >
-        <i class="fa-brands fa-linkedin-in"></i>
-      </a>
-    </li>
-    <li>
-      <a
-        class="glossy-icon"
-        href="{{ .Site.Params.cvURL }}"
-        target="_blank"
-        rel="noopener"
-        data-no-canvas
-        aria-label="Download CV"
-        title="Download CV"
-      >
-        <i class="fa-solid fa-file-arrow-down"></i>
-      </a>
-    </li>
-    <li>
-      <a
-        class="glossy-icon"
-        href="{{ .Site.Params.portfolioURL }}"
-        target="_blank"
-        rel="noopener"
-        data-no-canvas
-        aria-label="Portfolio Deck"
-        title="Portfolio Deck"
-      >
-        <i class="fa-solid fa-layer-group"></i>
-      </a>
-    </li>
-  </ul>
-
-  <div class="big-footer__legal">
-    <span
-      >&copy; {{ now.Year }} {{ .Site.Params.author }} · Built with Hugo &amp;
-      AI Agents</span
-    >
-    <button type="button" class="chaos-btn" data-chaos>
-      <i class="fa-solid fa-bolt"></i> Let the agents work unsupervised
-    </button>
+  <!-- Oversized Gradient Wordmark Bleeding Softly into Bottom Edge -->
+  <div class="big-footer__wordmark-wrap" aria-hidden="true">
+    <p class="big-footer__wordmark">Haulul</p>
   </div>
 </footer>

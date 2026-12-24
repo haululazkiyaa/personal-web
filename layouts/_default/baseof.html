@@ -1,13 +1,143 @@
+{{- $pageTitle := .Site.Title -}}
+{{- if not .IsHome -}}
+  {{- if eq .Section "about" -}}{{- $pageTitle = printf "About — %s" .Site.Title -}}
+  {{- else if eq .Section "projects" -}}{{- $pageTitle = printf "Portfolio — %s" .Site.Title -}}
+  {{- else if and (eq .Section "blog") .IsSection -}}{{- $pageTitle = printf "Blog — %s" .Site.Title -}}
+  {{- else if .Title -}}{{- $pageTitle = printf "%s — %s" .Title .Site.Title -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $pageDesc := .Site.Params.description -}}
+{{- with .Params.description -}}{{- $pageDesc = . -}}
+{{- else -}}{{- with .Params.summary -}}{{- $pageDesc = . -}}
+{{- else -}}{{- if and .IsPage .Summary -}}{{- $pageDesc = (.Summary | plainify | truncate 160) -}}
+{{- else if eq .Section "about" -}}{{- $pageDesc = "Experience, B.Sc. Software Engineering (3.96 GPA), publications, 61+ verified AWS, GitHub & Google Cloud badges, and 16 national & international awards of Muhammad Haulul Azkiyaa." -}}
+{{- else if eq .Section "projects" -}}{{- $pageDesc = "Interactive portfolio showcase of 17+ web, mobile, IoT & AI applications shipped by Muhammad Haulul Azkiyaa." -}}
+{{- else if eq .Section "blog" -}}{{- $pageDesc = "Engineering notes and technical articles by Muhammad Haulul Azkiyaa across Web, AWS Builder Center & Medium." -}}
+{{- end -}}{{- end -}}{{- end -}}
+{{- $pageDesc = $pageDesc | plainify | htmlUnescape | strings.TrimSpace -}}
+
+{{- $ogImgPath := .Site.Params.ogImage | default "/images/og-default.jpg" -}}
+{{- $ogW := 1200 -}}
+{{- $ogH := 630 -}}
+{{- if and .IsPage (eq .Section "blog") -}}
+  {{- with .Params.thumbnail -}}
+    {{- $ogImgPath = . -}}
+    {{- $ogW = 1200 -}}
+    {{- $ogH = 675 -}}
+  {{- else -}}
+    {{- $ogImgPath = .Site.Params.defaultBlogThumb | default "/images/blog/default-thumb.webp" -}}
+    {{- $ogW = 1200 -}}
+    {{- $ogH = 675 -}}
+  {{- end -}}
+{{- else if .Params.ogImage -}}
+  {{- $ogImgPath = .Params.ogImage -}}
+{{- end -}}
+{{- $ogImgAbs := $ogImgPath | absURL -}}
+{{- $isArticle := and .IsPage (eq .Section "blog") -}}
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>{{ block "title" . }}{{ .Site.Title }}{{ end }}</title>
-  <meta name="description" content="{{ with .Params.description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
+  <title>{{ block "title" . }}{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}{{ end }}</title>
+  <meta name="description" content="{{ $pageDesc }}" />
+  <meta name="author" content="{{ .Site.Params.author }}" />
+  {{- with .Site.Params.keywords }}
+  <meta name="keywords" content="{{ . }}" />
+  {{- end }}
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="{{ .Permalink }}" />
+
+  <!-- Favicons & Web App Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }} RSS Feed" href="{{ "index.xml" | absURL }}" />
+
+  <!-- Theme & Color Scheme -->
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0e0e11" media="(prefers-color-scheme: dark)" />
   <meta name="color-scheme" content="light dark" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="{{ if $isArticle }}article{{ else }}website{{ end }}" />
+  <meta property="og:site_name" content="{{ .Site.Params.author }}" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="{{ $pageTitle }}" />
+  <meta property="og:description" content="{{ $pageDesc }}" />
+  <meta property="og:url" content="{{ .Permalink }}" />
+  <meta property="og:image" content="{{ $ogImgAbs }}" />
+  <meta property="og:image:alt" content="{{ $pageTitle }}" />
+  <meta property="og:image:width" content="{{ $ogW }}" />
+  <meta property="og:image:height" content="{{ $ogH }}" />
+  {{- if $isArticle }}
+  <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" />
+  <meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}" />
+  <meta property="article:author" content="{{ .Site.Params.author }}" />
+  {{- range .Params.tags }}
+  <meta property="article:tag" content="{{ . }}" />
+  {{- end }}
+  {{- end }}
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ $pageTitle }}" />
+  <meta name="twitter:description" content="{{ $pageDesc }}" />
+  <meta name="twitter:image" content="{{ $ogImgAbs }}" />
+  <meta name="twitter:image:alt" content="{{ $pageTitle }}" />
+
+  <!-- Structured Data (JSON-LD) -->
+  {{- $sameAs := slice .Site.Params.github .Site.Params.linkedin .Site.Params.credly .Site.Params.medium .Site.Params.awsBuilder -}}
+  {{- $personLD := dict
+    "@type" "Person"
+    "@id" (printf "%s#person" .Site.BaseURL)
+    "name" .Site.Params.author
+    "alternateName" "Haulul"
+    "url" .Site.BaseURL
+    "image" ("/images/avatar.png" | absURL)
+    "jobTitle" .Site.Params.title
+    "email" (printf "mailto:%s" .Site.Params.email)
+    "address" (dict "@type" "PostalAddress" "addressLocality" "Bandung" "addressCountry" "ID")
+    "alumniOf" (dict "@type" "CollegeOrUniversity" "name" "Telkom University")
+    "sameAs" $sameAs
+  -}}
+  {{- $websiteLD := dict
+    "@type" "WebSite"
+    "@id" (printf "%s#website" .Site.BaseURL)
+    "url" .Site.BaseURL
+    "name" .Site.Title
+    "description" .Site.Params.description
+    "publisher" (dict "@id" (printf "%s#person" .Site.BaseURL))
+  -}}
+  {{- $graph := slice $personLD $websiteLD -}}
+  {{- if $isArticle -}}
+    {{- $blogPostingLD := dict
+      "@type" "BlogPosting"
+      "headline" .Title
+      "description" $pageDesc
+      "image" $ogImgAbs
+      "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+      "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+      "author" (dict "@id" (printf "%s#person" .Site.BaseURL))
+      "publisher" (dict "@id" (printf "%s#person" .Site.BaseURL))
+      "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+    -}}
+    {{- $breadcrumbLD := dict
+      "@type" "BreadcrumbList"
+      "itemListElement" (slice
+        (dict "@type" "ListItem" "position" 1 "name" "Home" "item" .Site.BaseURL)
+        (dict "@type" "ListItem" "position" 2 "name" "Blog" "item" ("/blog/" | absURL))
+        (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink)
+      )
+    -}}
+    {{- $graph = $graph | append $blogPostingLD $breadcrumbLD -}}
+  {{- end -}}
+  <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>
+
   <script>
     try {
       var savedTheme = localStorage.getItem('haulul.theme.v1');
@@ -36,10 +166,16 @@
   </style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  {{- if .IsHome }}
+  <link rel="preload" as="image" href="/images/hero-banner.jpg" fetchpriority="high" />
+  {{- end }}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" /></noscript>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" /></noscript>
   <link rel="stylesheet" href="/css/main.css?v={{ now.Unix }}" />
-  <script src="https://kit.fontawesome.com/d1186bca51.js" crossorigin="anonymous"></script>
+  <script src="https://kit.fontawesome.com/d1186bca51.js" crossorigin="anonymous" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/Flip.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js" defer></script>
@@ -92,7 +228,7 @@
   </div>
 
   <!-- Overlays -->
-  <div id="comment-layer" aria-label="Figma comments"></div>
+  <div id="comment-layer" role="region" aria-label="Figma comments"></div>
   <div id="dev-inspector" aria-hidden="true">
     <div class="dev-box" id="devBox">
       <span class="dev-box__tag" id="devTag"></span>
@@ -105,8 +241,21 @@
 
   {{ $allProj := sort (where .Site.RegularPages "Section" "projects") ".Params.year" "desc" }}
   {{ $allAch := sort (where .Site.RegularPages "Section" "achievements") ".Params.sortDate" "desc" }}
-  {{ $allExp := sort (where .Site.RegularPages "Section" "experience") ".Params.sortDate" "desc" }}
   {{ $allBlog := sort (where .Site.RegularPages "Section" "blog") ".Date" "desc" }}
+  {{ $expFlat := slice }}
+  {{ range hugo.Data.experience }}
+    {{ $co := .company }}
+    {{ range .roles }}
+      {{ $expFlat = $expFlat | append (dict "role" .title "company" $co "period" .period) }}
+    {{ end }}
+  {{ end }}
+  {{ $blogsFlat := slice }}
+  {{ range hugo.Data.external_blogs }}
+    {{ $blogsFlat = $blogsFlat | append (dict "title" .title "url" .url "category" (.source | default "External")) }}
+  {{ end }}
+  {{ range $allBlog }}
+    {{ $blogsFlat = $blogsFlat | append (dict "title" .Title "url" .RelPermalink "category" (.Params.category | default "Article")) }}
+  {{ end }}
   <script type="application/json" id="haululKnowledge">
   {
     "name": {{ .Site.Params.author | jsonify }},
@@ -116,8 +265,8 @@
     "skills": [{{ range $i, $s := hugo.Data.about.skills }}{{ if $i }},{{ end }}{{ $s.name | jsonify }}{{ end }}],
     "projects": [{{ range $i, $p := $allProj }}{{ if $i }},{{ end }}{"title":{{ $p.Title | jsonify }},"year":{{ $p.Params.year }},"desc":{{ $p.Params.description | jsonify }},"award":{{ $p.Params.award | default "" | jsonify }},"tags":{{ $p.Params.tags | jsonify }}}{{ end }}],
     "achievements": [{{ range $i, $a := $allAch }}{{ if $i }},{{ end }}{"placement":{{ $a.Params.placement | jsonify }},"competition":{{ $a.Params.competition | jsonify }},"date":{{ $a.Params.displayDate | jsonify }},"field":{{ $a.Params.field | default "" | jsonify }}}{{ end }}],
-    "experience": [{{ range $i, $e := $allExp }}{{ if $i }},{{ end }}{"role":{{ $e.Params.role | jsonify }},"company":{{ $e.Params.company | jsonify }},"period":{{ printf "%s – %s" $e.Params.startDate ($e.Params.endDate | default "Present") | jsonify }}}{{ end }}],
-    "blogs": [{{ range $i, $b := $allBlog }}{{ if $i }},{{ end }}{"title":{{ $b.Title | jsonify }},"url":{{ $b.RelPermalink | jsonify }},"category":{{ $b.Params.category | default "" | jsonify }}}{{ end }}]
+    "experience": {{ $expFlat | jsonify | safeJS }},
+    "blogs": {{ $blogsFlat | jsonify | safeJS }}
   }
   </script>
 

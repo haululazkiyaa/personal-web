@@ -1,10 +1,18 @@
 ---
 title: "GiveFoods"
+subtitle: "Food Donation App UI"
 year: 2024
-description: "UI design concept for a food donation platform connecting surplus food donors with recipients in need, reducing food waste in urban areas."
-tags: ["Figma", "UI/UX", "Social Impact"]
+period: "Sep 2023 \u2013 Jan 2024"
+roles: ["Team Lead", "UI Designer"]
+featured: false
+sortOrder: 6
+description: "As Team Lead, I designed accessible HCI screens. We crafted a surplus food donation app concept. Its goal is to connect donors and reduce urban food waste."
+tags: ["Figma", "HCI Principles", "UI/UX Design", "Prototyping"]
 repoURL: ""
 demoURL: ""
+visitURL: ""
 youtubeID: ""
+thumbnail: ""
 award: ""
+awardShort: ""
 ---

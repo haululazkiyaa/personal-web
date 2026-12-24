@@ -1,11 +1,28 @@
 {{- $posts := sort (where .Site.RegularPages "Section" "blog") ".Date" "desc" -}}
-{{- $projects := sort (where .Site.RegularPages "Section" "projects") ".Params.year" "desc" -}}
+{{- $extPosts := hugo.Data.external_blogs -}}
+{{- $projects := sort (where (where .Site.RegularPages "Section" "projects") "Params.year" "gt" 0) ".Params.sortOrder" "desc" -}}
+{{- $achievements := sort (where .Site.RegularPages "Section" "achievements") ".Params.sortDate" "desc" -}}
 [
 {{- $first := true -}}
+{{- range $extPosts -}}
+  {{- if not $first }},{{ end -}}{{- $first = false -}}
+  {{- $d := time.AsTime .date -}}
+  {
+    "type": "blog",
+    "external": true,
+    "source": {{ .source | jsonify }},
+    "title": {{ .title | jsonify }},
+    "url": {{ .url | jsonify }},
+    "meta": {{ printf "%s · %s" ($d.Format "Jan 2006") (.source | default "Article") | jsonify }},
+    "summary": {{ .summary | jsonify }},
+    "tags": {{ .tags | jsonify }}
+  }
+{{- end -}}
 {{- range $posts -}}
   {{- if not $first }},{{ end -}}{{- $first = false -}}
   {
     "type": "blog",
+    "external": false,
     "title": {{ .Title | jsonify }},
     "url": {{ .RelPermalink | jsonify }},
     "meta": {{ printf "%s · %s" (.Date.Format "Jan 2006") (.Params.category | default "Article") | jsonify }},
@@ -17,11 +34,23 @@
   {{- if not $first }},{{ end -}}{{- $first = false -}}
   {
     "type": "project",
+    "slug": {{ .File.ContentBaseName | jsonify }},
     "title": {{ .Title | jsonify }},
-    "url": "/projects/",
-    "meta": {{ printf "%v · Project" .Params.year | jsonify }},
+    "url": {{ printf "/projects/#%s" .File.ContentBaseName | jsonify }},
+    "meta": {{ printf "%s · Project" (.Params.period | default (printf "%v" .Params.year)) | jsonify }},
     "summary": {{ .Params.description | jsonify }},
     "tags": {{ .Params.tags | jsonify }}
+  }
+{{- end -}}
+{{- range $achievements -}}
+  {{- if not $first }},{{ end -}}{{- $first = false -}}
+  {
+    "type": "achievement",
+    "title": {{ printf "%s — %s" .Params.placement .Params.competition | jsonify }},
+    "url": "/about/#achievements",
+    "meta": {{ printf "%s · Achievement" (.Params.displayDate | default "") | jsonify }},
+    "summary": {{ .Params.description | default "" | jsonify }},
+    "tags": [{{ .Params.placement | jsonify }}, {{ .Params.competition | jsonify }}]
   }
 {{- end -}}
 ]

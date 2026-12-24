@@ -2,63 +2,221 @@
 
 {{ define "main" }}
 {{ $all := where .Pages "Params.year" "gt" 0 }}
-{{ $sorted := sort $all ".Params.year" "desc" }}
-{{ $years := slice }}
-{{ range $sorted }}
-  {{ if not (in $years .Params.year) }}
-    {{ $years = $years | append .Params.year }}
-  {{ end }}
-{{ end }}
+{{ $sorted := sort $all ".Params.sortOrder" "desc" }}
 
-<main id="main" tabindex="-1"
+<main
+  id="main"
+  tabindex="-1"
   data-canvas-page
   data-ns="projects"
   data-title="Portfolio"
   data-seo-title="Portfolio — {{ .Site.Title }}"
-  class="page page--projects">
+  class="page page--projects page--folio"
+>
+  <section
+    class="folio-cinema"
+    id="folioDeck"
+    data-dev-name="<FolioDeck />"
+    aria-label="Portfolio showcase"
+  >
+    <h1 class="sr-only" tabindex="-1">Portfolio</h1>
 
-  <section class="page-hero">
-    <div class="container">
-      <span class="chip"><span>#</span> Frame / Portfolio ({{ len $sorted }})</span>
-      <h1 class="page-hero__title" tabindex="-1">Selected &amp; Shipped Work</h1>
-      <p class="page-hero__lede">
-        {{ len $sorted }} projects spanning AI assistants, cross-platform Flutter apps, Angular web platforms, Web3, and award-winning hackathon builds.
-      </p>
-    </div>
-  </section>
+    <!-- Subtle Corner Watermark Project Number -->
+    <span class="folio-watermark-num" id="folioBigNum" aria-hidden="true">01</span>
 
-  <section class="section-block" style="padding-top: 8px;">
-    <div class="container">
-      <div class="filter-toolbar" data-dev-name="<FilterToolbar />">
-        <div class="filter-search">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="search" id="projSearch" placeholder="Filter by title, tech stack, or domain…" autocomplete="off" />
-        </div>
-        <div class="filter-pills" id="projFilters">
-          <button type="button" class="filter-pill active" data-year="">All</button>
-          {{ range $years }}
-          <button type="button" class="filter-pill" data-year="{{ . }}">{{ . }}</button>
+    <!-- Centered 3-Column Composition: Left (Details & Description) | Center (Thumbnail Reel + Ribbon) | Right (About-Style 3D Project List) -->
+    <div class="folio-grid">
+      <!-- LEFT COLUMN: Time, Project Name, Multiple Role Badges, Short Description, Stack Tiles, Links -->
+      <aside class="folio-col folio-col--left">
+        <div class="folio-details-stage" id="folioDetailsStage">
+          {{ range $idx, $p := $sorted }}
+          <div class="folio-detail{{ if eq $idx 0 }} is-active{{ end }}" data-folio-detail="{{ $idx }}">
+            <span class="folio-detail__period">{{ $p.Params.period | default $p.Params.year }}</span>
+
+            <div class="folio-detail__heading">
+              <h2 class="folio-detail__title">{{ $p.Title }}</h2>
+              {{ if or $p.Params.featured $p.Params.award }}
+              <span class="folio-detail__flags">
+                {{ if $p.Params.featured }}
+                <i class="fa-solid fa-star folio-flag folio-flag--star" title="Featured" aria-label="Featured"></i>
+                {{ end }}
+                {{ if $p.Params.award }}
+                <i class="fa-solid fa-trophy folio-flag folio-flag--award" title="Award Winner" aria-label="Award Winner"></i>
+                {{ end }}
+              </span>
+              {{ end }}
+            </div>
+
+            {{ with $p.Params.roles }}
+            <div class="folio-roles" aria-label="Roles">
+              {{ range $rIdx, $r := . }}
+              <span class="folio-role-badge folio-role-badge--{{ mod $rIdx 3 }}">{{ $r }}</span>
+              {{ end }}
+            </div>
+            {{ end }}
+
+            <p class="folio-desc">{{ $p.Params.description }}</p>
+
+            {{ with $p.Params.tags }}
+            <div class="folio-stack" aria-label="Tech stack">
+              {{ range . }}
+                {{ partial "tech-tile.html" . }}
+              {{ end }}
+            </div>
+            {{ end }}
+
+            {{ $hasYoutube := ne ($p.Params.youtubeID | default "") "" }}
+            {{ $hasVisit := ne ($p.Params.visitURL | default "") "" }}
+            {{ $hasDemo := ne ($p.Params.demoURL | default "") "" }}
+            {{ $hasRepo := ne ($p.Params.repoURL | default "") "" }}
+            {{ if or $hasYoutube $hasVisit $hasDemo $hasRepo }}
+            <div class="folio-detail__links">
+              {{ if $hasYoutube }}
+              <button type="button" class="glossy glossy--blue folio-btn" data-play-yt="{{ $p.Params.youtubeID }}">
+                <i class="fa-solid fa-play" aria-hidden="true"></i> Watch Demo
+              </button>
+              {{ end }}
+              {{ if $hasRepo }}
+              <a class="glossy glossy--light folio-btn" href="{{ $p.Params.repoURL }}" target="_blank" rel="noopener" data-no-canvas>
+                <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+              </a>
+              {{ end }}
+              {{ if $hasVisit }}
+              <a
+                class="glossy {{ if $hasYoutube }}glossy--light{{ else }}glossy--blue{{ end }} folio-btn"
+                href="{{ $p.Params.visitURL }}"
+                target="_blank"
+                rel="noopener"
+                data-no-canvas
+              >
+                <span>{{ replace (replace $p.Params.visitURL "https://" "") "http://" "" }}</span>
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+              {{ else if and $hasDemo (not $hasYoutube) }}
+              <a
+                class="glossy glossy--blue folio-btn"
+                href="{{ $p.Params.demoURL }}"
+                target="_blank"
+                rel="noopener"
+                data-no-canvas
+              >
+                <span>Live URL</span>
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+              {{ end }}
+            </div>
+            {{ end }}
+          </div>
           {{ end }}
-          <button type="button" class="filter-pill" id="projAwardBtn" data-award-toggle="true">
-            <i class="fa-solid fa-trophy"></i> Awarded
-          </button>
+        </div>
+      </aside>
+
+      <!-- CENTER COLUMN: Vertical 3D Reel (Prev Peek / Active Preview with Award Ribbon / Next Peek) -->
+      <div class="folio-col folio-col--center" id="folioViewport">
+        <div class="folio-reel" id="folioReel">
+          {{ range $idx, $p := $sorted }}
+          {{ $awardLower := lower ($p.Params.award | default "") }}
+          {{ $tier := "top" }}
+          {{ if or (in $awardLower "1st") (in $awardLower "first") (in $awardLower "gold") }}{{ $tier = "gold" }}
+          {{ else if or (in $awardLower "2nd") (in $awardLower "runner") (in $awardLower "silver") }}{{ $tier = "silver" }}
+          {{ else if or (in $awardLower "3rd") (in $awardLower "bronze") }}{{ $tier = "bronze" }}
+          {{ else if in $awardLower "funding" }}{{ $tier = "grant" }}
+          {{ else if in $awardLower "finalist" }}{{ $tier = "finalist" }}
+          {{ end }}
+          {{ $coverIdx := mod $idx 6 }}
+          <article
+            class="folio-frame"
+            data-folio-slide
+            data-idx="{{ $idx }}"
+            data-slug="{{ $p.File.ContentBaseName }}"
+            data-title="{{ $p.Title }}"
+            data-year="{{ $p.Params.year }}"
+            data-featured="{{ if $p.Params.featured }}true{{ else }}false{{ end }}"
+            data-award="{{ if $p.Params.award }}true{{ else }}false{{ end }}"
+            data-youtube="{{ $p.Params.youtubeID | default "" }}"
+          >
+            {{ with $p.Params.award }}
+            <div class="folio-ribbon folio-ribbon--{{ $tier }}" title="{{ . }}">
+              <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+              <span>{{ $p.Params.awardShort | default . }}</span>
+            </div>
+            {{ end }}
+
+            {{ if $p.Params.youtubeID }}
+            <div class="folio-media folio-media--video" data-yt-id="{{ $p.Params.youtubeID }}">
+              <img
+                src="https://img.youtube.com/vi/{{ $p.Params.youtubeID }}/hqdefault.jpg"
+                alt="{{ $p.Title }} preview"
+                loading="{{ if lt $idx 3 }}eager{{ else }}lazy{{ end }}"
+              />
+              <button
+                type="button"
+                class="folio-play-btn"
+                data-play-yt="{{ $p.Params.youtubeID }}"
+                aria-label="Play {{ $p.Title }} demo video"
+              >
+                <span class="folio-play-btn__ring">
+                  <i class="fa-solid fa-play" aria-hidden="true"></i>
+                </span>
+              </button>
+            </div>
+            {{ else if $p.Params.thumbnail }}
+            <div class="folio-media">
+              <img
+                src="{{ $p.Params.thumbnail }}"
+                alt="{{ $p.Title }} preview"
+                loading="{{ if lt $idx 3 }}eager{{ else }}lazy{{ end }}"
+              />
+            </div>
+            {{ else }}
+            <div class="folio-cover folio-cover--{{ $coverIdx }}">
+              <div class="folio-cover__grid" aria-hidden="true"></div>
+              <div class="folio-cover__content">
+                <strong class="folio-cover__title">{{ $p.Title }}</strong>
+                {{ with $p.Params.subtitle }}<span class="folio-cover__sub">{{ . }}</span>{{ end }}
+              </div>
+            </div>
+            {{ end }}
+          </article>
+          {{ end }}
         </div>
       </div>
 
-      <div id="projEmpty" class="empty-state" style="display:none">
-        <i class="fa-regular fa-folder-open"></i>
-        <strong>No matching frames found</strong>
-        <span>Try clearing your search query or switching year filters.</span>
-      </div>
+      <!-- RIGHT COLUMN: About-Style 3D Angled Project List Centered Vertically + Soft Top/Bottom Fade Blur -->
+      <aside class="folio-col folio-col--right">
+        <nav class="folio-index-stage" aria-label="Project list">
+          <div class="folio-index-deck">
+            <div class="folio-index" id="folioIndex">
+              {{ range $idx, $p := $sorted }}
+              <button
+                type="button"
+                class="folio-index__item{{ if eq $idx 0 }} is-active{{ end }}"
+                data-folio-jump="{{ $idx }}"
+                data-featured="{{ if $p.Params.featured }}true{{ else }}false{{ end }}"
+                data-award="{{ if $p.Params.award }}true{{ else }}false{{ end }}"
+              >
+                <span class="folio-index__name">{{ $p.Title }}</span>
+                <i class="folio-index__c folio-index__c--tl" aria-hidden="true"></i>
+                <i class="folio-index__c folio-index__c--tr" aria-hidden="true"></i>
+                <i class="folio-index__c folio-index__c--bl" aria-hidden="true"></i>
+                <i class="folio-index__c folio-index__c--br" aria-hidden="true"></i>
+              </button>
+              {{ end }}
+            </div>
+          </div>
+        </nav>
+      </aside>
+    </div>
 
-      <div class="projects-grid" id="projectsGrid">
-        {{ range $sorted }}
-          {{ partial "project-card.html" . }}
-        {{ end }}
-      </div>
+    <!-- Bottom-Right Up/Down Navigation Controls -->
+    <div class="folio-nav-arrows">
+      <button type="button" class="glossy-icon folio-arrow" id="folioPrev" aria-label="Previous project">
+        <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="glossy-icon folio-arrow" id="folioNext" aria-label="Next project">
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
     </div>
   </section>
-
-  {{ partial "footer.html" . }}
 </main>
 {{ end }}

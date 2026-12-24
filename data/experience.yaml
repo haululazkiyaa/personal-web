@@ -75,6 +75,16 @@
       period: "Aug 2024 – Sep 2024"
       summary: "Built a B2B marketplace with React, Vite, and Tailwind CSS alongside a personal finance tracker using custom hooks, Axios services, and REST API integration."
 
+- company: "MCHub Indonesia"
+  logo: "/images/mchub.jpeg"
+  roles:
+    - title: "WordPress Developer"
+      period: "Sep 2023 – Aug 2024"
+      summary: "Built event ticketing websites with WordPress, Elementor, and WooCommerce, cutting page load time by 40% across cross-department web initiatives."
+    - title: "Community Manager"
+      period: "Mar 2021 – Nov 2023"
+      summary: "Led the Community Department, growing the Discord community to 2,000+ members and driving engagement across Media and Managerial teams."
+
 - company: "Google Developer Student Club ITB"
   logo: "/images/orgs/gdsc.svg"
   roles:

@@ -1,0 +1,83 @@
+{{- $name := . -}}
+{{- $key := lower $name -}}
+{{- $icon := "fa-solid fa-layer-group" -}}
+{{- $a := "#94a3b8" -}}
+{{- $b := "#475569" -}}
+{{- $fg := "#ffffff" -}}
+
+{{- /* Match against data/stack.yaml first */ -}}
+{{- range hugo.Data.stack -}}
+  {{- if or (eq (lower .name) $key) (eq (lower .id) $key) -}}
+    {{- $icon = .icon -}}
+    {{- $a = .a -}}
+    {{- $b = .b -}}
+    {{- $fg = .fg -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Extra technology icon/color mappings not in stack.yaml */ -}}
+{{- if eq $icon "fa-solid fa-layer-group" -}}
+  {{- if in $key "figma" -}}
+    {{- $icon = "devicon-figma-plain" -}}{{- $a = "#f472b6" -}}{{- $b = "#9333ea" -}}{{- $fg = "#ffffff" -}}
+  {{- else if in $key "laravel" -}}
+    {{- $icon = "devicon-laravel-original" -}}{{- $a = "#ff7875" -}}{{- $b = "#e11d48" -}}{{- $fg = "#ffffff" -}}
+  {{- else if in $key "react" -}}
+    {{- $icon = "devicon-react-original" -}}{{- $a = "#7ceeff" -}}{{- $b = "#00a8d6" -}}{{- $fg = "#032b38" -}}
+  {{- else if in $key "azure" -}}
+    {{- $icon = "devicon-azure-plain" -}}{{- $a = "#6ec4ff" -}}{{- $b = "#0067b8" -}}{{- $fg = "#ffffff" -}}
+  {{- else if or (in $key "google cloud") (in $key "vertex") -}}
+    {{- $icon = "devicon-googlecloud-plain" -}}{{- $a = "#85baff" -}}{{- $b = "#2b6be6" -}}{{- $fg = "#ffffff" -}}
+  {{- else if or (in $key "gemini") (in $key "ai") (in $key "vision") -}}
+    {{- $icon = "fa-solid fa-wand-magic-sparkles" -}}{{- $a = "#d8b4fe" -}}{{- $b = "#7c3aed" -}}{{- $fg = "#ffffff" -}}
+  {{- else if in $key "wordpress" -}}
+    {{- $icon = "devicon-wordpress-plain" -}}{{- $a = "#7cc4f5" -}}{{- $b = "#1e6fa8" -}}{{- $fg = "#ffffff" -}}
+  {{- else if or (in $key "elementor") (in $key "divi") -}}
+    {{- $icon = "fa-solid fa-palette" -}}{{- $a = "#f9a8d4" -}}{{- $b = "#db2777" -}}{{- $fg = "#ffffff" -}}
+  {{- else if in $key "html" -}}
+    {{- $icon = "devicon-html5-plain" -}}{{- $a = "#fdba74" -}}{{- $b = "#ea580c" -}}{{- $fg = "#ffffff" -}}
+  {{- else if in $key "css" -}}
+    {{- $icon = "devicon-css3-plain" -}}{{- $a = "#93c5fd" -}}{{- $b = "#2563eb" -}}{{- $fg = "#ffffff" -}}
+  {{- else if in $key "nestjs" -}}
+    {{- $icon = "devicon-nestjs-original" -}}{{- $a = "#fda4af" -}}{{- $b = "#e11d48" -}}{{- $fg = "#ffffff" -}}
+  {{- else if or (in $key "blockchain") (in $key "web3") (in $key "smart contract") -}}
+    {{- $icon = "fa-solid fa-cubes" -}}{{- $a = "#a5b4fc" -}}{{- $b = "#4f46e5" -}}{{- $fg = "#ffffff" -}}
+  {{- else if in $key "azle" -}}
+    {{- $icon = "fa-solid fa-file-code" -}}{{- $a = "#c4b5fd" -}}{{- $b = "#6d28d9" -}}{{- $fg = "#ffffff" -}}
+  {{- else if or (in $key "iot") (in $key "internet of things") (in $key "eeg") -}}
+    {{- $icon = "fa-solid fa-microchip" -}}{{- $a = "#67e8f9" -}}{{- $b = "#0e7490" -}}{{- $fg = "#ffffff" -}}
+  {{- else if in $key "devops" -}}
+    {{- $icon = "fa-solid fa-gears" -}}{{- $a = "#93c5fd" -}}{{- $b = "#1d4ed8" -}}{{- $fg = "#ffffff" -}}
+  {{- else if in $key "qa" -}}
+    {{- $icon = "fa-solid fa-vial-circle-check" -}}{{- $a = "#86efac" -}}{{- $b = "#15803d" -}}{{- $fg = "#052e16" -}}
+  {{- else if in $key "gamification" -}}
+    {{- $icon = "fa-solid fa-gamepad" -}}{{- $a = "#fcd34d" -}}{{- $b = "#d97706" -}}{{- $fg = "#331700" -}}
+  {{- else if or (in $key "ux") (in $key "ui") (in $key "design") (in $key "prototyp") (in $key "hci") -}}
+    {{- $icon = "fa-solid fa-pen-nib" -}}{{- $a = "#f0abfc" -}}{{- $b = "#a21caf" -}}{{- $fg = "#ffffff" -}}
+  {{- else if or (in $key "research") (in $key "market") (in $key "seo") -}}
+    {{- $icon = "fa-solid fa-magnifying-glass-chart" -}}{{- $a = "#7dd3fc" -}}{{- $b = "#0369a1" -}}{{- $fg = "#ffffff" -}}
+  {{- else if in $key "mobile" -}}
+    {{- $icon = "fa-solid fa-mobile-screen" -}}{{- $a = "#7dd3fc" -}}{{- $b = "#0284c7" -}}{{- $fg = "#ffffff" -}}
+  {{- else if or (in $key "education") (in $key "lms") -}}
+    {{- $icon = "fa-solid fa-graduation-cap" -}}{{- $a = "#a5b4fc" -}}{{- $b = "#4338ca" -}}{{- $fg = "#ffffff" -}}
+  {{- else if in $key "agritech" -}}
+    {{- $icon = "fa-solid fa-seedling" -}}{{- $a = "#86efac" -}}{{- $b = "#16a34a" -}}{{- $fg = "#052e16" -}}
+  {{- else if in $key "e-commerce" -}}
+    {{- $icon = "fa-solid fa-bag-shopping" -}}{{- $a = "#fdba74" -}}{{- $b = "#ea580c" -}}{{- $fg = "#ffffff" -}}
+  {{- else if in $key "social" -}}
+    {{- $icon = "fa-solid fa-heart" -}}{{- $a = "#fda4af" -}}{{- $b = "#e11d48" -}}{{- $fg = "#ffffff" -}}
+  {{- end -}}
+{{- end -}}
+<span class="stack-tile stack-tile--static">
+  <span
+    class="stack-tile__icon"
+    style="--tile-a: {{ $a }}; --tile-b: {{ $b }}; --tile-fg: {{ $fg }};"
+    aria-hidden="true"
+  >
+    <i class="{{ $icon }}"></i>
+  </span>
+  <span class="stack-tile__name">{{ $name }}</span>
+  <i class="stack-tile__c stack-tile__c--tl" aria-hidden="true"></i>
+  <i class="stack-tile__c stack-tile__c--tr" aria-hidden="true"></i>
+  <i class="stack-tile__c stack-tile__c--bl" aria-hidden="true"></i>
+  <i class="stack-tile__c stack-tile__c--br" aria-hidden="true"></i>
+</span>

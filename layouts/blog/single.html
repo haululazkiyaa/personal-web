@@ -8,36 +8,99 @@
   data-seo-title="{{ .Title }} — {{ .Site.Title }}"
   class="page page--article">
 
-  <article class="article-wrap" data-dev-name="<ArticleFrame />">
-    <a href="/blog/" class="article-back">
-      <i class="fa-solid fa-arrow-left"></i> Back to Blog
-    </a>
+  <article class="article-shell" data-dev-name="<ArticleFrame />">
+    <!-- Flush-Top Editorial Hero Banner with Bottom Gradient Overlay (Category, Meta, Title & Summary) -->
+    <header class="article-banner" data-dev-name="<ArticleBanner />">
+      <div class="article-banner__media" aria-hidden="true">
+        {{ $heroThumb := .Params.thumbnail | default .Site.Params.defaultBlogThumb | default "/images/blog/default-thumb.webp" }}
+        <img src="{{ $heroThumb }}" alt="" loading="eager" decoding="async" width="1200" height="675" />
+        <div class="article-banner__scrim"></div>
+      </div>
 
-    <div class="blog-meta">
-      {{ with .Params.category }}<span class="blog-cat">{{ . }}</span>{{ end }}
-      <span>{{ .Date.Format "January 2, 2006" }}</span>
-      <span>·</span>
-      <span>{{ .ReadingTime }} min read</span>
+      <div class="article-banner__content">
+        <div class="article-meta">
+          {{ with .Params.category }}
+          <span class="blog-cat article-banner__cat">{{ . }}</span>
+          {{ end }}
+          <div class="article-meta__info">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+            <span aria-hidden="true">·</span>
+            <span>{{ .ReadingTime }} min read</span>
+          </div>
+        </div>
+
+        <h1 class="article-title" tabindex="-1">{{ .Title }}</h1>
+
+        {{ with .Params.summary }}
+        <p class="article-lead">{{ . }}</p>
+        {{ end }}
+      </div>
+    </header>
+
+    <!-- Article Content Container -->
+    <div class="article-body" data-reveal>
+      <div class="prose">
+        {{ .Content }}
+      </div>
+
+      {{ with .Params.tags }}
+      <div class="article-tags">
+        {{ range . }}<span class="tag-pill">#{{ . }}</span>{{ end }}
+      </div>
+      {{ end }}
+
+      <!-- Social Share Bar (Fixed Right Rail on Desktop, Inline Below Tags on Mobile) -->
+      {{ $shareUrl := .Permalink | urlquery }}
+      {{ $shareTitle := .Title | urlquery }}
+      {{ $waText := (printf "%s — %s" .Title .Permalink) | urlquery }}
+      <aside class="article-share" aria-label="Share this article" data-dev-name="<ArticleShare />">
+        <span class="article-share__label">Share</span>
+        <div class="article-share__list">
+          <a
+            class="glossy-icon article-share__btn article-share__btn--linkedin"
+            href="https://www.linkedin.com/sharing/share-offsite/?url={{ $shareUrl }}"
+            target="_blank"
+            rel="noopener"
+            data-no-canvas
+            aria-label="Share on LinkedIn"
+            title="Share on LinkedIn"
+          >
+            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+          </a>
+          <a
+            class="glossy-icon article-share__btn article-share__btn--x"
+            href="https://twitter.com/intent/tweet?text={{ $shareTitle }}&url={{ $shareUrl }}"
+            target="_blank"
+            rel="noopener"
+            data-no-canvas
+            aria-label="Share on X"
+            title="Share on X"
+          >
+            <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+          </a>
+          <a
+            class="glossy-icon article-share__btn article-share__btn--wa"
+            href="https://wa.me/?text={{ $waText }}"
+            target="_blank"
+            rel="noopener"
+            data-no-canvas
+            aria-label="Share on WhatsApp"
+            title="Share on WhatsApp"
+          >
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+          </a>
+          <button
+            type="button"
+            class="glossy-icon article-share__btn article-share__btn--copy"
+            data-share-copy="{{ .Permalink }}"
+            aria-label="Copy article link"
+            title="Copy link"
+          >
+            <i class="fa-solid fa-link" aria-hidden="true"></i>
+          </button>
+        </div>
+      </aside>
     </div>
-
-    <h1 class="article-title" tabindex="-1">{{ .Title }}</h1>
-    {{ with .Params.summary }}<p class="article-lead">{{ . }}</p>{{ end }}
-
-    {{ if .Params.thumbnail }}
-    <div class="article-hero">
-      <img src="{{ .Params.thumbnail }}" alt="{{ .Title }}" />
-    </div>
-    {{ end }}
-
-    <div class="prose">
-      {{ .Content }}
-    </div>
-
-    {{ with .Params.tags }}
-    <div class="project-tags-wrap" style="margin-top: 28px;">
-      {{ range . }}<span class="tag-pill">#{{ . }}</span>{{ end }}
-    </div>
-    {{ end }}
   </article>
 
   {{ partial "footer.html" . }}

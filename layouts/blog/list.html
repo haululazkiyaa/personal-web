@@ -1,13 +1,41 @@
 {{ define "title" }}Blog — {{ .Site.Title }}{{ end }}
 
 {{ define "main" }}
-{{ $sorted := sort .Pages ".Date" "desc" }}
-{{ $cats := slice }}
-{{ range $sorted }}
-  {{ with .Params.category }}
-    {{ if not (in $cats .) }}{{ $cats = $cats | append . }}{{ end }}
-  {{ end }}
+{{ $items := slice }}
+{{ range .Pages }}
+  {{ $items = $items | append (dict
+    "title" .Title
+    "url" .RelPermalink
+    "dateSort" (.Date.Format "2006-01-02")
+    "dateLabel" (.Date.Format "Jan 2, 2006")
+    "summary" .Summary
+    "thumbnail" (.Params.thumbnail | default "")
+    "category" (.Params.category | default "Article")
+    "tags" (.Params.tags | default slice)
+    "readingTime" .ReadingTime
+    "source" ""
+    "sourceKey" "local"
+    "isExternal" false
+  ) }}
 {{ end }}
+{{ range hugo.Data.external_blogs }}
+  {{ $d := time.AsTime .date }}
+  {{ $items = $items | append (dict
+    "title" .title
+    "url" .url
+    "dateSort" .date
+    "dateLabel" ($d.Format "Jan 2, 2006")
+    "summary" .summary
+    "thumbnail" (.thumbnail | default "")
+    "category" ""
+    "tags" (.tags | default slice)
+    "readingTime" 0
+    "source" (.source | default "External")
+    "sourceKey" (.sourceKey | default "external")
+    "isExternal" true
+  ) }}
+{{ end }}
+{{ $sorted := sort $items "dateSort" "desc" }}
 
 <main id="main" tabindex="-1"
   data-canvas-page
@@ -16,49 +44,151 @@
   data-seo-title="Blog — {{ .Site.Title }}"
   class="page page--blog">
 
-  <section class="page-hero">
-    <div class="container">
-      <span class="chip"><span>#</span> Frame / Blog ({{ len $sorted }})</span>
-      <h1 class="page-hero__title" tabindex="-1">Engineering Notes</h1>
-      <p class="page-hero__lede">
-        Practical notes on distributed systems, databases, infrastructure, and lessons learned shipping production software.
-      </p>
-    </div>
-  </section>
+  <header class="blog-backdrop" data-dev-name="<BlogBackdrop />">
+    <h1 class="blog-backdrop__title" tabindex="-1">Blog</h1>
+  </header>
 
-  <section class="section-block" style="padding-top: 8px;">
-    <div class="container">
-      {{ if $cats }}
-      <div class="filter-pills" id="blogFilters" style="margin-bottom: 24px;">
-        <button type="button" class="filter-pill active" data-cat="">All</button>
-        {{ range $cats }}
-        <button type="button" class="filter-pill" data-cat="{{ . }}">{{ . }}</button>
-        {{ end }}
-      </div>
-      {{ end }}
+  <section class="blog-section">
+    <div class="container blog-container" id="blogGrid">
+      {{ $carouselItems := first 3 $sorted }}
+      {{ $restItems := after 3 $sorted }}
+      {{ $initialRest := 6 }}
+      {{ $extraCount := sub (len $restItems) $initialRest }}
 
-      <div class="blog-grid" id="blogGrid">
-        {{ range $sorted }}
-        <article class="blog-card" data-category="{{ .Params.category }}" data-dev-name="<BlogCard />">
-          <a href="{{ .RelPermalink }}" class="blog-card__thumb">
-            {{ if .Params.thumbnail }}
-            <img src="{{ .Params.thumbnail }}" alt="{{ .Title }}" loading="lazy" />
-            {{ end }}
-          </a>
-          <div class="blog-card__body">
-            <div class="blog-meta">
-              {{ with .Params.category }}<span class="blog-cat">{{ . }}</span>{{ end }}
-              <span>{{ .Date.Format "Jan 2, 2006" }}</span>
-              <span>·</span>
-              <span>{{ .ReadingTime }} min read</span>
+      <div class="blog-bento" data-dev-name="<BlogBentoGrid />">
+        {{ if gt (len $carouselItems) 0 }}
+        <!-- ROW 1: FEATURED CAROUSEL CARD (Top 3 Articles) -->
+        <article
+          class="bento-card bento-card--lead bento-carousel"
+          id="blogLeadCarousel"
+          data-reveal
+          data-dev-name="<BlogLeadCarousel />"
+        >
+          <div class="bento-card__link bento-carousel__shell">
+            <!-- Left: Synchronized 16:9 Media Stage -->
+            <div class="bento-card__media bento-carousel__media">
+              {{ range $cIdx, $post := $carouselItems }}
+              {{ $ctaText := cond $post.isExternal (printf "Read on %s" $post.source) "Read article" }}
+              {{ $ctaIcon := cond $post.isExternal "fa-arrow-up-right-from-square" "fa-arrow-right" }}
+              <a
+                href="{{ $post.url }}"
+                class="bento-carousel__media-slide{{ if eq $cIdx 0 }} is-active{{ end }}"
+                data-carousel-media="{{ $cIdx }}"
+                aria-hidden="{{ if eq $cIdx 0 }}false{{ else }}true{{ end }}"
+                tabindex="{{ if eq $cIdx 0 }}0{{ else }}-1{{ end }}"
+                {{ if $post.isExternal }}target="_blank" rel="noopener" data-no-canvas{{ end }}
+              >
+                {{ $thumbSrc := $post.thumbnail | default $.Site.Params.defaultBlogThumb | default "/images/blog/default-thumb.webp" }}
+                <img src="{{ $thumbSrc }}" alt="{{ $post.title }}" loading="{{ if eq $cIdx 0 }}eager{{ else }}lazy{{ end }}" width="1200" height="675" />
+                <span class="glossy glossy--blue bento-hover-cta" aria-hidden="true">
+                  <span>{{ $ctaText }}</span>
+                  <i class="fa-solid {{ $ctaIcon }}"></i>
+                </span>
+              </a>
+              {{ end }}
             </div>
-            <h2 class="blog-card__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-            <p class="blog-card__excerpt">{{ .Summary }}</p>
-            <a class="link-arrow" href="{{ .RelPermalink }}">Read article <i class="fa-solid fa-arrow-right"></i></a>
+
+            <!-- Right: Synchronized Copy + Bottom Indicator Dots -->
+            <div class="bento-card__body bento-carousel__body">
+              <div class="bento-carousel__copy-stage">
+                {{ range $cIdx, $post := $carouselItems }}
+                <a
+                  href="{{ $post.url }}"
+                  class="bento-carousel__copy-slide{{ if eq $cIdx 0 }} is-active{{ end }}"
+                  data-carousel-copy="{{ $cIdx }}"
+                  aria-hidden="{{ if eq $cIdx 0 }}false{{ else }}true{{ end }}"
+                  tabindex="{{ if eq $cIdx 0 }}0{{ else }}-1{{ end }}"
+                  {{ if $post.isExternal }}target="_blank" rel="noopener" data-no-canvas{{ end }}
+                >
+                  <span class="bento-card__date">{{ $post.dateLabel }}</span>
+                  <h2 class="bento-card__title">{{ $post.title }}</h2>
+                  <p class="bento-card__excerpt">{{ $post.summary }}</p>
+                </a>
+                {{ end }}
+              </div>
+
+              {{ if gt (len $carouselItems) 1 }}
+              <div class="bento-carousel__controls" role="tablist" aria-label="Featured articles">
+                {{ range $cIdx, $post := $carouselItems }}
+                <button
+                  type="button"
+                  class="bento-carousel__dot{{ if eq $cIdx 0 }} is-active{{ end }}"
+                  data-carousel-dot="{{ $cIdx }}"
+                  role="tab"
+                  aria-selected="{{ if eq $cIdx 0 }}true{{ else }}false{{ end }}"
+                  aria-label="Show featured article {{ add $cIdx 1 }}: {{ $post.title }}"
+                >
+                  <span class="bento-carousel__dot-track" aria-hidden="true">
+                    <span class="bento-carousel__dot-fill"></span>
+                  </span>
+                </button>
+                {{ end }}
+              </div>
+              {{ end }}
+            </div>
+
+            <i class="blog-c blog-c--tl" aria-hidden="true"></i>
+            <i class="blog-c blog-c--tr" aria-hidden="true"></i>
+            <i class="blog-c blog-c--bl" aria-hidden="true"></i>
+            <i class="blog-c blog-c--br" aria-hidden="true"></i>
           </div>
         </article>
         {{ end }}
+
+        <!-- ROW 2+: REMAINING ARTICLES IN CLEAN 3-COLUMN TRIO GRID -->
+        {{ range $rIdx, $post := $restItems }}
+        {{ $isExtra := ge $rIdx $initialRest }}
+        {{ $ctaText := cond $post.isExternal (printf "Read on %s" $post.source) "Read article" }}
+        {{ $ctaIcon := cond $post.isExternal "fa-arrow-up-right-from-square" "fa-arrow-right" }}
+        <article
+          class="bento-card bento-card--trio{{ if $isExtra }} is-extra-article{{ end }}"
+          data-source="{{ $post.sourceKey }}"
+          data-reveal
+          data-dev-name="<BlogBentoCard />"
+          {{ if $isExtra }}hidden{{ end }}
+        >
+          <a
+            href="{{ $post.url }}"
+            class="bento-card__link"
+            {{ if $post.isExternal }}target="_blank" rel="noopener" data-no-canvas{{ end }}
+          >
+            <div class="bento-card__media">
+              {{ $thumbSrc := $post.thumbnail | default $.Site.Params.defaultBlogThumb | default "/images/blog/default-thumb.webp" }}
+              <img src="{{ $thumbSrc }}" alt="{{ $post.title }}" loading="lazy" width="1200" height="675" />
+              <span class="glossy glossy--blue bento-hover-cta" aria-hidden="true">
+                <span>{{ $ctaText }}</span>
+                <i class="fa-solid {{ $ctaIcon }}"></i>
+              </span>
+            </div>
+
+            <div class="bento-card__body">
+              <span class="bento-card__date">{{ $post.dateLabel }}</span>
+              <h2 class="bento-card__title">{{ $post.title }}</h2>
+              <p class="bento-card__excerpt">{{ $post.summary }}</p>
+            </div>
+
+            <i class="blog-c blog-c--tl" aria-hidden="true"></i>
+            <i class="blog-c blog-c--tr" aria-hidden="true"></i>
+            <i class="blog-c blog-c--bl" aria-hidden="true"></i>
+            <i class="blog-c blog-c--br" aria-hidden="true"></i>
+          </a>
+        </article>
+        {{ end }}
       </div>
+
+      {{ if gt $extraCount 0 }}
+      <div class="blog-more-wrap" id="blogMoreWrap">
+        <button
+          type="button"
+          class="glossy glossy--light blog-more-btn"
+          id="blogMoreBtn"
+          data-batch="6"
+        >
+          <span>Load more articles ({{ $extraCount }})</span>
+          <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+      </div>
+      {{ end }}
     </div>
   </section>
 

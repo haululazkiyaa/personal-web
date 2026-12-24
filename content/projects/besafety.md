@@ -1,10 +1,18 @@
 ---
 title: "BeSafety"
+subtitle: "EEG-Based Driver Safety System"
 year: 2024
-description: "Innovative brainwave-based public transportation safety monitoring system that detects driver drowsiness using EEG signals and triggers real-time alerts."
-tags: ["Flutter", "IoT", "EEG", "Mobile", "Safety"]
+period: "Mar 2024 \u2013 Sep 2024"
+roles: ["Team Lead", "Fullstack Dev", "IoT"]
+featured: true
+sortOrder: 12
+description: "As Team Lead, I built IoT pipelines and a fleet dashboard. We created a real-time driver drowsiness detector. It helps prevent accidents and won IEEE Runner-Up."
+tags: ["Golang", "Flutter", "Internet of Things", "EEG"]
 repoURL: ""
 demoURL: "https://telkomuniversity.ac.id/tel-u-ciptakan-inovasi-besafety-untuk-mengurangi-kecelakaan-lalu-lintas/"
+visitURL: "https://haul.ink/p11"
 youtubeID: ""
-award: "Runner-Up IEEE YESIST12 Innovation Challenge 2024 (Tunisia)"
+thumbnail: "/images/achievements/23.jpeg"
+award: "Runner-Up (Intl.) & 1st Place \u2013 IEEE YESIST12 2024"
+awardShort: "1st & Runner-Up \u00b7 IEEE Tunisia"
 ---
