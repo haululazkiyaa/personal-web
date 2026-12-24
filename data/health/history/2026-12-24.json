@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-24",
+  "checkedAt": "2026-12-24T05:10:37.205Z",
+  "timezone": "Asia/Jakarta",
+  "baseURL": "https://haululazkiyaa.id/",
+  "summary": {
+    "ok": false,
+    "totalUrls": 88,
+    "reachableUrls": 86,
+    "brokenUrls": 2,
+    "localAssets": 135,
+    "missingLocalAssets": 0,
+    "homepageStatus": 200,
+    "homepageResponseTimeMs": 493,
+    "cvStatus": 200,
+    "cvResponseTimeMs": 443
+  },
+  "unhealthy": {
+    "urls": [
+      {
+        "url": "https://fonts.googleapis.com",
+        "ok": false,
+        "status": 404,
+        "responseTimeMs": 116
+      },
+      {
+        "url": "https://fonts.gstatic.com",
+        "ok": false,
+        "status": 404,
+        "responseTimeMs": 65
+      }
+    ],
+    "localAssets": []
+  }
+}
