@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-24T12:04:35.783Z",
+  "checkedAt": "2026-12-25T03:56:09.859Z",
   "totalArticles": 5,
   "sources": {
     "aws": {
@@ -15,5 +15,5 @@
       "error": null
     }
   },
-  "downloadedImages": 5
+  "downloadedImages": 0
 }
