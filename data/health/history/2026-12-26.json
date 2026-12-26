@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-26",
+  "checkedAt": "2026-12-26T04:53:55.127Z",
+  "timezone": "Asia/Jakarta",
+  "baseURL": "https://haululazkiyaa.id/",
+  "summary": {
+    "ok": false,
+    "totalUrls": 112,
+    "reachableUrls": 109,
+    "brokenUrls": 3,
+    "localAssets": 146,
+    "missingLocalAssets": 1,
+    "homepageStatus": 200,
+    "homepageResponseTimeMs": 469,
+    "cvStatus": 404,
+    "cvResponseTimeMs": 238
+  },
+  "unhealthy": {
+    "urls": [
+      {
+        "url": "https://fonts.googleapis.com",
+        "ok": false,
+        "status": 404,
+        "responseTimeMs": 77
+      },
+      {
+        "url": "https://fonts.gstatic.com",
+        "ok": false,
+        "status": 404,
+        "responseTimeMs": 72
+      },
+      {
+        "url": "https://haululazkiyaa.id/files/cv.pdf",
+        "ok": false,
+        "status": 404,
+        "responseTimeMs": 238
+      }
+    ],
+    "localAssets": [
+      {
+        "path": "/files/cv.pdf",
+        "ok": false,
+        "source": null
+      }
+    ]
+  }
+}
