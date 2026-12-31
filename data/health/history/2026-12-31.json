@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-31",
+  "checkedAt": "2026-12-31T05:21:00.443Z",
+  "timezone": "Asia/Jakarta",
+  "baseURL": "https://haululazkiyaa.id/",
+  "summary": {
+    "ok": false,
+    "totalUrls": 112,
+    "reachableUrls": 108,
+    "brokenUrls": 4,
+    "localAssets": 146,
+    "missingLocalAssets": 1,
+    "homepageStatus": 200,
+    "homepageResponseTimeMs": 368,
+    "cvStatus": 404,
+    "cvResponseTimeMs": 218
+  },
+  "unhealthy": {
+    "urls": [
+      {
+        "url": "https://doi.org/10.15294/biosaintifika.v18i2.45605",
+        "ok": false,
+        "status": null,
+        "responseTimeMs": 12002,
+        "error": "This operation was aborted"
+      },
+      {
+        "url": "https://fonts.googleapis.com",
+        "ok": false,
+        "status": 404,
+        "responseTimeMs": 43
+      },
+      {
+        "url": "https://fonts.gstatic.com",
+        "ok": false,
+        "status": 404,
+        "responseTimeMs": 43
+      },
+      {
+        "url": "https://haululazkiyaa.id/files/cv.pdf",
+        "ok": false,
+        "status": 404,
+        "responseTimeMs": 218
+      }
+    ],
+    "localAssets": [
+      {
+        "path": "/files/cv.pdf",
+        "ok": false,
+        "source": null
+      }
+    ]
+  }
+}
