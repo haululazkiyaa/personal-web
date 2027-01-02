@@ -1,0 +1,54 @@
+{
+  "date": "2027-01-02",
+  "checkedAt": "2027-01-02T05:09:03.951Z",
+  "timezone": "Asia/Jakarta",
+  "baseURL": "https://haululazkiyaa.id/",
+  "summary": {
+    "ok": false,
+    "totalUrls": 112,
+    "reachableUrls": 108,
+    "brokenUrls": 4,
+    "localAssets": 146,
+    "missingLocalAssets": 1,
+    "homepageStatus": 200,
+    "homepageResponseTimeMs": 364,
+    "cvStatus": 404,
+    "cvResponseTimeMs": 153
+  },
+  "unhealthy": {
+    "urls": [
+      {
+        "url": "https://fonts.googleapis.com",
+        "ok": false,
+        "status": 404,
+        "responseTimeMs": 26
+      },
+      {
+        "url": "https://fonts.gstatic.com",
+        "ok": false,
+        "status": 404,
+        "responseTimeMs": 13
+      },
+      {
+        "url": "https://haululazkiyaa.id/files/cv.pdf",
+        "ok": false,
+        "status": 404,
+        "responseTimeMs": 153
+      },
+      {
+        "url": "https://telkomuniversity.ac.id/tel-u-ciptakan-inovasi-besafety-untuk-mengurangi-kecelakaan-lalu-lintas/",
+        "ok": false,
+        "status": null,
+        "responseTimeMs": 12001,
+        "error": "This operation was aborted"
+      }
+    ],
+    "localAssets": [
+      {
+        "path": "/files/cv.pdf",
+        "ok": false,
+        "source": null
+      }
+    ]
+  }
+}
